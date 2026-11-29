@@ -1,5 +1,5 @@
 // 英打練習：打字打怪闖關。畫面與規則都在這個檔案，透過 script.js 傳進來的 bridge 使用共用工具與點數。
-// 對外：window.TypingMode = { start, stop, isBusy, lockInfo, REWARDS, BEST_KEY }
+// 對外：window.TypingMode = { start, stop, isBusy, lockInfo, weakKeys, keyLabel, parseKeyStats, REWARDS, BEST_KEY, KEYS_KEY, DRILL_PATH, DRILL_NAME, sprintBest, formatSeconds, SPRINT_KEY, SPRINT_PATH, SPRINT_NAME }
 (function () {
     'use strict';
 
@@ -9,6 +9,18 @@
     const STAR_ACCURACY = 0.95; // 三顆星需要的準確率（和點數無關）
     const BEST_KEY = 'englishTyping_best_v1';
     const SOUND_KEY = 'englishTyping_sound';
+    // 弱點鍵：每個鍵「第一下」打對／打錯的累積紀錄 { 字元: { h, m } }。越近期的佔越重
+    const KEYS_KEY = 'englishTyping_keys_v1';
+    const KEY_DECAY = 0.7;      // 每練到一次，舊紀錄打七折再加上這一場的
+    const WEAK_MIN_MISS = 1;    // 累積打錯至少這麼多才算弱點
+    const WEAK_MIN_RATE = 0.04; // 而且錯誤率至少這麼高
+    const WEAK_MAX = 5;         // 一次最多加強幾個鍵
+    const DRILL_WORDS = 24;     // 弱點加強挑幾個單字（另外再加鍵位組合）
+    const DRILL_PATH = 'typing:drill';
+    // A 到 Z 計時挑戰：只記最佳秒數 { ms, date }，沒有點數
+    const SPRINT_PATH = 'typing:atoz';
+    const SPRINT_KEY = 'englishTyping_atoz_v1';
+    const SPRINT_LETTERS = 'abcdefghijklmnopqrstuvwxyz';
     const MAX_HEARTS = 3;
     // 連擊越高，每一下打得越痛
     const COMBO_TIERS = [{ at: 50, mult: 4 }, { at: 25, mult: 3 }, { at: 10, mult: 2 }, { at: 0, mult: 1 }];
@@ -32,6 +44,7 @@
         bottom: { emoji: '🦈', name: '深海巨鯊', theme: 'bottom', particle: '○', motion: 'rise', cry: '巨鯊浮出海面！' },
         words: { emoji: '🧙', name: '咒語巫師', theme: 'words', particle: '✦', motion: 'twinkle', cry: '巫師開始唸咒！' },
         vocab: { emoji: '🐲', name: '錯字魔龍', theme: 'vocab', particle: '•', motion: 'rise', cry: '魔龍噴出火焰！' },
+        drill: { emoji: '🎯', name: '弱點標靶', theme: 'home', particle: '✦', motion: 'twinkle', cry: '瞄準弱點標靶！' },
     };
     let lastMinions = []; // 上一場出過的小怪，下一場盡量不重複
 
@@ -158,6 +171,42 @@
         words: [],
     };
 
+    // ---------- 弱點加強 ----------
+    // 不在選單的關卡清單裡（不算通關進度、沒有點數與星星）。題目在進入時依累積的弱點鍵產生；
+    // practice：沒有攻擊倒數、不扣愛心、不會失敗
+    LEVELS.drill = {
+        name: '弱點加強',
+        practice: true,
+        intro: '',
+        tips: [
+            '題目集中在你最常打錯的鍵：有鍵位組合，也有含這些鍵的單字。',
+            '這裡沒有攻擊倒數，也不會扣愛心，慢慢打、用正確的手指按。',
+            '純練習，不計點數與星星。打對的次數多了，這些鍵就會從弱點名單消失。',
+        ],
+        rules: { missPush: 0 },
+        keys: [],
+        words: [],
+    };
+
+    // ---------- A 到 Z 計時挑戰 ----------
+    // 也不在選單的關卡清單裡。沒有怪獸：照順序打完 26 個字母，比誰快。sprint：走自己的畫面與結算
+    LEVELS.atoz = {
+        name: 'A 到 Z 計時挑戰',
+        sprint: true,
+        intro: '從 A 打到 Z，看你要花幾秒！',
+        tips: [
+            '按下第一個鍵就開始計時，打完 Z 停止。',
+            '打錯不會前進，時間照跑，所以打對比亂按快。',
+            '只記最佳秒數，不計點數。打錯的鍵一樣會記進弱點名單。',
+        ],
+        words: [],
+    };
+    const formatSeconds = ms => (Math.max(0, Number(ms) || 0) / 1000).toFixed(2);
+    // 存檔裡的最佳成績（毫秒）；沒有紀錄或存檔壞掉回傳 0
+    function sprintBest(raw) {
+        try { const v = JSON.parse(raw || '{}'); const ms = Number(v && v.ms); return ms > 0 && Number.isFinite(ms) ? ms : 0; } catch (e) { return 0; }
+    }
+
     // 還沒解鎖時回傳 { done, total, missing, text, hidden }；可以玩就回傳 null。
     // ledger 是點數帳本（過關紀錄在 once）；best 是最佳紀錄（星數），沒給就自己讀
     function lockInfo(levelId, ledger, best) {
@@ -213,6 +262,75 @@
     'abcdefghijklmnopqrstuvwxyz'.split('').forEach(c => { CODE_TO_CHAR[`Key${c.toUpperCase()}`] = c; });
     const HOME_KEYS = new Set(['a', 's', 'd', 'f', 'j', 'k', 'l', ';']);
     const TYPABLE = /^[a-z;',./ ]+$/;
+
+    // 手指要從基本鍵往哪裡伸：{ home: 這根手指的基本鍵, dx: -1 左／+1 右, dy: -1 上排／+1 下排, text }。基本鍵和空白鍵沒有
+    const REACH_OF = {};
+    KEY_ROWS.forEach((row, r) => row.forEach(([key, finger], col) => {
+        const home = KEY_ROWS[1].find(([k, f]) => f === finger && HOME_KEYS.has(k))[0];
+        if (key === home) return;
+        const dx = Math.sign(col - KEY_ROWS[1].findIndex(([k]) => k === home));
+        const dy = r - 1;
+        const side = dx > 0 ? '右' : dx < 0 ? '左' : '';
+        REACH_OF[key] = { home, dx, dy, text: dy < 0 ? `往${side}上伸` : dy > 0 ? `往${side}下彎` : `往${side}伸` };
+    }));
+
+    // ---------- 弱點鍵 ----------
+    const keyLabel = ch => (ch === ' ' ? '空白鍵' : ch.toUpperCase());
+    const keyNum = (entry, field) => Math.max(0, Number(entry && entry[field]) || 0);
+    function parseKeyStats(raw) {
+        try { const v = JSON.parse(raw || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; }
+    }
+    function readKeyStats() { return parseKeyStats(bridge.readStorage(KEYS_KEY)); }
+    // 最需要加強的幾個鍵（最弱的排前面）。不碰存檔，首頁也用這個
+    function weakKeys(stats) {
+        const source = stats && typeof stats === 'object' ? stats : {};
+        return Object.keys(source).filter(ch => FINGER_OF[ch]).map(ch => {
+            const hits = keyNum(source[ch], 'h');
+            const misses = keyNum(source[ch], 'm');
+            return { ch, misses, rate: misses / (hits + misses || 1), score: misses / (hits + misses + 2) };
+        }).filter(k => k.misses >= WEAK_MIN_MISS && k.rate >= WEAK_MIN_RATE)
+            .sort((a, b) => b.score - a.score).slice(0, WEAK_MAX).map(k => k.ch);
+    }
+    // 把這一場的紀錄併進存檔，回傳併入之前的舊數值（結算比較用）。只動這一場出現過的鍵，沒練到的弱點不會自己消失
+    function commitKeyStats() {
+        const stats = readKeyStats();
+        const before = {};
+        const round = n => Math.round(n * 100) / 100;
+        Object.entries(game.keys).forEach(([ch, now]) => {
+            const old = { h: keyNum(stats[ch], 'h'), m: keyNum(stats[ch], 'm') };
+            before[ch] = old;
+            stats[ch] = { h: round(old.h * KEY_DECAY + now.h), m: round(old.m * KEY_DECAY + now.m) };
+        });
+        if (Object.keys(before).length) bridge.writeStorage(KEYS_KEY, JSON.stringify(stats));
+        return before;
+    }
+    function countKey(ch, field) {
+        const entry = game.keys[ch] || (game.keys[ch] = { h: 0, m: 0 });
+        entry[field]++;
+    }
+
+    // 每根手指的基本鍵；弱點鍵本身就是基本鍵時，配另一隻手對稱的那個鍵
+    const HOME_OF_FINGER = {};
+    KEY_ROWS[1].forEach(([key, finger]) => { if (HOME_KEYS.has(key)) HOME_OF_FINGER[finger] = key; });
+    const MIRROR_KEY = { a: ';', s: 'l', d: 'k', f: 'j', j: 'f', k: 'd', l: 's', ';': 'a' };
+    // 弱點加強的題目：鍵位組合（像第 1 關的 fjfj）加上弱點鍵比例最高的單字
+    function buildDrillPool(keys) {
+        const drills = [];
+        keys.forEach(k => {
+            if (k === ' ') return;
+            const p = HOME_KEYS.has(k) ? MIRROR_KEY[k] : HOME_OF_FINGER[FINGER_OF[k]];
+            drills.push(p + k + p + k, k + p + k + p, k + k + p + k);
+        });
+        const wanted = new Set(keys);
+        const all = [...new Set([...LEVELS.home.words, ...LEVELS.top.words, ...LEVELS.bottom.words, ...LEVELS.words.words, ...LEVELS.vocab.words, ...(wanted.has(' ') ? FINAL_SENTENCES : [])])];
+        const scored = all.map(word => {
+            const count = word.split('').filter(c => wanted.has(c)).length;
+            return { word, count, ratio: count / word.length };
+        }).filter(x => x.count > 0).sort((a, b) => b.ratio - a.ratio || b.count - a.count);
+        const pool = [...new Set([...drills, ...scored.slice(0, DRILL_WORDS).map(x => x.word)])];
+        // 題目太少時補幾個常用單字，免得一直重複
+        return pool.length >= 6 ? pool : [...new Set([...pool, ...LEVELS.words.words.slice(0, 8)])];
+    }
 
     // ---------- 狀態 ----------
     let bridge = null;
@@ -317,7 +435,35 @@
             delete poolCache.words;
             delete poolCache.longWords;
         }
+        if (level.id === 'drill') {
+            const keys = weakKeys(readKeyStats());
+            if (!keys.length) { renderNoWeakKeys(); return; }
+            def.keys = keys;
+            def.words = buildDrillPool(keys);
+            def.intro = `這次加強：${keys.map(keyLabel).join('、')}。先求打對，速度自然會變快。`;
+        }
         renderIntro();
+    }
+    function startDrill() { start(bridge, { path: DRILL_PATH, name: LEVELS.drill.name }); }
+
+    // 弱點加強：目前沒有需要加強的鍵
+    function renderNoWeakKeys() {
+        endLoop();
+        game = { phase: 'locked' };
+        els = null;
+        root.innerHTML = '';
+        root.guide = null;
+        const box = h('div', 'typing-intro typing-locked');
+        box.appendChild(h('div', 'typing-result-icon', '🎉', { 'aria-hidden': 'true' }));
+        box.appendChild(h('h1', 'typing-title', '目前沒有需要加強的鍵'));
+        box.appendChild(h('p', 'typing-intro-lead', '打關卡時打錯的鍵會記下來，之後就能在這裡針對它們練習。'));
+        const actions = h('div', 'typing-actions');
+        const back = h('button', 'start-button', '返回主選單', { type: 'button' });
+        back.addEventListener('click', () => bridge.exit());
+        actions.appendChild(back);
+        box.appendChild(actions);
+        root.appendChild(box);
+        back.focus({ preventScroll: true });
     }
 
     // 還沒解鎖：列出還差哪幾關
@@ -375,7 +521,9 @@
             '打錯不會前進，連擊會歸零。看畫面下方亮起來的鍵和手指，用正確的手指按。',
             '打倒三隻怪獸就過關，三顆愛心用完就失敗。']).forEach(t => tips.appendChild(h('li', '', t)));
         box.appendChild(tips);
-        const best = readBest()[level.id];
+        const sprintMs = LEVELS[level.id].sprint ? sprintBest(bridge.readStorage(SPRINT_KEY)) : 0;
+        if (sprintMs) box.appendChild(h('p', 'typing-best', `🏅 最佳紀錄：${formatSeconds(sprintMs)} 秒`));
+        const best = LEVELS[level.id].sprint ? null : readBest()[level.id];
         if (best) box.appendChild(h('p', 'typing-best', `🏅 最佳紀錄：每分鐘 ${best.wpm} 字・準確率 ${best.acc}%・${'★'.repeat(best.stars)}${'☆'.repeat(3 - best.stars)}`));
         box.appendChild(buildGuide());
         const actions = h('div', 'typing-actions');
@@ -394,8 +542,8 @@
     // ---------- 指法圖：鍵盤＋雙手 ----------
     function buildGuide() {
         const guide = h('div', 'typing-guide');
+        // 由上到下：雙手 → 鍵盤 → 指法文字
         const caption = h('p', 'typing-finger-caption', '', { 'aria-live': 'off' });
-        guide.appendChild(caption);
         const keyboard = h('div', 'typing-keyboard', null, { 'aria-hidden': 'true' });
         const keyEls = {};
         KEY_ROWS.forEach((row, r) => {
@@ -439,7 +587,8 @@
         };
         drawHand(left, 30, 160, 50, '左手', 98);
         drawHand(left.map(([id, x, len]) => [`r${id[1]}`, 520 - x - 26, len]), 340, 334, -50, '右手', 422);
-        guide.appendChild(svg);
+        guide.insertBefore(svg, keyboard);
+        guide.appendChild(caption);
 
         guide.keyEls = keyEls;
         guide.fingerEls = fingerEls;
@@ -454,15 +603,27 @@
         if (!guide) return;
         Object.values(guide.keyEls).forEach(el => el.classList.remove('is-next'));
         Object.values(guide.fingerEls).forEach(list => list.forEach(el => el.classList.remove('is-active')));
+        Object.values(guide.keyEls).forEach(el => el.classList.remove('is-from'));
+        Object.values(guide.fingerEls).forEach(list => list.forEach(el => { el.classList.remove('is-reach'); el.style.transform = ''; }));
         const finger = FINGER_OF[char];
         if (!finger) { guide.caption.textContent = ''; return; }
         guide.keyEls[char].classList.add('is-next');
         guide.fingerEls[finger].forEach(el => el.classList.add('is-active'));
         const info = FINGERS[finger];
+        const reach = REACH_OF[char]; // 基本鍵和空白鍵沒有
         guide.caption.textContent = '';
         guide.caption.appendChild(document.createTextNode('用 '));
         guide.caption.appendChild(h('strong', `typing-finger-name f-${finger}`, `${info.hand}${info.name}`));
+        if (reach) guide.caption.appendChild(h('span', 'typing-reach', ` ${reach.text}`));
         guide.caption.appendChild(document.createTextNode(` 按 ${char === ' ' ? '空白鍵' : char.toUpperCase()}`));
+        if (!reach) return;
+        // 手指跟著動：上排伸長、下排縮短、往旁邊就傾斜
+        guide.fingerEls[finger].forEach(el => {
+            el.classList.add('is-reach');
+            el.style.transform = `rotate(${reach.dx * 16}deg) scaleY(${reach.dy < 0 ? 1.2 : reach.dy > 0 ? 0.74 : 1})`;
+        });
+        // 鍵盤上：這根手指的基本鍵（出發點）淡淡亮起
+        guide.keyEls[reach.home].classList.add('is-from');
     }
     function flashKey(char, cls) {
         const el = root.guide && root.guide.keyEls[char];
@@ -474,10 +635,26 @@
     }
 
     // ---------- 遊戲畫面 ----------
+    function soundButton() {
+        const btn = h('button', 'typing-icon-btn', '', { type: 'button' });
+        const render = () => { btn.textContent = soundOn ? '🔊' : '🔇'; btn.setAttribute('aria-label', soundOn ? '關閉音效' : '開啟音效'); btn.title = soundOn ? '關閉音效' : '開啟音效'; };
+        btn.addEventListener('click', () => { soundOn = !soundOn; bridge.writeStorage(SOUND_KEY, soundOn ? 'on' : 'off'); render(); btn.blur(); });
+        render();
+        return btn;
+    }
+    function quitButton() {
+        const btn = h('button', 'quit-button', '離開', { type: 'button' });
+        btn.addEventListener('click', () => { btn.blur(); confirmQuit(); });
+        return btn;
+    }
+
     function beginGame() {
+        if (LEVELS[level.id].sprint) { beginSprint(); return; }
         endLoop();
         const isFinal = Boolean(LEVELS[level.id].waves);
+        const practice = Boolean(LEVELS[level.id].practice);
         game = {
+            practice, keys: {}, posMissed: false, // 弱點紀錄：這一場每個鍵第一下的對錯、目前這一格是不是已經打錯過
             phase: 'play', queue: [], pool: null, word: '', pos: 0, monsters: pickMonsters(level.id),
             final: isFinal, wordSeq: 0, wordGold: false, wordMiss: false, // 魔王關：第幾個字、是不是弱點字、這個字有沒有打錯
             rules: { wordKnock: 0.45, spaceKnock: SPACE_KNOCKBACK, missPush: 0.06, ...(LEVELS[level.id].rules || {}) }, // 打退與打錯的幅度，關卡可以自己調
@@ -486,7 +663,7 @@
             activeMs: 0, lastFrame: 0, armed: false, // armed：按下第一個鍵之後才開始計時與倒數
         };
         root.innerHTML = '';
-        const stage = h('div', `typing-stage${isFinal ? ' is-final' : ''}`);
+        const stage = h('div', `typing-stage${isFinal ? ' is-final' : ''}${practice ? ' is-practice' : ''}`);
 
         const top = h('div', 'typing-top');
         top.appendChild(h('span', 'typing-level-name', level.name));
@@ -496,14 +673,8 @@
         top.appendChild(hearts);
         top.appendChild(wave);
         top.appendChild(score);
-        const soundBtn = h('button', 'typing-icon-btn', '', { type: 'button' });
-        const renderSound = () => { soundBtn.textContent = soundOn ? '🔊' : '🔇'; soundBtn.setAttribute('aria-label', soundOn ? '關閉音效' : '開啟音效'); soundBtn.title = soundOn ? '關閉音效' : '開啟音效'; };
-        soundBtn.addEventListener('click', () => { soundOn = !soundOn; bridge.writeStorage(SOUND_KEY, soundOn ? 'on' : 'off'); renderSound(); soundBtn.blur(); });
-        renderSound();
-        top.appendChild(soundBtn);
-        const quitBtn = h('button', 'quit-button', '離開', { type: 'button' });
-        quitBtn.addEventListener('click', () => { quitBtn.blur(); confirmQuit(); });
-        top.appendChild(quitBtn);
+        top.appendChild(soundButton());
+        top.appendChild(quitButton());
         stage.appendChild(top);
 
         const arena = h('div', 'typing-arena');
@@ -637,11 +808,13 @@
     function loop(now) {
         frameId = requestAnimationFrame(loop);
         if (!game || game.phase !== 'play') return;
+        if (game.sprint) { renderSprintTimer(); return; }
         const dt = Math.min(100, now - game.lastFrame);
         game.lastFrame = now;
         // 還沒開打、視窗開著、切到別的分頁時都不倒數
         if (!game.armed || bridge.isAnyModalOpen() || document.hidden) return;
         game.activeMs += dt;
+        if (game.practice) return; // 弱點加強沒有攻擊倒數
         if (now < game.graceUntil) return;
         game.gauge += dt / 1000 / game.fill;
         if (game.gauge >= 1) monsterAttack();
@@ -677,7 +850,8 @@
         if (!char || !FINGER_OF[char]) return;
         event.preventDefault(); // 空白鍵不捲頁、引號不觸發瀏覽器的快速搜尋
         if (event.repeat) return;
-        if (!game.armed) { game.armed = true; game.lastFrame = performance.now(); els.hint.hidden = true; }
+        if (!game.armed) { game.armed = true; game.lastFrame = game.startAt = performance.now(); els.hint.hidden = true; }
+        if (game.sprint) { sprintKey(char); return; }
         if (char === game.word[game.pos]) hitKey(char);
         else missKey(char);
     }
@@ -687,6 +861,8 @@
         game.combo++;
         game.maxCombo = Math.max(game.maxCombo, game.combo);
         game.correct++;
+        if (!game.posMissed) countKey(char, 'h'); // 同一格只算第一下
+        game.posMissed = false;
         const mult = multiplierOf(game.combo);
         game.pos++;
         game.gauge = Math.max(0, game.gauge - 0.02);
@@ -716,6 +892,8 @@
 
     function missKey(char) {
         game.wrong++;
+        // 記在「應該按的鍵」上；同一格連續按錯只算一次
+        if (!game.posMissed) { countKey(game.word[game.pos], 'm'); game.posMissed = true; }
         game.wordMiss = true;
         game.combo = 0;
         game.gauge = Math.min(0.999, game.gauge + game.rules.missPush);
@@ -749,6 +927,109 @@
             showBanner('擊倒！', 'good');
         }
         nextMonster();
+    }
+
+    // ---------- A 到 Z 計時挑戰 ----------
+    function beginSprint() {
+        endLoop();
+        game = { phase: 'play', sprint: true, word: SPRINT_LETTERS, pos: 0, keys: {}, posMissed: false, correct: 0, wrong: 0, armed: false, startAt: 0, lastFrame: 0 };
+        root.innerHTML = '';
+        const stage = h('div', 'typing-stage is-sprint');
+        const top = h('div', 'typing-top');
+        top.appendChild(h('span', 'typing-level-name', level.name));
+        top.appendChild(soundButton());
+        top.appendChild(quitButton());
+        stage.appendChild(top);
+        const zone = h('div', 'typing-word-zone typing-sprint-zone');
+        const timer = h('div', 'typing-sprint-timer', '0.0 秒', { 'aria-hidden': 'true' });
+        const word = h('div', 'typing-word typing-sprint-letters', '', { 'aria-label': '照順序從 A 打到 Z' });
+        const hint = h('div', 'typing-start-hint', '按下第一個鍵就開始計時！');
+        zone.appendChild(timer);
+        zone.appendChild(word);
+        zone.appendChild(hint);
+        stage.appendChild(zone);
+        stage.appendChild(buildGuide());
+        root.appendChild(stage);
+        els = { stage, timer, word, hint };
+        renderSprintLetters();
+        frameId = requestAnimationFrame(loop);
+    }
+    function renderSprintLetters() {
+        els.word.textContent = '';
+        game.word.split('').forEach((ch, i) => {
+            els.word.appendChild(h('span', `typing-char ${i < game.pos ? 'done' : i === game.pos ? 'current' : 'todo'}`, ch.toUpperCase()));
+        });
+        setGuideTarget(game.word[game.pos]);
+    }
+    function renderSprintTimer() {
+        if (!game.armed || bridge.isAnyModalOpen()) return;
+        els.timer.textContent = `${((performance.now() - game.startAt) / 1000).toFixed(1)} 秒`;
+    }
+    function sprintKey(char) {
+        if (char !== game.word[game.pos]) {
+            game.wrong++;
+            if (!game.posMissed) { countKey(game.word[game.pos], 'm'); game.posMissed = true; }
+            sfx.miss();
+            flashKey(char, 'is-miss');
+            restartClass(els.word, 'is-miss');
+            return;
+        }
+        game.correct++;
+        if (!game.posMissed) countKey(char, 'h');
+        game.posMissed = false;
+        game.pos++;
+        flashKey(char, 'is-hit');
+        sfx.hit(game.pos);
+        if (game.pos < game.word.length) { renderSprintLetters(); return; }
+        finishSprint(performance.now() - game.startAt);
+    }
+    function finishSprint(ms) {
+        endLoop();
+        game.phase = 'result';
+        commitKeyStats();
+        const oldBest = sprintBest(bridge.readStorage(SPRINT_KEY));
+        const isBest = !oldBest || ms < oldBest;
+        if (isBest) bridge.writeStorage(SPRINT_KEY, JSON.stringify({ ms: Math.round(ms), date: bridge.getLocalDateString() }));
+        sfx.win();
+        const total = game.correct + game.wrong;
+
+        root.innerHTML = '';
+        root.guide = null;
+        const box = h('div', 'typing-result');
+        box.appendChild(h('div', 'typing-result-icon', isBest && oldBest ? '🎉' : '⏱️', { 'aria-hidden': 'true' }));
+        box.appendChild(h('h1', 'typing-title', `${formatSeconds(ms)} 秒！A 到 Z 完成`));
+        const grid = h('div', 'typing-stat-grid');
+        [['這次', `${formatSeconds(ms)} 秒`], ['最佳紀錄', `${formatSeconds(isBest ? ms : oldBest)} 秒`], ['準確率', `${Math.round(game.correct / total * 100)}%`], ['打錯', `${game.wrong} 次`]].forEach(([label, value]) => {
+            const cell = h('div', 'typing-stat');
+            cell.appendChild(h('div', 'typing-stat-value', value));
+            cell.appendChild(h('div', 'typing-stat-label', label));
+            grid.appendChild(cell);
+        });
+        box.appendChild(grid);
+        if (isBest) box.appendChild(h('p', 'typing-best', oldBest ? `🎉 刷新最佳紀錄！快了 ${formatSeconds(oldBest - ms)} 秒` : '🏅 第一筆紀錄！下次試試看能不能更快。'));
+        else box.appendChild(h('p', 'typing-tip-line', `💡 離最佳紀錄還差 ${formatSeconds(ms - oldBest)} 秒。`));
+        const missed = Object.entries(game.keys).filter(([, s]) => s.m > 0).slice(0, WEAK_MAX);
+        if (missed.length) {
+            const line = h('p', 'typing-weak-line');
+            line.appendChild(h('span', 'typing-weak-label', '這次打錯：'));
+            missed.forEach(([ch]) => line.appendChild(h('span', 'typing-key-chip', keyLabel(ch))));
+            box.appendChild(line);
+        }
+        const actions = h('div', 'typing-actions');
+        const again = h('button', 'start-button', '再挑戰一次', { type: 'button' });
+        again.addEventListener('click', beginSprint);
+        actions.appendChild(again);
+        if (weakKeys(readKeyStats()).length) {
+            const drill = h('button', 'start-button secondary', '🎯 加強練習弱點鍵', { type: 'button' });
+            drill.addEventListener('click', startDrill);
+            actions.appendChild(drill);
+        }
+        const back = h('button', 'start-button secondary', '返回主選單', { type: 'button' });
+        back.addEventListener('click', () => bridge.exit());
+        actions.appendChild(back);
+        box.appendChild(actions);
+        root.appendChild(box);
+        again.focus({ preventScroll: true });
     }
 
     // ---------- 特效 ----------
@@ -791,9 +1072,13 @@
     // ---------- 離開 ----------
     async function confirmQuit() {
         if (!game || game.phase !== 'play') { bridge.exit(); return; }
-        const ok = await bridge.showDialog({ title: '要離開這一關嗎？', message: '這一關的進度不會保留，也拿不到這一關的點數。', confirmText: '離開', cancelText: '繼續打', focusCancel: true });
+        const askedAt = performance.now();
+        const ok = await bridge.showDialog({ title: '要離開這一關嗎？', message: game.sprint ? '這次挑戰的成績不會保留。' : game.practice ? '這次練習的進度不會保留。' : '這一關的進度不會保留，也拿不到這一關的點數。', confirmText: '離開', cancelText: '繼續打', focusCancel: true });
         if (ok) bridge.exit();
-        else if (game) game.lastFrame = performance.now();
+        else if (game) {
+            game.lastFrame = performance.now();
+            if (game.sprint && game.armed) game.startAt += performance.now() - askedAt; // 問要不要離開的這段時間不算
+        }
     }
 
     // ---------- 結算 ----------
@@ -828,15 +1113,17 @@
         const accuracy = total ? game.correct / total : 0;
         const minutes = Math.max(game.activeMs, 1000) / 60000;
         const wpm = Math.round(game.correct / 5 / minutes);
-        const stars = !won ? 0 : (accuracy >= STAR_ACCURACY && !game.lostHeart ? 3 : accuracy >= 0.9 ? 2 : 1);
-        const stats = { won, accuracy, wpm, stars, score: game.score, maxCombo: game.maxCombo, words: game.words };
+        const practice = game.practice;
+        const stars = !won || practice ? 0 : (accuracy >= STAR_ACCURACY && !game.lostHeart ? 3 : accuracy >= 0.9 ? 2 : 1);
+        const keysBefore = commitKeyStats(); // 過關、失敗、練習都記
+        const stats = { won, practice, accuracy, wpm, stars, score: game.score, maxCombo: game.maxCombo, words: game.words, keys: game.keys, keysBefore };
         game.phase = 'result';
         (won ? sfx.win : sfx.lose)();
 
         let rewards = [];
         let isNewBest = false;
         let unlocked = []; // 這次過關新解鎖的關卡
-        if (won) {
+        if (won && !practice) {
             const lockedLevels = () => bridge.getLevels().filter(l => lockInfo(l.path.replace(/^typing:/, ''), bridge.getLedger()));
             const before = lockedLevels();
             rewards = grantRewards();
@@ -860,10 +1147,11 @@
         root.guide = null;
         const def = LEVELS[level.id];
         const box = h('div', `typing-result${stats.won ? '' : ' is-fail'}${stats.won && def.waves ? ' is-final' : ''}`);
-        box.appendChild(h('div', 'typing-result-icon', !stats.won ? '💪' : def.resultIcon || (def.waves ? '👑' : '🏆'), { 'aria-hidden': 'true' }));
-        const title = h('h1', 'typing-title', stats.won ? (def.winTitle || `過關！${level.name}`) : '差一點！再試一次');
+        box.appendChild(h('div', 'typing-result-icon', !stats.won ? '💪' : stats.practice ? '🎯' : def.resultIcon || (def.waves ? '👑' : '🏆'), { 'aria-hidden': 'true' }));
+        const title = h('h1', 'typing-title', !stats.won ? '差一點！再試一次' : stats.practice ? `練習完成！${level.name}` : (def.winTitle || `過關！${level.name}`));
         box.appendChild(title);
-        if (stats.won) box.appendChild(h('div', 'typing-stars', '★'.repeat(stats.stars) + '☆'.repeat(3 - stats.stars), { 'aria-label': `${stats.stars} 顆星` }));
+        if (stats.practice) box.appendChild(h('p', 'typing-intro-lead', '純練習，不計點數與星星。'));
+        else if (stats.won) box.appendChild(h('div', 'typing-stars', '★'.repeat(stats.stars) + '☆'.repeat(3 - stats.stars), { 'aria-label': `${stats.stars} 顆星` }));
         else box.appendChild(h('p', 'typing-intro-lead', '愛心用完了。先求打對，速度自然會變快。'));
         const grid = h('div', 'typing-stat-grid');
         [['每分鐘字數', String(stats.wpm)], ['準確率', `${Math.round(stats.accuracy * 100)}%`], ['最高連擊', String(stats.maxCombo)], ['分數', String(stats.score)]].forEach(([label, value]) => {
@@ -879,17 +1167,37 @@
             box.appendChild(h('p', 'typing-unlock', secret ? `❓ 咦？遠方傳來一聲「哞～」……${unlocked.map(l => l.name).join('、')}出現了！` : `🔓 解鎖新關卡：${unlocked.map(l => l.name).join('、')}！`));
             sfx.unlock();
         }
-        if (stats.won) {
+        const keyLine = (label, chips) => {
+            const line = h('p', 'typing-weak-line');
+            line.appendChild(h('span', 'typing-weak-label', label));
+            chips.forEach(text => line.appendChild(h('span', 'typing-key-chip', text)));
+            box.appendChild(line);
+        };
+        if (stats.practice) {
+            // 這次加強的鍵：之前的正確率 → 這一場的正確率（都只看每一格的第一下）
+            const pct = entry => `${Math.round(entry.h / (entry.h + entry.m) * 100)}%`;
+            const chips = def.keys.filter(ch => stats.keys[ch]).map(ch => {
+                const before = stats.keysBefore[ch];
+                return `${keyLabel(ch)}　${before && before.h + before.m > 0 ? `${pct(before)} → ` : ''}${pct(stats.keys[ch])}`;
+            });
+            if (chips.length) keyLine('正確率變化：', chips);
+        } else {
+            const missed = Object.entries(stats.keys).filter(([, s]) => s.m > 0).sort((a, b) => b[1].m - a[1].m).slice(0, WEAK_MAX);
+            if (missed.length) keyLine('這次最常打錯：', missed.map(([ch, s]) => `${keyLabel(ch)} ×${s.m}`));
+        }
+        if (stats.won && !stats.practice) {
             box.appendChild(h('p', 'typing-reward-line', rewards.length
                 ? '🪙 ' + rewards.map(r => `${r.label} +${r.points}`).join('、')
                 : def.dailyClear === 0 ? '隱藏關只有第一次通關有點數，再來是為了榮耀！' : '今天這一關的點數已經拿過了，明天再來拿！'));
             if (stats.stars < 3) box.appendChild(h('p', 'typing-tip-line', stats.accuracy < STAR_ACCURACY ? `💡 準確率到 ${Math.round(STAR_ACCURACY * 100)}% 而且不被打到，就能拿三顆星。` : '💡 不被怪獸打到就能拿三顆星。'));
         }
         const actions = h('div', 'typing-actions');
-        const again = h('button', `start-button${stats.won ? ' secondary' : ''}`, stats.won ? '再玩一次' : '再試一次', { type: 'button' });
-        again.addEventListener('click', renderIntro);
+        const again = h('button', `start-button${stats.won && !stats.practice ? ' secondary' : ''}`, stats.practice ? '再練一次' : stats.won ? '再玩一次' : '再試一次', { type: 'button' });
+        // 弱點加強再練一次：弱點名單可能變了，重新出題
+        again.addEventListener('click', stats.practice ? startDrill : renderIntro);
         const levels = bridge.getLevels();
-        let nextLevel = stats.won ? levels[levels.findIndex(l => l.path === `typing:${level.id}`) + 1] : null;
+        // 弱點加強不在關卡清單裡，沒有「下一關」
+        let nextLevel = stats.won && !stats.practice ? levels[levels.findIndex(l => l.path === `typing:${level.id}`) + 1] : null;
         const nextId = nextLevel ? nextLevel.path.replace(/^typing:/, '') : '';
         if (nextLevel && lockInfo(nextId, bridge.getLedger())) nextLevel = null; // 下一關還沒解鎖
         let primary = again;
@@ -898,7 +1206,15 @@
             primary.addEventListener('click', () => { bridge.selectLevel(nextLevel.path); start(bridge, nextLevel); });
             actions.appendChild(primary);
         }
-        actions.appendChild(again);
+        // 一般關卡打完：有累積的弱點鍵就可以直接去加強
+        let drill = null;
+        if (!stats.practice && weakKeys(readKeyStats()).length) {
+            drill = h('button', 'start-button secondary', '🎯 加強練習弱點鍵', { type: 'button' });
+            drill.addEventListener('click', startDrill);
+        }
+        if (!stats.won) actions.appendChild(again);
+        if (drill) actions.appendChild(drill);
+        if (stats.won) actions.appendChild(again);
         const back = h('button', 'start-button secondary', '返回主選單', { type: 'button' });
         back.addEventListener('click', () => bridge.exit());
         actions.appendChild(back);
@@ -907,5 +1223,5 @@
         primary.focus({ preventScroll: true });
     }
 
-    window.TypingMode = { start, stop, isBusy, lockInfo, REWARDS, BEST_KEY };
+    window.TypingMode = { start, stop, isBusy, lockInfo, weakKeys, keyLabel, parseKeyStats, REWARDS, BEST_KEY, KEYS_KEY, DRILL_PATH, DRILL_NAME: LEVELS.drill.name, sprintBest, formatSeconds, SPRINT_KEY, SPRINT_PATH, SPRINT_NAME: LEVELS.atoz.name };
 })();

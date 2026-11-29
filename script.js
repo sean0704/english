@@ -1899,6 +1899,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `擊殺每關小 Boss +${TYPING_REWARDS.DAILY_CLEAR}（5 關共 +${TYPING_REWARDS.DAILY_CLEAR * 5}）。`,
         `擊殺最終魔王 +${TYPING_REWARDS.BOSS_DAILY_CLEAR}。`,
         '同一關每天只算一次，重打不會再拿。',
+        '🎯 弱點加強和 ⏱️ A 到 Z 計時挑戰不計點數。',
     ];
 
     function getPointsInfoTexts(mode) {
@@ -2145,8 +2146,70 @@ document.addEventListener('DOMContentLoaded', () => {
             grid.appendChild(card);
         });
         typingCardsEl.appendChild(grid);
+        typingCardsEl.appendChild(buildTypingDrillEntry());
+        if (typeof typing.sprintBest === 'function') typingCardsEl.appendChild(buildTypingSprintEntry());
         typingCardsCleared = clearedNow;
         if (hadFocus && selectedCard) selectedCard.focus({ preventScroll: true });
+    }
+
+    // 弱點加強的入口：列出累積最常打錯的鍵，點了直接進練習（不在關卡清單裡、不計點數）。
+    // 還沒有弱點鍵時只顯示一行說明。只讀存檔，不寫入
+    function buildTypingDrillEntry() {
+        const typing = window.TypingMode;
+        const keys = typeof typing.weakKeys === 'function' ? typing.weakKeys(typing.parseKeyStats(readStorage(typing.KEYS_KEY))) : [];
+        if (!keys.length) return createEl('p', 'typing-drill-entry is-empty', '🎯 弱點加強：打完關卡後，這裡會列出你最常打錯的鍵。');
+        const entry = createEl('button', 'typing-drill-entry');
+        entry.type = 'button';
+        entry.appendChild(createEl('span', 'typing-drill-title', '🎯 弱點加強'));
+        const chips = createEl('span', 'typing-drill-keys');
+        keys.forEach(key => chips.appendChild(createEl('span', 'typing-key-chip', typing.keyLabel(key))));
+        entry.appendChild(chips);
+        entry.appendChild(createEl('span', 'typing-drill-note', '針對常打錯的鍵練習・不計點數'));
+        entry.setAttribute('aria-label', `弱點加強：針對 ${keys.map(typing.keyLabel).join('、')} 練習，不計點數`);
+        entry.addEventListener('click', () => {
+            if (wordListSelectEl.disabled) return;
+            launchTyping({ path: typing.DRILL_PATH, name: typing.DRILL_NAME, type: 'typing' }, false);
+        });
+        return entry;
+    }
+
+    // A 到 Z 計時挑戰的入口：顯示最佳秒數（不在關卡清單裡、不計點數）。只讀存檔，不寫入
+    function buildTypingSprintEntry() {
+        const typing = window.TypingMode;
+        const best = typing.sprintBest(readStorage(typing.SPRINT_KEY));
+        const note = best ? `最佳 ${typing.formatSeconds(best)} 秒` : '還沒挑戰過';
+        const entry = createEl('button', 'typing-drill-entry');
+        entry.type = 'button';
+        entry.appendChild(createEl('span', 'typing-drill-title', `⏱️ ${typing.SPRINT_NAME}`));
+        entry.appendChild(createEl('span', `typing-drill-note${best ? ' is-best' : ''}`, `${best ? '🏅 ' : ''}${note}`));
+        entry.appendChild(createEl('span', 'typing-drill-note', '比誰打得快・不計點數'));
+        entry.setAttribute('aria-label', `${typing.SPRINT_NAME}：${note}，不計點數`);
+        entry.addEventListener('click', () => {
+            if (wordListSelectEl.disabled) return;
+            launchTyping({ path: typing.SPRINT_PATH, name: typing.SPRINT_NAME, type: 'typing' }, false);
+        });
+        return entry;
+    }
+
+    // 進入英打練習（題目與畫面都在 typing.js）。remember：要不要記住這次選的關卡；弱點加強不是關卡，不記
+    async function launchTyping(listInfo, remember) {
+        if (isStartingGame) return;
+        isStartingGame = true;
+        const ready = await loadTypingAssets();
+        isStartingGame = false;
+        if (!ready) {
+            showDialog({ title: '載入失敗', message: '英打練習的程式沒有載入成功，請重新整理頁面再試一次。' });
+            return;
+        }
+        if (remember) saveSelection();
+        startContainer.style.display = 'none';
+        gameContainer.style.display = 'none';
+        spellingFormEl.style.display = 'none';
+        completionContainer.style.display = 'none';
+        trainerContainer.style.display = 'none';
+        typingContainer.style.display = 'block';
+        window.scrollTo(0, 0);
+        window.TypingMode.start(typingBridge, listInfo);
     }
 
     function updateUnitRewardsBadge() {
@@ -2229,22 +2292,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 英打練習：題目與畫面都在 typing.js
         if (mode === 'typing') {
-            isStartingGame = true;
-            const ready = await loadTypingAssets();
-            isStartingGame = false;
-            if (!ready) {
-                showDialog({ title: '載入失敗', message: '英打練習的程式沒有載入成功，請重新整理頁面再試一次。' });
-                return;
-            }
-            saveSelection();
-            startContainer.style.display = 'none';
-            gameContainer.style.display = 'none';
-            spellingFormEl.style.display = 'none';
-            completionContainer.style.display = 'none';
-            trainerContainer.style.display = 'none';
-            typingContainer.style.display = 'block';
-            window.scrollTo(0, 0);
-            window.TypingMode.start(typingBridge, listInfo);
+            await launchTyping(listInfo, true);
             return;
         }
 
