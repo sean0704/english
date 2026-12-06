@@ -1,0 +1,4325 @@
+{
+ "schema": 1,
+ "unit": {
+  "id": "u5",
+  "title": "八上 Unit 5",
+  "subtitle": "How Do We Go to the Hotel?"
+ },
+ "points": [
+  {
+   "id": "how_by",
+   "label": "How 問交通方式（by＋交通工具／on foot）"
+  },
+  {
+   "id": "take_ride",
+   "label": "take／ride／drive＋交通工具"
+  },
+  {
+   "id": "where_prep",
+   "label": "Where 問位置（位置介系詞）"
+  },
+  {
+   "id": "directions",
+   "label": "How 問路與指引方向"
+  },
+  {
+   "id": "go_ving",
+   "label": "go＋V-ing 與課文句型"
+  },
+  {
+   "id": "vocab",
+   "label": "單字"
+  },
+  {
+   "id": "reading",
+   "label": "閱讀理解"
+  },
+  {
+   "id": "mixed",
+   "label": "綜合"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "u5-c-how_by",
+   "point": "how_by",
+   "title": "How 問交通方式：by + 交通工具／on foot",
+   "blocks": [
+    {
+     "type": "rule",
+     "text": "問「怎麼去」用 How + 助動詞 + 主詞 + go/get to + 地點？回答用「by + 交通工具」；by 後面直接接單數的交通工具，中間不可以有 a、an、the，也不加 s。走路是 on foot。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "句型",
+      "例子"
+     ],
+     "rows": [
+      [
+       "How + do/does/did + 主詞 + go to + 地點?",
+       "How does she go to work?"
+      ],
+      [
+       "主詞 + go/get to + 地點 + by + 交通工具.",
+       "She goes to work by metro."
+      ],
+      [
+       "簡答：By + 交通工具.",
+       "By bus."
+      ],
+      [
+       "步行：on foot（= walk to + 地點）",
+       "We went there on foot. = We walked there."
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "en": "A: How did they go to the beach? B: They went there by taxi.",
+       "zh": "A：他們怎麼去海邊？B：他們搭計程車去。"
+      },
+      {
+       "en": "Vic goes to work by metro.",
+       "zh": "Vic 搭捷運上班。"
+      },
+      {
+       "en": "The library is near. We can go there on foot.",
+       "zh": "圖書館很近，我們可以走路去。"
+      },
+      {
+       "en": "How do you get to school?",
+       "zh": "你怎麼到學校？"
+      }
+     ]
+    },
+    {
+     "type": "traps",
+     "items": [
+      {
+       "wrong": "I go to school by a bus.",
+       "right": "I go to school by bus.",
+       "why": "by 後面的交通工具不加 a／an／the。"
+      },
+      {
+       "wrong": "We went there by foot.",
+       "right": "We went there on foot.",
+       "why": "走路是固定片語 on foot，不用 by。"
+      },
+      {
+       "wrong": "We went there on feet.",
+       "right": "We went there on foot.",
+       "why": "on foot 永遠用單數 foot。"
+      },
+      {
+       "wrong": "What do you go to school?",
+       "right": "How do you go to school?",
+       "why": "問「方式」要用 How，不是 What。"
+      },
+      {
+       "wrong": "How did he went to the zoo?",
+       "right": "How did he go to the zoo?",
+       "why": "did 後面的動詞要用原形。"
+      }
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "here、there、home 前面不加 to：go there by bus、get home by taxi。"
+    }
+   ]
+  },
+  {
+   "id": "u5-c-take_ride",
+   "point": "take_ride",
+   "title": "take／ride／drive + 交通工具",
+   "blocks": [
+    {
+     "type": "rule",
+     "text": "用動詞說交通方式時，動詞和交通工具之間要有 a、an、the 或所有格：take a bus、ride my bike、take the metro。句型是「動詞 + 冠詞 + 交通工具 + to + 地點」。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "動詞",
+      "搭配的交通工具"
+     ],
+     "rows": [
+      [
+       "take（搭乘）",
+       "a bus、a train、a taxi、a boat、a ship、a plane、the metro"
+      ],
+      [
+       "ride（騎）",
+       "a bike、a scooter、a motorcycle、a horse"
+      ],
+      [
+       "drive（開）",
+       "a car、a taxi、a truck（drive 後面的 a car 可以省略）"
+      ],
+      [
+       "fly（駕駛飛機）",
+       "a plane"
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "en": "My cousins took a bus to the post office.",
+       "zh": "我的表哥們搭公車到郵局。"
+      },
+      {
+       "en": "Robert rides a scooter to the zoo.",
+       "zh": "Robert 騎機車到動物園。"
+      },
+      {
+       "en": "Joe's mom drives to work.",
+       "zh": "Joe 的媽媽開車上班。"
+      },
+      {
+       "en": "Mom takes me to school on her scooter every day.",
+       "zh": "媽媽每天騎機車載我上學。"
+      }
+     ]
+    },
+    {
+     "type": "traps",
+     "items": [
+      {
+       "wrong": "He takes bus to school.",
+       "right": "He takes a bus to school.",
+       "why": "take 後面的交通工具前要有冠詞 a／the。"
+      },
+      {
+       "wrong": "She rides a bus to work by bike.",
+       "right": "She rides a bike to work.",
+       "why": "一句話只用一種說法：用動詞（ride a bike）或用 by bike，不要兩個一起用。"
+      },
+      {
+       "wrong": "He took a bus to there.",
+       "right": "He took a bus there.",
+       "why": "there 前面不加 to。"
+      },
+      {
+       "wrong": "My dad drived me to the park.",
+       "right": "My dad drove me to the park.",
+       "why": "drive 的過去式是 drove；take → took、ride → rode、fly → flew。"
+      },
+      {
+       "wrong": "Dad took me to school by his motorcycle.",
+       "right": "Dad took me to school on his motorcycle.",
+       "why": "交通工具前面有所有格或冠詞時不用 by；機車、腳踏車用 on，汽車用 in。"
+      }
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "兩種說法可以互換：He goes to school by bus. = He takes a bus to school.　by 那一句的動詞是 go，另一句的動詞就是 take／ride／drive。"
+    }
+   ]
+  },
+  {
+   "id": "u5-c-where_prep",
+   "point": "where_prep",
+   "title": "Where 問位置：位置介系詞",
+   "blocks": [
+    {
+     "type": "rule",
+     "text": "問某個地方在哪裡用 Where is + the + 場所？回答用 It's + 位置介系詞片語。問路前先說 Excuse me. 比較有禮貌。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "片語",
+      "意思",
+      "例子"
+     ],
+     "rows": [
+      [
+       "next to + 場所",
+       "在…旁邊",
+       "It's next to the hospital."
+      ],
+      [
+       "across from + 場所",
+       "在…對面",
+       "It's across from the bank."
+      ],
+      [
+       "between A and B",
+       "在 A 和 B 中間",
+       "It's between the temple and the library."
+      ],
+      [
+       "on the corner of A and B",
+       "在 A 街和 B 路的轉角",
+       "It's on the corner of First Street and Park Road."
+      ],
+      [
+       "on the right／left",
+       "在右邊／左邊",
+       "It's on your left."
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "en": "A: Excuse me. Where is the bank? B: It's next to the hospital.",
+       "zh": "A：不好意思，銀行在哪裡？B：在醫院旁邊。"
+      },
+      {
+       "en": "The hotel is across from a supermarket.",
+       "zh": "飯店在一家超市對面。"
+      },
+      {
+       "en": "The police station is between the bookstore and the temple.",
+       "zh": "警察局在書店和廟的中間。"
+      },
+      {
+       "en": "It's on your left, next to the post office.",
+       "zh": "它在你的左邊，郵局隔壁。"
+      }
+     ]
+    },
+    {
+     "type": "traps",
+     "items": [
+      {
+       "wrong": "It's across the bank.",
+       "right": "It's across from the bank.",
+       "why": "「在…對面」是 across from，from 不能漏。"
+      },
+      {
+       "wrong": "It's next the park.",
+       "right": "It's next to the park.",
+       "why": "「在…旁邊」是 next to，to 不能漏。"
+      },
+      {
+       "wrong": "It's between the bank to the park.",
+       "right": "It's between the bank and the park.",
+       "why": "between 要和 and 搭配。"
+      },
+      {
+       "wrong": "It's in the right.",
+       "right": "It's on the right.",
+       "why": "在右邊／左邊用 on。"
+      },
+      {
+       "wrong": "Where the post office is?",
+       "right": "Where is the post office?",
+       "why": "問句的 be 動詞要放在主詞前面。"
+      }
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "on the right 是「在右邊」（講位置）；turn right 是「右轉」（講動作），turn 後面直接接 right／left，不加 on the。"
+    }
+   ]
+  },
+  {
+   "id": "u5-c-directions",
+   "point": "directions",
+   "title": "How 問路與指引方向",
+   "blocks": [
+    {
+     "type": "rule",
+     "text": "問怎麼走用 How do/can I get to + 地點？指路用祈使句（原形動詞開頭）：Go straight.／Turn left.／Go along the street.，再加上「走多遠、在哪裡轉」。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "要說的事",
+      "句型",
+      "例子"
+     ],
+     "rows": [
+      [
+       "直走…個街區",
+       "Go straight for + 數字 + block(s).",
+       "Go straight for two blocks."
+      ],
+      [
+       "在…右／左轉",
+       "Turn right/left at + 地點（轉角、店家）.",
+       "Turn left at the corner."
+      ],
+      [
+       "轉進…路",
+       "Turn right/left on + 街道名.",
+       "Turn left on Berkeley Street."
+      ],
+      [
+       "沿著…走",
+       "Go along/down/up + 街道.",
+       "Go along the street for two blocks."
+      ],
+      [
+       "搭車到哪下車",
+       "Take + 車 + and get off at + 站名.",
+       "Take Bus 235 and get off at Museum Station."
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "en": "Excuse me. How do we get to the May Fair Hotel?",
+       "zh": "不好意思，請問我們要怎麼到 May Fair 飯店？"
+      },
+      {
+       "en": "Go straight and turn left on Berkeley Street.",
+       "zh": "直走，然後在 Berkeley 街左轉。"
+      },
+      {
+       "en": "Go down this road for one block and turn left at the library.",
+       "zh": "沿著這條路走一個街區，在圖書館左轉。"
+      },
+      {
+       "en": "Is there a post office near here?",
+       "zh": "這附近有郵局嗎？"
+      }
+     ]
+    },
+    {
+     "type": "traps",
+     "items": [
+      {
+       "wrong": "Turn to left at the bank.",
+       "right": "Turn left at the bank.",
+       "why": "turn 後面直接接 left／right，不加 to。"
+      },
+      {
+       "wrong": "Go straight for two block.",
+       "right": "Go straight for two blocks.",
+       "why": "two 以上要用複數 blocks。"
+      },
+      {
+       "wrong": "How do I get the station?",
+       "right": "How do I get to the station?",
+       "why": "get to + 地點才是「到達」，to 不能漏。"
+      },
+      {
+       "wrong": "You going straight and turn right.",
+       "right": "Go straight and turn right.",
+       "why": "指路用祈使句，直接用原形動詞開頭。"
+      },
+      {
+       "wrong": "Turn right on the bank.",
+       "right": "Turn right at the bank.",
+       "why": "在某個「點」（店家、轉角）轉彎用 at；轉進某條「路」才用 on。"
+      }
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "How do I get to…? 多半在問「路線怎麼走」；How do I go to…? 多半在問「用什麼交通方式」。考題會看回答來決定。"
+    }
+   ]
+  },
+  {
+   "id": "u5-c-go_ving",
+   "point": "go_ving",
+   "title": "go + V-ing 與課文句型",
+   "blocks": [
+    {
+     "type": "rule",
+     "text": "go + V-ing 表示「去從事某種休閒活動」。時態只變 go（goes／went／is going），後面的 V-ing 不變。課文還有四個常考句型：be busy + V-ing、stop + to V、The plan is + to V、It is + 形容詞／名詞 + to V。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "句型",
+      "意思",
+      "例子"
+     ],
+     "rows": [
+      [
+       "go + V-ing",
+       "去做某活動",
+       "We went shopping last night."
+      ],
+      [
+       "be busy + V-ing",
+       "忙著做某事",
+       "I was busy taking pictures."
+      ],
+      [
+       "stop + to V",
+       "停下來去做另一件事",
+       "Many people stopped to listen."
+      ],
+      [
+       "stop + V-ing",
+       "停止正在做的事",
+       "Joe stopped practicing the violin."
+      ],
+      [
+       "The plan (for…) is + to V",
+       "計畫是要…",
+       "The plan for today was to see a play."
+      ],
+      [
+       "It is + 形容詞／名詞 + to V",
+       "做…是…的",
+       "It was a great experience to see the play."
+      ],
+      [
+       "What + (a/an) + 形容詞 + 名詞!",
+       "多麼…的…啊！",
+       "What a wonderful day!"
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "en": "Emily often goes jogging after work.",
+       "zh": "Emily 下班後常去慢跑。"
+      },
+      {
+       "en": "Mom went biking after she went shopping.",
+       "zh": "媽媽購物後去騎單車。"
+      },
+      {
+       "en": "I was busy taking pictures when the clock hit twelve.",
+       "zh": "鐘敲十二點時，我正忙著拍照。"
+      },
+      {
+       "en": "It was a great experience to see the famous play with my family.",
+       "zh": "和家人一起看那齣有名的戲是很棒的經驗。"
+      }
+     ]
+    },
+    {
+     "type": "traps",
+     "items": [
+      {
+       "wrong": "We went to shopping yesterday.",
+       "right": "We went shopping yesterday.",
+       "why": "go 和 V-ing 中間不加 to。"
+      },
+      {
+       "wrong": "She goes jog every morning.",
+       "right": "She goes jogging every morning.",
+       "why": "go 後面的活動要用 V-ing；jog 要重複字尾 g。"
+      },
+      {
+       "wrong": "I was busy to do my homework.",
+       "right": "I was busy doing my homework.",
+       "why": "be busy 後面接 V-ing，不接 to V。"
+      },
+      {
+       "wrong": "The plan for today is see a movie.",
+       "right": "The plan for today is to see a movie.",
+       "why": "be 動詞後面的動作要用 to V 當補語。"
+      },
+      {
+       "wrong": "What wonderful day!",
+       "right": "What a wonderful day!",
+       "why": "單數可數名詞前要有 a／an。"
+      }
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "常見的 go + V-ing：go shopping、go jogging、go biking、go sailing、go surfing、go sightseeing、go swimming、go camping、go picnicking。"
+    }
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "id": "u5-pcz-1",
+   "kind": "cloze",
+   "title": "A Day in Tainan",
+   "text": "Last Saturday, my family and I visited Tainan. We went there {{1}} train. The train station was far from our hotel, so we {{2}} a taxi there.\n\nAfter lunch, we went {{3}} along the old streets. There were many interesting shops. My sister was busy {{4}} pictures, and my parents bought some snacks.\n\nIn the evening, we walked to a night market near the hotel. It was a great experience {{5}} the local food there. What a wonderful day!"
+  },
+  {
+   "id": "u5-pcz-2",
+   "kind": "cloze",
+   "title": "Finding the Library",
+   "text": "Yesterday, a woman stopped me on the street. \"Excuse me. How do I {{1}} the city library?\" she asked.\n\n\"It's not far,\" I said. \"Go straight for two {{2}} and turn left {{3}} Park Road. You can see a big supermarket. The library is across {{4}} it.\"\n\n\"Thank you so much,\" she said. \"Can I go there on foot?\"\n\n\"Sure. It's only a ten-minute walk. You don't need {{5}} a bus.\""
+  },
+  {
+   "id": "u5-pcz-3",
+   "kind": "cloze",
+   "title": "My Way to School",
+   "text": "My name is Ben. My school is far from my home, so I can't go to school {{1}}. On weekdays, I {{2}} the bus with my sister. We wait at the bus stop next {{3}} the bank. The bus ride is about twenty minutes, and we get {{4}} at the stop in front of the school.\n\nLast Friday, we got up late and missed the bus. Dad {{5}} us to school in his car. We weren't late, but Dad was late for work. I felt sorry for him."
+  },
+  {
+   "id": "u5-pcz-4",
+   "kind": "cloze",
+   "title": "A New Neighbor",
+   "text": "Mr. Brown is my new neighbor. He moved here from the USA last month. He doesn't know our town well, so he often asks me {{1}} help.\n\nYesterday he wanted to send a package（包裹）. \"{{2}} is the post office?\" he asked. I told him, \"It's on the corner {{3}} Green Street and River Road. It's {{4}} the bank and the fire station.\" He found it easily.\n\nThis morning he gave me some cookies. \"Thank you for {{5}} me the way,\" he said. I am happy to have a nice neighbor."
+  },
+  {
+   "id": "u5-prd-1",
+   "kind": "reading",
+   "title": "A Trip to Kaohsiung",
+   "text": "Last weekend, Amy's family took a two-day trip to Kaohsiung. On Saturday morning, they took the high speed rail（高鐵）from Taipei. The ride was only ninety minutes, and they got to Kaohsiung around ten.\n\nFirst, they took the metro to their hotel and left their bags there. Then they went sightseeing by bike. They rode along the Love River and stopped to take pictures of the boats. Amy's little brother Tim was tired after an hour, so they stopped riding and had lunch at a small restaurant across from the river.\n\nIn the afternoon, they took a ship to Cijin（旗津）. It was only a ten-minute ride. They walked on the beach and ate seafood（海鮮）there. Amy's father wanted to go surfing, but the waves（海浪）were too small that day.\n\nOn Sunday, they went shopping at a big department store and bought some gifts for Amy's grandparents. They took the high speed rail home in the evening. \"What a wonderful trip!\" Amy said. \"It was a great experience to visit a city by bike, by metro, and by ship.\""
+  },
+  {
+   "id": "u5-prd-2",
+   "kind": "reading",
+   "title": "Where Is the Bookstore?",
+   "text": "(Lisa is a visitor in Sun Town. She is talking to a man on the street.)\n\nLisa: Excuse me, sir. Is there a bookstore near here?\nMan: Yes, there are two. Happy Bookstore is very near. Just go straight for one block. It's on your right, next to the bank.\nLisa: Does it sell English books?\nMan: Hmm, I don't think so. For English books, you need to go to Star Bookstore on Lake Road.\nLisa: How do I get there?\nMan: Go straight for two blocks and turn left on Lake Road. Walk along the road for about five minutes. You can see a fire station on your left. The bookstore is across from it.\nLisa: Is it far? Can I get there on foot?\nMan: It's a fifteen-minute walk. You can also take Bus 12 at the bus stop over there and get off at Lake Park. The bookstore is between the park and a toy store.\nLisa: I see. It's a nice day, so I want to walk. Thank you so much!\nMan: You're welcome. Have a nice day!"
+  },
+  {
+   "id": "u5-prd-3",
+   "kind": "reading",
+   "title": "YouBikes in the City",
+   "text": "In many cities in Taiwan, you can see yellow and white bikes on the street. They are YouBikes. People can rent（租）them at one station and return（歸還）them at another.\n\nUsing a YouBike is easy. First, you need a card or a phone. Then you take a bike at a station, ride it to another station, and put it back. There are stations near metro stations, schools, parks, and supermarkets, so it is easy to find one. Riding for thirty minutes doesn't cost much money.\n\nMany people ride YouBikes to work or school. Mr. Chang is one of them. He takes the metro every morning, gets off at City Hall Station, and then rides a YouBike to his office. \"My office is six blocks away from the metro station,\" he says. \"Going there on foot takes twenty minutes, but riding a bike only takes five. It is also good exercise.\"\n\nOn weekends, some families go biking along the river on YouBikes. They don't need to buy their own bikes or take them on the metro. Riding a bike is fun, and it is good for the Earth, too. Next time you visit a city in Taiwan, try to go sightseeing by YouBike!"
+  },
+  {
+   "id": "u5-prd-4",
+   "kind": "reading",
+   "title": "Class Trip to the Science Museum",
+   "text": "Dear students,\n\nOur class trip to the Science Museum is next Friday. Please read this carefully.\n\nHow do we go there?\nWe are going there by bus. The bus leaves the school gate at 8:00 in the morning. Please get to school before 7:50. The bus can't wait for late students. Late students need to go to the museum by metro: take the metro, get off at Museum Station, and walk for two blocks. The museum is on the corner of Science Road and First Street, across from a big park.\n\nWhat do we do there?\nIn the morning, we are seeing a science show on the first floor. After the show, you can visit the other floors with your group. Lunch is at 12:00 at the restaurant next to the museum shop. In the afternoon, we are going biking in the park for an hour. The bus leaves the museum at 3:30.\n\nWhat do you need?\nBring some water, a cap, and a little money. Wear your sports shoes. Don't bring toys or games.\n\nHave a great trip!\nMs. Lin"
+  }
+ ],
+ "items": [
+  {
+   "id": "u5-voc-001",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Taking the {{1}} is fast in Taipei. The trains come every few minutes.",
+   "blanks": [
+    {
+     "lead": "m",
+     "tail": "o",
+     "answer": "metro"
+    }
+   ],
+   "explain": "有 trains、班次密集的城市交通工具是「捷運」metro。前面有 the，take the metro 是固定搭配。"
+  },
+  {
+   "id": "u5-voc-002",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "We can't find our hotel, and we don't have a map. I think we are {{1}}.",
+   "blanks": [
+    {
+     "lead": "l",
+     "tail": "t",
+     "answer": "lost"
+    }
+   ],
+   "explain": "找不到飯店、又沒有地圖，就是「迷路了」：be lost。lost 在這裡是形容詞，放在 be 動詞後面。"
+  },
+  {
+   "id": "u5-voc-003",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "I don't know this city well. Let's look at the {{1}} on my phone and find the way.",
+   "blanks": [
+    {
+     "lead": "m",
+     "tail": "p",
+     "answer": "map"
+    }
+   ],
+   "explain": "不熟這個城市，要找路就看「地圖」map。look at the map 是「看地圖」。"
+  },
+  {
+   "id": "u5-voc-004",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "I don't know the way. Let's {{1}} that police officer for help.",
+   "blanks": [
+    {
+     "lead": "a",
+     "tail": "k",
+     "answer": "ask"
+    }
+   ],
+   "explain": "ask + 人 + for help 是「向某人求助」。Let's 後面要用原形動詞，所以是 ask。"
+  },
+  {
+   "id": "u5-voc-005",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Don't turn left or right. Just go {{1}} for two blocks, and you can see the bank.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "t",
+     "answer": "straight"
+    }
+   ],
+   "explain": "不左轉也不右轉，就是「直走」go straight。拼字注意中間是 aigh：str-aigh-t。"
+  },
+  {
+   "id": "u5-voc-006",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "We walked {{1}} the river and enjoyed the beautiful view.",
+   "blanks": [
+    {
+     "lead": "a",
+     "tail": "g",
+     "answer": "along"
+    }
+   ],
+   "explain": "walk along + 河／街道 是「沿著…走」。along 是介系詞，後面直接接名詞。"
+  },
+  {
+   "id": "u5-voc-007",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The library is not far. Go straight for three {{1}}, and it's on your left.",
+   "blanks": [
+    {
+     "lead": "b",
+     "tail": "s",
+     "answer": "blocks"
+    }
+   ],
+   "explain": "block 是「街區」，兩個路口之間算一個。前面是 three，要用複數 blocks；只寫 block 會錯。"
+  },
+  {
+   "id": "u5-voc-008",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The post office is on the {{1}} of First Street and Park Road.",
+   "blanks": [
+    {
+     "lead": "c",
+     "tail": "r",
+     "answer": "corner"
+    }
+   ],
+   "explain": "on the corner of A and B 是「在 A 和 B 的轉角」。兩條路交會的地方就是 corner。"
+  },
+  {
+   "id": "u5-voc-009",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Mom went to the {{1}} to buy some milk, eggs, and vegetables.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "t",
+     "answer": "supermarket"
+    }
+   ],
+   "explain": "可以一次買到牛奶、蛋和蔬菜的地方是「超市」supermarket，是一個字，中間不要空格。"
+  },
+  {
+   "id": "u5-voc-010",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "It rained a lot last night, so the {{1}} is still wet. Be careful when you walk.",
+   "blanks": [
+    {
+     "lead": "g",
+     "tail": "d",
+     "answer": "ground"
+    }
+   ],
+   "explain": "下過雨後是濕的、走路要小心的是「地面」ground。the ground floor 則是英式英語的「一樓」。"
+  },
+  {
+   "id": "u5-voc-011",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "A: Excuse me, {{1}}. Is this your wallet?\nB: Oh, yes. Thank you, young lady.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "r",
+     "answer": "sir"
+    }
+   ],
+   "explain": "對不認識的男性的禮貌稱呼是 sir（先生）；對女性則用 ma'am。Excuse me, sir. 是很常見的開場白。"
+  },
+  {
+   "id": "u5-voc-012",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "We {{1}} a bus to the museum yesterday. It was cheap and fast.",
+   "blanks": [
+    {
+     "lead": "t",
+     "tail": "k",
+     "answer": "took"
+    }
+   ],
+   "explain": "「搭」公車是 take a bus。句尾有 yesterday，要用過去式 took；take 是不規則動詞，不能寫 taked。"
+  },
+  {
+   "id": "u5-voc-013",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Most people write with their {{1}} hand, but my brother uses his left hand.",
+   "blanks": [
+    {
+     "lead": "r",
+     "tail": "t",
+     "answer": "right"
+    }
+   ],
+   "explain": "和 left（左邊）相對的是 right（右邊）。but 表示相反，所以前面是右手。"
+  },
+  {
+   "id": "u5-voc-014",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "They traveled to the island by {{1}}. They were on the sea for five hours.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "p",
+     "answer": "ship"
+    }
+   ],
+   "explain": "在海上航行五小時去小島，交通工具是「輪船」ship。by 後面不加冠詞也不加 s，所以是 by ship。"
+  },
+  {
+   "id": "u5-voc-015",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "It was raining and I was late, so I didn't wait for the bus. I took a {{1}}.",
+   "blanks": [
+    {
+     "lead": "t",
+     "tail": "i",
+     "answer": "taxi"
+    }
+   ],
+   "explain": "趕時間、不等公車，改搭「計程車」taxi。take a taxi 是「搭計程車」。"
+  },
+  {
+   "id": "u5-voc-016",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Kevin rides his {{1}} to school every day. It is good exercise for his legs.",
+   "blanks": [
+    {
+     "lead": "b",
+     "tail": "e",
+     "answer": "bike"
+    }
+   ],
+   "explain": "用腳踩、對腿是很好的運動的是「腳踏車」bike（= bicycle）。ride a bike 是「騎腳踏車」。"
+  },
+  {
+   "id": "u5-voc-017",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "My uncle loves to ride his {{1}} in the mountains. It is big, heavy, and very fast.",
+   "blanks": [
+    {
+     "lead": "m",
+     "tail": "e",
+     "answer": "motorcycle"
+    }
+   ],
+   "explain": "用 ride、又大又重又快的是「摩托車」motorcycle。拼字分成 motor + cycle 兩段記。"
+  },
+  {
+   "id": "u5-voc-018",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "In Taiwan, many people ride a {{1}} to work. It is small and easy to park（停車）.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "r",
+     "answer": "scooter"
+    }
+   ],
+   "explain": "臺灣路上最常見、小台好停車的是「機車」scooter。注意中間是兩個 o。"
+  },
+  {
+   "id": "u5-voc-019",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "I need to get some money. Is there a {{1}} near here?",
+   "blanks": [
+    {
+     "lead": "b",
+     "tail": "k",
+     "answer": "bank"
+    }
+   ],
+   "explain": "要領錢就要找「銀行」bank。bank 另一個意思是「河岸」（river bank）。"
+  },
+  {
+   "id": "u5-voc-020",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The little boy got a {{1}} car for his birthday, and he plays with it every day.",
+   "blanks": [
+    {
+     "lead": "t",
+     "tail": "y",
+     "answer": "toy"
+    }
+   ],
+   "explain": "小男孩生日拿到、每天玩的是「玩具」車：a toy car。toy store 是「玩具店」。"
+  },
+  {
+   "id": "u5-voc-021",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Grandpa is sick, so we are taking him to the {{1}} to see a doctor.",
+   "blanks": [
+    {
+     "lead": "h",
+     "tail": "l",
+     "answer": "hospital"
+    }
+   ],
+   "explain": "生病要去看醫生的地方是「醫院」hospital。字尾是 -tal，不要拼成 -tle。"
+  },
+  {
+   "id": "u5-voc-022",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "It's so hot today. Let's go swimming in the {{1}}.",
+   "blanks": [
+    {
+     "lead": "p",
+     "tail": "l",
+     "answer": "pool"
+    }
+   ],
+   "explain": "游泳的地方是「游泳池」(swimming) pool。注意是兩個 o。"
+  },
+  {
+   "id": "u5-voc-023",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Mr. Lin is a pilot（飛行員）. He {{1}} a plane from Taipei to Tokyo yesterday.",
+   "blanks": [
+    {
+     "lead": "f",
+     "tail": "w",
+     "answer": "flew"
+    }
+   ],
+   "explain": "「駕駛」飛機是 fly a plane。句尾有 yesterday，要用過去式 flew；fly 是不規則動詞，不能寫 flied。"
+  },
+  {
+   "id": "u5-voc-024",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Be careful with the ball! Don't {{1}} the window.",
+   "blanks": [
+    {
+     "lead": "h",
+     "tail": "t",
+     "answer": "hit"
+    }
+   ],
+   "explain": "球可能會「打到」窗戶：hit。Don't 後面用原形動詞。hit 的過去式也是 hit。"
+  },
+  {
+   "id": "u5-voc-025",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Listen! What's that strange {{1}}? Is someone at the door?",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "d",
+     "answer": "sound"
+    }
+   ],
+   "explain": "Listen! 提示是聽到的東西，所以是「聲音」sound。"
+  },
+  {
+   "id": "u5-voc-026",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The {{1}} is ringing. Class is over, and the students are leaving the classroom.",
+   "blanks": [
+    {
+     "lead": "b",
+     "tail": "l",
+     "answer": "bell"
+    }
+   ],
+   "explain": "會響（ring）、表示下課的是「鐘；鈴」bell。字尾是兩個 l。"
+  },
+  {
+   "id": "u5-voc-027",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Going camping in the mountains was a great {{1}}. I want to do it again.",
+   "blanks": [
+    {
+     "lead": "e",
+     "tail": "e",
+     "answer": "experience"
+    }
+   ],
+   "explain": "一次很棒、想再做一次的事，是一個很棒的「經驗」：a great experience。拼字是 ex-pe-ri-ence。"
+  },
+  {
+   "id": "u5-voc-028",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "We had a {{1}} time at the party. Everyone was happy.",
+   "blanks": [
+    {
+     "lead": "w",
+     "tail": "l",
+     "answer": "wonderful"
+    }
+   ],
+   "explain": "大家都很開心，所以是一段「美好的」時光：a wonderful time。字尾是 -ful，只有一個 l。"
+  },
+  {
+   "id": "u5-voc-029",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "We saw a {{1}} at the theater last night. The actors were great.",
+   "blanks": [
+    {
+     "lead": "p",
+     "tail": "y",
+     "answer": "play"
+    }
+   ],
+   "explain": "在劇院（theater）看、有演員演出的是「戲劇」play。這裡 play 是名詞，不是「玩」。"
+  },
+  {
+   "id": "u5-voc-030",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "A: What time did you get home last night?\nB: I'm not sure. {{1}} nine o'clock, I think.",
+   "blanks": [
+    {
+     "lead": "A",
+     "tail": "d",
+     "answer": "Around"
+    }
+   ],
+   "explain": "不確定確切時間，所以說「大約」九點：around nine o'clock。around 在這裡的意思和 about 一樣。"
+  },
+  {
+   "id": "u5-voc-031",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "We are visiting London next week. We plan to go {{1}} and take pictures of famous places.",
+   "blanks": [
+    {
+     "lead": "si",
+     "tail": "g",
+     "answer": "sightseeing"
+    }
+   ],
+   "explain": "去看有名的景點、拍照，是「觀光」：go sightseeing。這個字是 sight（景色）+ seeing 合成的。"
+  },
+  {
+   "id": "u5-voc-032",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The waves（海浪）are big today. Let's go {{1}} at the beach.",
+   "blanks": [
+    {
+     "lead": "su",
+     "tail": "g",
+     "answer": "surfing"
+    }
+   ],
+   "explain": "海浪很大、在海邊做的活動是「衝浪」：go surfing。go 後面的活動用 V-ing。"
+  },
+  {
+   "id": "u5-voc-033",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Emily goes {{1}} in the park every morning. She runs slowly for thirty minutes.",
+   "blanks": [
+    {
+     "lead": "j",
+     "tail": "g",
+     "answer": "jogging"
+    }
+   ],
+   "explain": "慢慢地跑三十分鐘就是「慢跑」：go jogging。jog 加 ing 要重複字尾 g。"
+  },
+  {
+   "id": "u5-voc-034",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "My uncle has a small boat. We often go {{1}} on the lake with him.",
+   "blanks": [
+    {
+     "lead": "sa",
+     "tail": "g",
+     "answer": "sailing"
+    }
+   ],
+   "explain": "有船、在湖上做的活動是「玩帆船；航行」：go sailing。"
+  },
+  {
+   "id": "u5-voc-035",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The park is very near. We can go there on {{1}}.",
+   "blanks": [
+    {
+     "lead": "f",
+     "tail": "t",
+     "answer": "foot"
+    }
+   ],
+   "explain": "很近所以用走的：on foot（步行）。這是固定片語，永遠用單數 foot，不能寫 feet。"
+  },
+  {
+   "id": "u5-voc-036",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The bakery is {{1}} from the school. Students just need to cross the street to buy bread.",
+   "blanks": [
+    {
+     "lead": "a",
+     "tail": "s",
+     "answer": "across"
+    }
+   ],
+   "explain": "過個馬路就到，表示麵包店在學校「對面」：across from。注意只有一個 c、兩個 s。"
+  },
+  {
+   "id": "u5-voc-037",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "I waited at the bus {{1}} for twenty minutes, but the bus didn't come.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "p",
+     "answer": "stop"
+    }
+   ],
+   "explain": "等公車的地方是「公車站」bus stop。火車站、捷運站才用 station。"
+  },
+  {
+   "id": "u5-voc-038",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The house is on fire! Call the fire {{1}} now!",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "n",
+     "answer": "station"
+    }
+   ],
+   "explain": "房子失火了要打給「消防局」fire station。police station 是警察局、train station 是火車站。"
+  },
+  {
+   "id": "u5-voc-039",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "I need to send this letter. Where is the post {{1}}?",
+   "blanks": [
+    {
+     "lead": "o",
+     "tail": "e",
+     "answer": "office"
+    }
+   ],
+   "explain": "寄信要去「郵局」post office，是兩個字。"
+  },
+  {
+   "id": "u5-voc-040",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Go down this road and {{1}} left at the bank. You can see the school on your right.",
+   "blanks": [
+    {
+     "lead": "t",
+     "tail": "n",
+     "answer": "turn"
+    }
+   ],
+   "explain": "「左轉」是 turn left。and 連接兩個祈使句動詞 Go 和 turn，都用原形。"
+  },
+  {
+   "id": "u5-ch-001",
+   "format": "choice",
+   "point": "how_by",
+   "prompt": "A: ___ do you go to work every day?\nB: By metro.",
+   "options": [
+    "What",
+    "When",
+    "How",
+    "Where"
+   ],
+   "answer": "How",
+   "explain": "回答是 By metro（搭捷運），是在說「方式」，所以問句用 How。What 問事物、Where 問地點、When 問時間，都對不上 By metro。"
+  },
+  {
+   "id": "u5-ch-002",
+   "format": "choice",
+   "point": "how_by",
+   "prompt": "I usually go to school by ___.",
+   "options": [
+    "bus",
+    "the bus",
+    "a bus",
+    "buses"
+   ],
+   "answer": "bus",
+   "explain": "by 後面直接接單數的交通工具，不加 a／an／the，也不加 s，所以是 by bus。by a bus 是最常見的錯。"
+  },
+  {
+   "id": "u5-ch-003",
+   "format": "choice",
+   "point": "how_by",
+   "prompt": "The supermarket is very near. We can go there ___ foot.",
+   "options": [
+    "with",
+    "by",
+    "in",
+    "on"
+   ],
+   "answer": "on",
+   "explain": "「步行」是固定片語 on foot。其他交通工具用 by（by bus、by bike），只有走路用 on，所以 by foot 是錯的。"
+  },
+  {
+   "id": "u5-ch-004",
+   "format": "choice",
+   "point": "how_by",
+   "prompt": "A: How did Tom and Mary get to the airport?\nB: ___",
+   "options": [
+    "By taxi.",
+    "Take taxi.",
+    "On taxi.",
+    "By a taxi."
+   ],
+   "answer": "By taxi.",
+   "explain": "用 How 問交通方式，簡答用「By + 交通工具」：By taxi。by 後面不加冠詞；on 只用在 on foot；Take taxi 少了冠詞，而且不是這裡要的簡答。"
+  },
+  {
+   "id": "u5-ch-005",
+   "format": "choice",
+   "point": "how_by",
+   "prompt": "A: How ___ your sister go to the library last Sunday?\nB: She went there by bike.",
+   "options": [
+    "does",
+    "did",
+    "was",
+    "is"
+   ],
+   "answer": "did",
+   "explain": "last Sunday 是過去的時間，回答也用過去式 went，所以助動詞用 did。問句裡有一般動詞 go，不能用 be 動詞 was／is。"
+  },
+  {
+   "id": "u5-ch-006",
+   "format": "choice",
+   "point": "how_by",
+   "prompt": "A: Did you go to the night market by scooter?\nB: No. It's near my house, so I went there ___.",
+   "options": [
+    "by foot",
+    "on feet",
+    "on foot",
+    "by walk"
+   ],
+   "answer": "on foot",
+   "explain": "離家很近，所以是走路去：on foot。on foot 是固定片語，介系詞用 on，而且永遠是單數 foot。"
+  },
+  {
+   "id": "u5-ch-007",
+   "format": "choice",
+   "point": "how_by",
+   "prompt": "My father goes to work ___, but my mother goes to work by metro.",
+   "options": [
+    "by a car",
+    "by car",
+    "on car",
+    "in car"
+   ],
+   "answer": "by car",
+   "explain": "by + 交通工具不加冠詞：by car。如果要用 in，必須有冠詞或所有格（in his car），所以 in car 不對。"
+  },
+  {
+   "id": "u5-ch-008",
+   "format": "choice",
+   "point": "how_by",
+   "prompt": "A: How does Mr. Wang get home after work?\nB: He ___ home by train.",
+   "options": [
+    "got",
+    "getting",
+    "gets",
+    "get"
+   ],
+   "answer": "gets",
+   "explain": "問句用 does，表示是平常的習慣，回答用現在簡單式；主詞 He 是第三人稱單數，動詞加 s：gets。home 前面不加 to。"
+  },
+  {
+   "id": "u5-ch-009",
+   "format": "choice",
+   "point": "how_by",
+   "prompt": "A: ___\nB: They went there by ship.",
+   "options": [
+    "How did they go to the island?",
+    "When did they go to the island?",
+    "Where did they go last week?",
+    "Why did they go to the island?"
+   ],
+   "answer": "How did they go to the island?",
+   "explain": "回答 by ship 是交通方式，所以問句是 How did they go…?。When 問時間、Why 問原因、Where 問地點，答案都不會是 by ship。"
+  },
+  {
+   "id": "u5-ch-010",
+   "format": "choice",
+   "point": "take_ride",
+   "prompt": "I'm tired. Let's ___ a taxi home.",
+   "options": [
+    "fly",
+    "by",
+    "take",
+    "ride"
+   ],
+   "answer": "take",
+   "explain": "「搭」計程車是 take a taxi。ride 用在騎腳踏車、機車；fly 是駕駛飛機；by 是介系詞，Let's 後面要接原形動詞。"
+  },
+  {
+   "id": "u5-ch-011",
+   "format": "choice",
+   "point": "take_ride",
+   "prompt": "My brother ___ his bike to the park every Saturday.",
+   "options": [
+    "takes",
+    "flies",
+    "drives",
+    "rides"
+   ],
+   "answer": "rides",
+   "explain": "「騎」腳踏車用 ride：ride a bike。drive 是開車，take 是搭乘（自己不操作），fly 是駕駛飛機。"
+  },
+  {
+   "id": "u5-ch-012",
+   "format": "choice",
+   "point": "take_ride",
+   "prompt": "Jeffrey ___ the bus to the museum the day before yesterday.",
+   "options": [
+    "took",
+    "taking",
+    "take",
+    "takes"
+   ],
+   "answer": "took",
+   "explain": "the day before yesterday（前天）是過去的時間，動詞用過去式 took。take 是不規則動詞：take → took。"
+  },
+  {
+   "id": "u5-ch-013",
+   "format": "choice",
+   "point": "take_ride",
+   "prompt": "Ms. Chen ___ to work every day. Her car is new and beautiful.",
+   "options": [
+    "drive",
+    "rides",
+    "drives",
+    "flies"
+   ],
+   "answer": "drives",
+   "explain": "後一句提到 Her car，所以是「開車」上班：drive (a car) to work，a car 可以省略。主詞是第三人稱單數，要加 s：drives。"
+  },
+  {
+   "id": "u5-ch-014",
+   "format": "choice",
+   "point": "take_ride",
+   "prompt": "We can walk to the zoo, or we can ___.",
+   "options": [
+    "by a bus",
+    "take a bus",
+    "by bus",
+    "take bus"
+   ],
+   "answer": "take a bus",
+   "explain": "can 後面要接原形動詞，所以用 take a bus；take 後面的交通工具要有冠詞。by bus 是介系詞片語，不能直接放在 can 後面。"
+  },
+  {
+   "id": "u5-ch-015",
+   "format": "choice",
+   "point": "take_ride",
+   "prompt": "Dad took me to school ___ his motorcycle this morning.",
+   "options": [
+    "at",
+    "by",
+    "on",
+    "in"
+   ],
+   "answer": "on",
+   "explain": "交通工具前面有所有格 his，就不能用 by。機車、腳踏車是「騎在上面」，用 on：on his motorcycle；汽車才用 in。"
+  },
+  {
+   "id": "u5-ch-016",
+   "format": "choice",
+   "point": "take_ride",
+   "prompt": "Kyle always drives to work, but today he took ___ metro.",
+   "options": [
+    "a",
+    "the",
+    "×",
+    "an"
+   ],
+   "answer": "the",
+   "explain": "「搭捷運」是 take the metro，捷運習慣用定冠詞 the。動詞 take 後面一定要有冠詞，所以不能空著。"
+  },
+  {
+   "id": "u5-ch-017",
+   "format": "choice",
+   "point": "take_ride",
+   "prompt": "My uncle is a pilot（飛行員）. He ___ a plane twenty hours a week.",
+   "options": [
+    "flies",
+    "rides",
+    "sails",
+    "drives"
+   ],
+   "answer": "flies",
+   "explain": "「駕駛」飛機用 fly a plane。主詞 He 是第三人稱單數，fly 去 y 加 ies：flies。ride 是騎、drive 是開車、sail 是駕船。"
+  },
+  {
+   "id": "u5-ch-018",
+   "format": "choice",
+   "point": "take_ride",
+   "prompt": "Mrs. Lin ___ her kids to school every morning. They don't need to take the bus.",
+   "options": [
+    "takes a car",
+    "drives to",
+    "rides",
+    "drives"
+   ],
+   "answer": "drives",
+   "explain": "「開車載某人去某地」是 drive + 人 + to + 地點：drives her kids to school。drives to 後面應該接地點，不能接 her kids。"
+  },
+  {
+   "id": "u5-ch-019",
+   "format": "choice",
+   "point": "where_prep",
+   "prompt": "The post office is not next to the temple; it's ___ it.",
+   "options": [
+    "next",
+    "between",
+    "in front",
+    "across from"
+   ],
+   "answer": "across from",
+   "explain": "「在…對面」是 across from + 場所。next 後面少了 to，in front 後面少了 of，between 要有 and 連接兩個地方，都不能直接接 it。"
+  },
+  {
+   "id": "u5-ch-020",
+   "format": "choice",
+   "point": "where_prep",
+   "prompt": "The police station is ___ the bookstore and the temple.",
+   "options": [
+    "on",
+    "between",
+    "across",
+    "next"
+   ],
+   "answer": "between",
+   "explain": "後面有 A and B 兩個地方，要用 between…and…（在…和…中間）。看到 and 連接兩個場所，先想到 between。"
+  },
+  {
+   "id": "u5-ch-021",
+   "format": "choice",
+   "point": "where_prep",
+   "prompt": "The bank is ___ the corner ___ Sea Road and Sky Street.",
+   "options": [
+    "at; with",
+    "in; to",
+    "on; of",
+    "near; on"
+   ],
+   "answer": "on; of",
+   "explain": "「在 A 和 B 的轉角」是 on the corner of A and B。corner 後面要用 of 帶出兩條路的名字。"
+  },
+  {
+   "id": "u5-ch-022",
+   "format": "choice",
+   "point": "where_prep",
+   "prompt": "A: Excuse me. Where is the toy store?\nB: It's ___ the hospital.",
+   "options": [
+    "between",
+    "next to",
+    "next",
+    "across"
+   ],
+   "answer": "next to",
+   "explain": "「在…旁邊」是 next to，to 不能漏；「在…對面」是 across from，from 也不能漏。只有 next to 是完整的。"
+  },
+  {
+   "id": "u5-ch-023",
+   "format": "choice",
+   "point": "where_prep",
+   "prompt": "The driver saw a new department store ___ his left.",
+   "options": [
+    "to",
+    "in",
+    "on",
+    "at"
+   ],
+   "answer": "on",
+   "explain": "「在某人的左邊／右邊」用 on：on his left、on your right。"
+  },
+  {
+   "id": "u5-ch-024",
+   "format": "choice",
+   "point": "where_prep",
+   "prompt": "A: ___ is the fire station?\nB: It's across from the park.",
+   "options": [
+    "How",
+    "Where",
+    "What",
+    "When"
+   ],
+   "answer": "Where",
+   "explain": "回答是 across from the park，在說「位置」，所以問句用 Where。How 是問方法或路線，回答會是 Go straight… 或 By bus。"
+  },
+  {
+   "id": "u5-ch-025",
+   "format": "choice",
+   "point": "where_prep",
+   "prompt": "A: Excuse me. Where is the bank?\nB: Do you see that temple? ___",
+   "options": [
+    "You can go there by bus.",
+    "The bank is across from it.",
+    "Well, I am lost.",
+    "You can ask for help."
+   ],
+   "answer": "The bank is across from it.",
+   "explain": "B 先指出一個明顯的地標（那間廟），接著應該用它說明銀行的位置：The bank is across from it。其他選項都沒有回答銀行在哪裡。"
+  },
+  {
+   "id": "u5-ch-026",
+   "format": "choice",
+   "point": "where_prep",
+   "prompt": "There ___ a supermarket between the bank and the hospital.",
+   "options": [
+    "has",
+    "are",
+    "have",
+    "is"
+   ],
+   "answer": "is",
+   "explain": "「某處有某物」用 There is／are，不用 have。後面的名詞 a supermarket 是單數，所以用 is。"
+  },
+  {
+   "id": "u5-ch-027",
+   "format": "choice",
+   "point": "where_prep",
+   "prompt": "Walk for two blocks. You can see the library on ___ right.",
+   "options": [
+    "your",
+    "a",
+    "yours",
+    "you"
+   ],
+   "answer": "your",
+   "explain": "「在你的右手邊」是 on your right，right 前面用所有格 your 或定冠詞 the。you 是主格、yours 是所有格代名詞，後面都不能接名詞。"
+  },
+  {
+   "id": "u5-ch-028",
+   "format": "choice",
+   "point": "directions",
+   "prompt": "Go straight for three blocks and turn ___ on Second Street.",
+   "options": [
+    "the left",
+    "left",
+    "your left",
+    "to left"
+   ],
+   "answer": "left",
+   "explain": "turn 後面直接接 left／right：turn left。on the left／on your left 是講「位置」時才用的，不能接在 turn 後面。"
+  },
+  {
+   "id": "u5-ch-029",
+   "format": "choice",
+   "point": "directions",
+   "prompt": "A: How do I get to Allan's Market?\nB: Go ___ this road and then turn right ___ Berlin Road.",
+   "options": [
+    "with; to",
+    "up; in",
+    "down; on",
+    "in; at"
+   ],
+   "answer": "down; on",
+   "explain": "「沿著這條路走」是 go down／up／along this road；「轉進某條路」是 turn right on + 路名。所以是 down; on。"
+  },
+  {
+   "id": "u5-ch-030",
+   "format": "choice",
+   "point": "directions",
+   "prompt": "Go straight for two ___. The hospital is on your right.",
+   "options": [
+    "blocks",
+    "block",
+    "streets",
+    "corner"
+   ],
+   "answer": "blocks",
+   "explain": "go straight for + 數字 + block(s) 是「直走…個街區」。two 後面要用複數 blocks。"
+  },
+  {
+   "id": "u5-ch-031",
+   "format": "choice",
+   "point": "directions",
+   "prompt": "Excuse me. How do we ___ the train station?",
+   "options": [
+    "get to",
+    "get off",
+    "go",
+    "get"
+   ],
+   "answer": "get to",
+   "explain": "「到達」某地是 get to + 地點，to 不能漏；go 後面也要有 to 才能接地點。get off 是「下車」，意思不對。"
+  },
+  {
+   "id": "u5-ch-032",
+   "format": "choice",
+   "point": "directions",
+   "prompt": "Turn right ___ the bookstore. The bus station is on the left.",
+   "options": [
+    "on",
+    "for",
+    "at",
+    "in"
+   ],
+   "answer": "at",
+   "explain": "在某個「點」（店家、轉角）轉彎用 at：turn right at the bookstore。on 是用在轉進某條路：turn right on Park Road。"
+  },
+  {
+   "id": "u5-ch-033",
+   "format": "choice",
+   "point": "directions",
+   "prompt": "A: Excuse me. How do we get to Papa's Bookstore?\nB: ___",
+   "options": [
+    "There are many nice books in it.",
+    "It opens at ten in the morning.",
+    "Go down Sun Street and then turn left on Apple Road.",
+    "We took a taxi there."
+   ],
+   "answer": "Go down Sun Street and then turn left on Apple Road.",
+   "explain": "How do we get to…? 是問路，要回答「怎麼走」：Go down…and then turn left…。We took a taxi there 是在講過去發生的事，不是在指路。"
+  },
+  {
+   "id": "u5-ch-034",
+   "format": "choice",
+   "point": "directions",
+   "prompt": "___ along the street for two blocks, and you can see the hotel.",
+   "options": [
+    "Goes",
+    "Going",
+    "To go",
+    "Go"
+   ],
+   "answer": "Go",
+   "explain": "指路用祈使句，直接用原形動詞開頭：Go along the street。這裡的 and 是「這樣做，然後就會…」。"
+  },
+  {
+   "id": "u5-ch-035",
+   "format": "choice",
+   "point": "directions",
+   "prompt": "You can take Bus 17 and ___ at City Hospital.",
+   "options": [
+    "get to",
+    "get up",
+    "get off",
+    "get on"
+   ],
+   "answer": "get off",
+   "explain": "搭公車到某一站「下車」是 get off at + 站名。get on 是上車、get up 是起床、get to 後面要直接接地點，不會再接 at。"
+  },
+  {
+   "id": "u5-ch-036",
+   "format": "choice",
+   "point": "directions",
+   "prompt": "A: ___\nB: Yes, there's one across the street.",
+   "options": [
+    "Is the post office big?",
+    "Where is the post office?",
+    "How do I get to the post office?",
+    "Is there a post office near here?"
+   ],
+   "answer": "Is there a post office near here?",
+   "explain": "回答是 Yes, there's one…，所以問句是 Is there a…? 的 Yes/No 問句。Where 和 How 開頭的問句不能用 Yes 回答。"
+  },
+  {
+   "id": "u5-ch-037",
+   "format": "choice",
+   "point": "go_ving",
+   "prompt": "The Whites went ___ at Shilin Night Market last Saturday.",
+   "options": [
+    "shopped",
+    "shop",
+    "shopping",
+    "to shopping"
+   ],
+   "answer": "shopping",
+   "explain": "go + V-ing 表示去從事某活動：went shopping。go 和 V-ing 中間不加 to；時態只變 go（went），後面一律是 V-ing。"
+  },
+  {
+   "id": "u5-ch-038",
+   "format": "choice",
+   "point": "go_ving",
+   "prompt": "My brother ___ with his friends last weekend.",
+   "options": [
+    "goes surf",
+    "surfs",
+    "went surfing",
+    "going surfing"
+   ],
+   "answer": "went surfing",
+   "explain": "last weekend 是過去的時間，go 用過去式 went，後面接 V-ing：went surfing。surfs 是現在式，goes surf 少了 ing。"
+  },
+  {
+   "id": "u5-ch-039",
+   "format": "choice",
+   "point": "go_ving",
+   "prompt": "When the clock hit eleven, we were busy ___ thank-you cards.",
+   "options": [
+    "writing",
+    "to write",
+    "wrote",
+    "write"
+   ],
+   "answer": "writing",
+   "explain": "be busy + V-ing 是「忙著做某事」：were busy writing。busy 後面不接 to V，也不接原形。"
+  },
+  {
+   "id": "u5-ch-040",
+   "format": "choice",
+   "point": "go_ving",
+   "prompt": "A: Why did you stop?\nB: I stopped ___ a rest. I'm tired.",
+   "options": [
+    "takes",
+    "to take",
+    "took",
+    "taking"
+   ],
+   "answer": "to take",
+   "explain": "累了所以停下來「去」休息：stop + to V（停下來去做另一件事）。stop taking a rest 會變成「停止休息」，意思相反。"
+  },
+  {
+   "id": "u5-ch-041",
+   "format": "choice",
+   "point": "go_ving",
+   "prompt": "Could you please stop ___ and be quiet? I'm studying.",
+   "options": [
+    "talked",
+    "talk",
+    "talking",
+    "to talk"
+   ],
+   "answer": "talking",
+   "explain": "要對方安靜，是請他「停止」正在做的事：stop + V-ing → stop talking。stop to talk 會變成「停下來開始講話」，意思不對。"
+  },
+  {
+   "id": "u5-ch-042",
+   "format": "choice",
+   "point": "go_ving",
+   "prompt": "Her plan for the holiday is ___ sailing.",
+   "options": [
+    "go to",
+    "goes",
+    "to go",
+    "went"
+   ],
+   "answer": "to go",
+   "explain": "The plan is + to V：「計畫是要去…」。be 動詞後面不能直接接原形動詞，要用不定詞 to go；go sailing 中間不加 to。"
+  },
+  {
+   "id": "u5-ch-043",
+   "format": "choice",
+   "point": "go_ving",
+   "prompt": "It was lovely ___ along the river bank with my dog.",
+   "options": [
+    "walk",
+    "walked",
+    "to walk",
+    "walks"
+   ],
+   "answer": "to walk",
+   "explain": "It is／was + 形容詞 + to V：It 是虛主詞，真正的主詞是後面的 to walk along the river bank。to 後面用原形。"
+  },
+  {
+   "id": "u5-ch-044",
+   "format": "choice",
+   "point": "go_ving",
+   "prompt": "___ beautiful day! Let's go biking by the river.",
+   "options": [
+    "What a",
+    "How a",
+    "What an",
+    "What"
+   ],
+   "answer": "What a",
+   "explain": "感嘆句：What + a/an + 形容詞 + 單數名詞！day 是單數可數名詞，beautiful 是子音開頭，所以用 What a。"
+  },
+  {
+   "id": "u5-ch-045",
+   "format": "choice",
+   "point": "go_ving",
+   "prompt": "Tom and his family went ___ a boat ride and enjoyed the beautiful river.",
+   "options": [
+    "on",
+    "in",
+    "with",
+    "at"
+   ],
+   "answer": "on",
+   "explain": "go on a boat ride 是「搭船遊覽」。go on + a + 活動 是「去參加某活動」，例如 go on a trip、go on a picnic。"
+  },
+  {
+   "id": "u5-ch-046",
+   "format": "choice",
+   "point": "go_ving",
+   "prompt": "My parents often go ___ in the park after dinner.",
+   "options": [
+    "jog",
+    "jogged",
+    "jogging",
+    "to jog"
+   ],
+   "answer": "jogging",
+   "explain": "go + V-ing：go jogging。often 表示習慣，go 用現在式；後面的活動永遠是 V-ing，jog 要重複 g 再加 ing。"
+  },
+  {
+   "id": "u5-dlg-001",
+   "format": "dialogue",
+   "point": "directions",
+   "prompt": "A: ___ How can I get to the bus station?\nB: Go straight and then turn right at the bookstore. It's on the left.",
+   "options": [
+    "What's wrong with you?",
+    "How are you doing?",
+    "May I help you?",
+    "Excuse me, sir."
+   ],
+   "answer": "Excuse me, sir.",
+   "explain": "向陌生人問路前，要先說 Excuse me 引起對方注意，才有禮貌。May I help you? 是店員或想幫忙的人說的話，不是問路的人說的。"
+  },
+  {
+   "id": "u5-dlg-002",
+   "format": "dialogue",
+   "point": "directions",
+   "prompt": "A: Where is the police station?\nB: ___",
+   "options": [
+    "Go straight and then turn left.",
+    "I went there by car.",
+    "We got there around seven thirty.",
+    "I'm a police officer."
+   ],
+   "answer": "Go straight and then turn left.",
+   "explain": "對方問警察局在哪裡，要告訴他位置或怎麼走：Go straight and then turn left。其他選項是在講自己怎麼去、幾點到、自己的職業，都沒有回答問題。"
+  },
+  {
+   "id": "u5-dlg-003",
+   "format": "dialogue",
+   "point": "how_by",
+   "prompt": "A: How did you go to the zoo?\nB: ___",
+   "options": [
+    "I took the metro there.",
+    "I got off the train ten minutes ago.",
+    "I'm driving my father's car to the zoo now.",
+    "Why don't you take a taxi there?"
+   ],
+   "answer": "I took the metro there.",
+   "explain": "How did you go…? 是問「過去」用什麼交通方式，要用過去式回答：I took the metro there。最後一個選項是現在進行式，時態不對。"
+  },
+  {
+   "id": "u5-dlg-004",
+   "format": "dialogue",
+   "point": "go_ving",
+   "prompt": "A: Didn't you go surfing in Kenting last year?\nB: ___",
+   "options": [
+    "Yes, I went sailing.",
+    "No, I didn't go swimming.",
+    "No. I went surfing for two days.",
+    "Yes, I went with Tom."
+   ],
+   "answer": "Yes, I went with Tom.",
+   "explain": "否定問句的回答和一般問句一樣：有做就說 Yes，沒做就說 No。Yes, I went with Tom 前後一致。「No. I went surfing…」前面說沒有、後面又說有，自相矛盾。"
+  },
+  {
+   "id": "u5-dlg-005",
+   "format": "dialogue",
+   "point": "go_ving",
+   "prompt": "A: I really enjoyed our vacation in the USA.\nB: Me too. ___",
+   "options": [
+    "When can we go sightseeing?",
+    "How did we get there?",
+    "What a wonderful trip!",
+    "What can we do later?"
+   ],
+   "answer": "What a wonderful trip!",
+   "explain": "B 說 Me too，表示也很喜歡這次假期，接著用感嘆句表達感受最自然：What a wonderful trip!（多棒的旅行啊！）"
+  },
+  {
+   "id": "u5-dlg-006",
+   "format": "dialogue",
+   "point": "how_by",
+   "prompt": "A: ___\nB: I usually take a bus to school.",
+   "options": [
+    "Did you take a bus to school?",
+    "How do you go to school?",
+    "Are you taking a bus to school now?",
+    "How often do you go to school?"
+   ],
+   "answer": "How do you go to school?",
+   "explain": "回答有 usually，是在講平常的交通方式，所以問句是現在簡單式的 How do you go to school?。Did…? 和 Are you…? 要用 Yes／No 回答。"
+  },
+  {
+   "id": "u5-dlg-007",
+   "format": "dialogue",
+   "point": "where_prep",
+   "prompt": "A: Excuse me. Is there a bank near here?\nB: ___",
+   "options": [
+    "Yes. There's one next to the supermarket.",
+    "No. It's across from the park.",
+    "Yes. I went there by bus.",
+    "By taxi."
+   ],
+   "answer": "Yes. There's one next to the supermarket.",
+   "explain": "Is there…? 用 Yes／No 回答，再補充位置：There's one next to the supermarket。「No. It's across from the park.」前面說沒有、後面又說出位置，互相矛盾。"
+  },
+  {
+   "id": "u5-dlg-008",
+   "format": "dialogue",
+   "point": "directions",
+   "prompt": "A: Do you know the way to the city library?\nB: ___ I'm not from here.",
+   "options": [
+    "Sorry, I don't know.",
+    "Sure. Go straight.",
+    "Yes, it's on the left.",
+    "You're welcome."
+   ],
+   "answer": "Sorry, I don't know.",
+   "explain": "後面說 I'm not from here（我不是本地人），表示他不知道路，所以前面是道歉並說不知道。"
+  },
+  {
+   "id": "u5-dlg-009",
+   "format": "dialogue",
+   "point": "directions",
+   "prompt": "A: Thank you for showing me the way.\nB: ___",
+   "options": [
+    "You're welcome.",
+    "Go straight.",
+    "Excuse me.",
+    "I'm lost."
+   ],
+   "answer": "You're welcome.",
+   "explain": "對方道謝，回答 You're welcome.（不客氣）。Excuse me 是開口問路前說的，不是回應道謝。"
+  },
+  {
+   "id": "u5-dlg-010",
+   "format": "dialogue",
+   "point": "how_by",
+   "prompt": "A: The museum is far from here. How do we get there?\nB: ___",
+   "options": [
+    "Let's take the metro.",
+    "It's next to the park.",
+    "We went there last week.",
+    "Let's go on foot."
+   ],
+   "answer": "Let's take the metro.",
+   "explain": "前面說博物館很遠（far），所以不適合走路，建議搭捷運最合理。It's next to the park 是在回答位置，不是回答怎麼去。"
+  },
+  {
+   "id": "u5-dlg-011",
+   "format": "dialogue",
+   "point": "mixed",
+   "prompt": "A: Are we lost?\nB: ___ Let's look at the map again.",
+   "options": [
+    "No, we aren't.",
+    "Yes, we know the way.",
+    "I think so.",
+    "It's a wonderful day."
+   ],
+   "answer": "I think so.",
+   "explain": "後面說「我們再看一次地圖吧」，表示真的迷路了，所以回答 I think so（我想是的）。No, we aren't 和後面要再看地圖的做法不合。"
+  },
+  {
+   "id": "u5-dlg-012",
+   "format": "dialogue",
+   "point": "mixed",
+   "prompt": "A: How was your trip to London?\nB: ___ We saw a play and went sightseeing.",
+   "options": [
+    "For five days.",
+    "By plane.",
+    "It was a great experience.",
+    "It's in the UK."
+   ],
+   "answer": "It was a great experience.",
+   "explain": "How was…? 是問「感覺如何」，要回答評價：It was a great experience。By plane 回答 How did you go?；For five days 回答 How long?"
+  },
+  {
+   "id": "u5-dlg-013",
+   "format": "dialogue",
+   "point": "take_ride",
+   "prompt": "A: Did you take a bus to school today?\nB: ___",
+   "options": [
+    "Yes, I walked to school.",
+    "Yes, by taxi.",
+    "No, my dad drove me to school.",
+    "No, I took a bus."
+   ],
+   "answer": "No, my dad drove me to school.",
+   "explain": "Did you take a bus…? 回答 No 之後，要說出別的方式：我爸開車載我。Yes 後面卻說走路或搭計程車、No 後面卻說搭公車，都自相矛盾。"
+  },
+  {
+   "id": "u5-dlg-014",
+   "format": "dialogue",
+   "point": "where_prep",
+   "prompt": "A: Excuse me. Where is Room 506?\nB: ___",
+   "options": [
+    "It's on five floor.",
+    "It's five rooms.",
+    "Go there by bus.",
+    "It's on the fifth floor."
+   ],
+   "answer": "It's on the fifth floor.",
+   "explain": "506 室在五樓。樓層要用序數：on the fifth floor。five floor 沒有用序數，也少了 the。"
+  },
+  {
+   "id": "u5-vf-001",
+   "format": "verbform",
+   "point": "how_by",
+   "prompt": "A: How {{1}} (do) your father go to work?\nB: He goes to work by car.",
+   "blanks": [
+    {
+     "answer": "does"
+    }
+   ],
+   "explain": "主詞 your father 是第三人稱單數，回答也用現在式 goes，所以助動詞是 does。does 後面的動詞 go 保持原形。"
+  },
+  {
+   "id": "u5-vf-002",
+   "format": "verbform",
+   "point": "how_by",
+   "prompt": "We {{1}} (go) to the museum by metro last Sunday.",
+   "blanks": [
+    {
+     "answer": "went"
+    }
+   ],
+   "explain": "last Sunday 是過去的時間，go 要用過去式 went。go 是不規則動詞，不能寫 goed。"
+  },
+  {
+   "id": "u5-vf-003",
+   "format": "verbform",
+   "point": "how_by",
+   "prompt": "My grandma is over seventy, but she {{1}} (walk) to the market every morning.",
+   "blanks": [
+    {
+     "answer": "walks"
+    }
+   ],
+   "explain": "every morning 表示習慣，用現在簡單式；主詞 she 是第三人稱單數，動詞加 s：walks。walk to + 地點 = go to + 地點 + on foot。"
+  },
+  {
+   "id": "u5-vf-004",
+   "format": "verbform",
+   "point": "how_by",
+   "prompt": "A: How did you get here?\nB: I {{1}} (come) here on foot.",
+   "blanks": [
+    {
+     "answer": "came"
+    }
+   ],
+   "explain": "問句用 did，是在問過去的事，回答要用過去式：come → came。come 是不規則動詞。"
+  },
+  {
+   "id": "u5-vf-005",
+   "format": "verbform",
+   "point": "take_ride",
+   "prompt": "Jason {{1}} (ride) his bike to school yesterday.",
+   "blanks": [
+    {
+     "answer": "rode"
+    }
+   ],
+   "explain": "yesterday 是過去的時間，ride 的過去式是 rode（不規則），不能寫 rided。"
+  },
+  {
+   "id": "u5-vf-006",
+   "format": "verbform",
+   "point": "take_ride",
+   "prompt": "My mom {{1}} (drive) me to the hospital last night.",
+   "blanks": [
+    {
+     "answer": "drove"
+    }
+   ],
+   "explain": "last night 是過去的時間，drive 的過去式是 drove（不規則），不能寫 drived。drive + 人 + to + 地點 是「開車載某人去某地」。"
+  },
+  {
+   "id": "u5-vf-007",
+   "format": "verbform",
+   "point": "take_ride",
+   "prompt": "Tina usually {{1}} (take) the metro to work.",
+   "blanks": [
+    {
+     "answer": "takes"
+    }
+   ],
+   "explain": "usually 表示習慣，用現在簡單式；主詞 Tina 是第三人稱單數，take 加 s：takes。"
+  },
+  {
+   "id": "u5-vf-008",
+   "format": "verbform",
+   "point": "take_ride",
+   "prompt": "The pilot {{1}} (fly) a plane to Japan two days ago.",
+   "blanks": [
+    {
+     "answer": "flew"
+    }
+   ],
+   "explain": "two days ago 是過去的時間，fly 的過去式是 flew（不規則），不能寫 flied。"
+  },
+  {
+   "id": "u5-vf-009",
+   "format": "verbform",
+   "point": "take_ride",
+   "prompt": "We didn't {{1}} (take) a taxi to the airport. We took a bus.",
+   "blanks": [
+    {
+     "answer": "take"
+    }
+   ],
+   "explain": "didn't 後面的動詞要用原形 take。過去式已經表現在 did 上面了，寫成 didn't took 是最常見的錯。"
+  },
+  {
+   "id": "u5-vf-010",
+   "format": "verbform",
+   "point": "take_ride",
+   "prompt": "Look! Kevin {{1}} (ride) a scooter over there.",
+   "blanks": [
+    {
+     "answer": "is riding"
+    }
+   ],
+   "explain": "Look! 表示動作現在正在發生，用現在進行式 is + V-ing。ride 去 e 加 ing：is riding。"
+  },
+  {
+   "id": "u5-vf-011",
+   "format": "verbform",
+   "point": "take_ride",
+   "prompt": "Does your sister {{1}} (ride) a scooter to work?",
+   "blanks": [
+    {
+     "answer": "ride"
+    }
+   ],
+   "explain": "Does 開頭的問句，後面的動詞用原形 ride。第三人稱單數的 s 已經在 does 上面了，不能再寫 rides。"
+  },
+  {
+   "id": "u5-vf-012",
+   "format": "verbform",
+   "point": "take_ride",
+   "prompt": "They {{1}} (take) a ship to the island last summer.",
+   "blanks": [
+    {
+     "answer": "took"
+    }
+   ],
+   "explain": "last summer 是過去的時間，take 的過去式是 took（不規則）。"
+  },
+  {
+   "id": "u5-vf-013",
+   "format": "verbform",
+   "point": "where_prep",
+   "prompt": "There {{1}} (be) two banks on this street.",
+   "blanks": [
+    {
+     "answer": "are"
+    }
+   ],
+   "explain": "There is／are 的 be 動詞要看後面的名詞：two banks 是複數，所以用 are。"
+  },
+  {
+   "id": "u5-vf-014",
+   "format": "verbform",
+   "point": "where_prep",
+   "prompt": "Excuse me. Where {{1}} (be) the post office and the bank?",
+   "blanks": [
+    {
+     "answer": "are"
+    }
+   ],
+   "explain": "主詞是 the post office and the bank，兩個地方，是複數，所以用 are。只看到前面的 the post office 就寫 is 會錯。"
+  },
+  {
+   "id": "u5-vf-015",
+   "format": "verbform",
+   "point": "where_prep",
+   "prompt": "A: Where {{1}} (be) you at nine last night?\nB: I was at the supermarket.",
+   "blanks": [
+    {
+     "answer": "were"
+    }
+   ],
+   "explain": "last night 是過去的時間，回答也用 was；主詞是 you，be 動詞的過去式要用 were。"
+  },
+  {
+   "id": "u5-vf-016",
+   "format": "verbform",
+   "point": "directions",
+   "prompt": "{{1}} (turn) left at the corner, and you can see the bank.",
+   "blanks": [
+    {
+     "answer": "Turn"
+    }
+   ],
+   "explain": "指路用祈使句，句首直接用原形動詞 Turn。不用加主詞 You，也不能寫成 Turning 或 To turn。"
+  },
+  {
+   "id": "u5-vf-017",
+   "format": "verbform",
+   "point": "directions",
+   "prompt": "You can {{1}} (go) down this street for two blocks.",
+   "blanks": [
+    {
+     "answer": "go"
+    }
+   ],
+   "explain": "助動詞 can 後面的動詞要用原形：can go。"
+  },
+  {
+   "id": "u5-vf-018",
+   "format": "verbform",
+   "point": "directions",
+   "prompt": "Please {{1}} (take) Bus 235 and get off at Museum Station.",
+   "blanks": [
+    {
+     "answer": "take"
+    }
+   ],
+   "explain": "Please 後面接原形動詞，是有禮貌的祈使句：Please take…。後面的 get off 也是原形，用 and 連接。"
+  },
+  {
+   "id": "u5-vf-019",
+   "format": "verbform",
+   "point": "directions",
+   "prompt": "A: How can I {{1}} (get) to the toy store?\nB: Go straight for one block.",
+   "blanks": [
+    {
+     "answer": "get"
+    }
+   ],
+   "explain": "問句裡有助動詞 can，動詞用原形 get。How can I get to…? 是很常用的問路句型。"
+  },
+  {
+   "id": "u5-vf-020",
+   "format": "verbform",
+   "point": "directions",
+   "prompt": "Don't {{1}} (turn) right here. Go straight for one more block.",
+   "blanks": [
+    {
+     "answer": "turn"
+    }
+   ],
+   "explain": "否定的祈使句是 Don't + 原形動詞：Don't turn right。"
+  },
+  {
+   "id": "u5-vf-021",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "We often go {{1}} (shop) on weekends.",
+   "blanks": [
+    {
+     "answer": "shopping"
+    }
+   ],
+   "explain": "go + V-ing 表示去從事某活動。shop 是「子音＋母音＋子音」結尾，要重複 p 再加 ing：shopping。"
+  },
+  {
+   "id": "u5-vf-022",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "My father went {{1}} (jog) in the park this morning.",
+   "blanks": [
+    {
+     "answer": "jogging"
+    }
+   ],
+   "explain": "go + V-ing：went jogging。jog 要重複字尾 g 再加 ing。時態只變 go，後面的 V-ing 不變。"
+  },
+  {
+   "id": "u5-vf-023",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "Let's go {{1}} (bike) along the river.",
+   "blanks": [
+    {
+     "answer": "biking"
+    }
+   ],
+   "explain": "go + V-ing：go biking（去騎單車）。bike 字尾是 e，要去 e 再加 ing。"
+  },
+  {
+   "id": "u5-vf-024",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "I was busy {{1}} (take) pictures when the clock hit twelve.",
+   "blanks": [
+    {
+     "answer": "taking"
+    }
+   ],
+   "explain": "be busy + V-ing 是「忙著做某事」。take 去 e 加 ing：taking。busy 後面不接 to V。"
+  },
+  {
+   "id": "u5-vf-025",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "The sound of the bells was beautiful, so many people stopped {{1}} (listen).",
+   "blanks": [
+    {
+     "answer": "to listen"
+    }
+   ],
+   "explain": "鐘聲很美，所以大家停下原本在做的事「去」聽：stop + to V。如果寫 stopped listening，會變成「不聽了」，和前半句的意思相反。"
+  },
+  {
+   "id": "u5-vf-026",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "The baby is sleeping. Please stop {{1}} (sing).",
+   "blanks": [
+    {
+     "answer": "singing"
+    }
+   ],
+   "explain": "寶寶在睡覺，所以請對方「停止」唱歌：stop + V-ing。如果寫 stop to sing，會變成「停下來開始唱歌」。"
+  },
+  {
+   "id": "u5-vf-027",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "The plan for tomorrow is {{1}} (visit) the museum.",
+   "blanks": [
+    {
+     "answer": "to visit"
+    }
+   ],
+   "explain": "The plan is + to V：be 動詞後面用不定詞當補語，說明計畫的內容。is 後面不能直接接原形動詞。"
+  },
+  {
+   "id": "u5-vf-028",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "It was a great experience {{1}} (see) the famous play.",
+   "blanks": [
+    {
+     "answer": "to see"
+    }
+   ],
+   "explain": "It 是虛主詞，真正的主詞是後面的不定詞片語：to see the famous play。"
+  },
+  {
+   "id": "u5-vf-029",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "Amy {{1}} (go) surfing with her cousins last summer.",
+   "blanks": [
+    {
+     "answer": "went"
+    }
+   ],
+   "explain": "last summer 是過去的時間，go 用過去式 went；後面的 surfing 不變。"
+  },
+  {
+   "id": "u5-vf-030",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "My sister {{1}} (go) shopping with her friends every Sunday.",
+   "blanks": [
+    {
+     "answer": "goes"
+    }
+   ],
+   "explain": "every Sunday 表示習慣，用現在簡單式；主詞 My sister 是第三人稱單數，go 加 es：goes。"
+  },
+  {
+   "id": "u5-vf-031",
+   "format": "verbform",
+   "point": "go_ving",
+   "prompt": "Mom is busy {{1}} (cook) dinner now, so she can't talk on the phone.",
+   "blanks": [
+    {
+     "answer": "cooking"
+    }
+   ],
+   "explain": "be busy + V-ing：is busy cooking。常見錯誤是寫成 busy to cook。"
+  },
+  {
+   "id": "u5-ord-001",
+   "format": "order",
+   "point": "how_by",
+   "tiles": [
+    "by",
+    "goes to",
+    "My father",
+    "work",
+    "car"
+   ],
+   "answers": [
+    "My father goes to work by car."
+   ],
+   "explain": "先寫主詞和動詞 My father goes to work，交通方式 by car 放在最後。by 後面直接接 car，中間沒有冠詞。"
+  },
+  {
+   "id": "u5-ord-002",
+   "format": "order",
+   "point": "how_by",
+   "tiles": [
+    "did",
+    "How",
+    "to the airport",
+    "they",
+    "get"
+   ],
+   "answers": [
+    "How did they get to the airport?"
+   ],
+   "explain": "問句的順序是：疑問詞 How + 助動詞 did + 主詞 they + 原形動詞 get + to the airport。句尾要用問號。"
+  },
+  {
+   "id": "u5-ord-003",
+   "format": "order",
+   "point": "how_by",
+   "tiles": [
+    "on",
+    "We",
+    "foot",
+    "went to",
+    "the train station"
+   ],
+   "answers": [
+    "We went to the train station on foot."
+   ],
+   "explain": "on foot（步行）是固定片語，放在句尾說明方式：We went to the train station on foot。"
+  },
+  {
+   "id": "u5-ord-004",
+   "format": "order",
+   "point": "how_by",
+   "tiles": [
+    "by",
+    "are going to",
+    "We",
+    "taxi",
+    "the museum"
+   ],
+   "answers": [
+    "We are going to the museum by taxi."
+   ],
+   "explain": "先寫「去哪裡」are going to the museum，再寫「怎麼去」by taxi。地點在前、交通方式在後。"
+  },
+  {
+   "id": "u5-ord-005",
+   "format": "order",
+   "point": "how_by",
+   "tiles": [
+    "go to",
+    "does",
+    "school",
+    "How",
+    "your brother"
+   ],
+   "answers": [
+    "How does your brother go to school?"
+   ],
+   "explain": "How + does + 主詞 + 原形動詞。主詞 your brother 要放在 does 和 go 中間。"
+  },
+  {
+   "id": "u5-ord-006",
+   "format": "order",
+   "point": "take_ride",
+   "tiles": [
+    "to see",
+    "took",
+    "the bus",
+    "the play",
+    "We"
+   ],
+   "answers": [
+    "We took the bus to see the play."
+   ],
+   "explain": "We took the bus 是主要句子，後面的 to see the play 說明「目的」（搭公車去看戲）。"
+  },
+  {
+   "id": "u5-ord-007",
+   "format": "order",
+   "point": "take_ride",
+   "tiles": [
+    "his bike",
+    "rides",
+    "to the library",
+    "Tom",
+    "every day"
+   ],
+   "answers": [
+    "Tom rides his bike to the library every day."
+   ],
+   "explain": "ride + 交通工具 + to + 地點：rides his bike to the library。時間 every day 放句尾。"
+  },
+  {
+   "id": "u5-ord-008",
+   "format": "order",
+   "point": "take_ride",
+   "tiles": [
+    "drove",
+    "to the hospital",
+    "My uncle",
+    "me"
+   ],
+   "answers": [
+    "My uncle drove me to the hospital."
+   ],
+   "explain": "「開車載某人去某地」是 drive + 人 + to + 地點。人（me）要緊跟在動詞後面。"
+  },
+  {
+   "id": "u5-ord-009",
+   "format": "order",
+   "point": "take_ride",
+   "tiles": [
+    "a plane",
+    "The singer",
+    "to Taiwan",
+    "flew on"
+   ],
+   "answers": [
+    "The singer flew on a plane to Taiwan."
+   ],
+   "explain": "fly on a plane 是「搭飛機」。順序是：主詞 + flew on a plane + to + 地點。"
+  },
+  {
+   "id": "u5-ord-010",
+   "format": "order",
+   "point": "take_ride",
+   "zh": "媽媽騎機車載我上學。",
+   "tiles": [
+    "takes",
+    "on her scooter",
+    "Mom",
+    "me",
+    "to school"
+   ],
+   "answers": [
+    "Mom takes me to school on her scooter."
+   ],
+   "explain": "「騎車載某人去某地」是 take + 人 + to + 地點 + on + 所有格 + 車。交通方式 on her scooter 放最後。"
+  },
+  {
+   "id": "u5-ord-011",
+   "format": "order",
+   "point": "where_prep",
+   "tiles": [
+    "across from",
+    "is",
+    "The hotel",
+    "a supermarket"
+   ],
+   "answers": [
+    "The hotel is across from a supermarket."
+   ],
+   "explain": "主詞 + is + 位置介系詞片語。across from 後面接對面的那個地方 a supermarket。"
+  },
+  {
+   "id": "u5-ord-012",
+   "format": "order",
+   "point": "where_prep",
+   "tiles": [
+    "the bank",
+    "The toy store",
+    "and",
+    "is between",
+    "the hospital"
+   ],
+   "answers": [
+    "The toy store is between the bank and the hospital.",
+    "The toy store is between the hospital and the bank."
+   ],
+   "explain": "大寫開頭的 The toy store 是主詞。between A and B：between 後面接兩個地方，用 and 連接，兩個地方誰先誰後都可以。"
+  },
+  {
+   "id": "u5-ord-013",
+   "format": "order",
+   "point": "where_prep",
+   "tiles": [
+    "on the corner",
+    "The post office",
+    "of",
+    "is",
+    "First Street and Park Road"
+   ],
+   "answers": [
+    "The post office is on the corner of First Street and Park Road."
+   ],
+   "explain": "on the corner of A and B：corner 後面用 of 帶出兩條路。"
+  },
+  {
+   "id": "u5-ord-014",
+   "format": "order",
+   "point": "where_prep",
+   "tiles": [
+    "a fire station",
+    "Is there",
+    "near",
+    "here"
+   ],
+   "answers": [
+    "Is there a fire station near here?"
+   ],
+   "explain": "問「附近有沒有…」：Is there + a + 場所 + near here?。問句把 Is 放在 there 前面，句尾用問號。"
+  },
+  {
+   "id": "u5-ord-015",
+   "format": "order",
+   "point": "where_prep",
+   "tiles": [
+    "on",
+    "is",
+    "your right",
+    "The library"
+   ],
+   "answers": [
+    "The library is on your right."
+   ],
+   "explain": "「在你的右手邊」是 on your right，介系詞用 on。"
+  },
+  {
+   "id": "u5-ord-016",
+   "format": "order",
+   "point": "directions",
+   "tiles": [
+    "turn left",
+    "Go straight",
+    "on Park Road",
+    "and"
+   ],
+   "answers": [
+    "Go straight and turn left on Park Road."
+   ],
+   "explain": "大寫的 Go straight 放句首。兩個動作用 and 連接；on Park Road 接在 turn left 後面，表示轉進公園路。"
+  },
+  {
+   "id": "u5-ord-017",
+   "format": "order",
+   "point": "directions",
+   "tiles": [
+    "do",
+    "the May Fair Hotel",
+    "How",
+    "get to",
+    "we"
+   ],
+   "answers": [
+    "How do we get to the May Fair Hotel?"
+   ],
+   "explain": "How + do + 主詞 + get to + 地點？get to 是「到達」，後面直接接地點。"
+  },
+  {
+   "id": "u5-ord-018",
+   "format": "order",
+   "point": "directions",
+   "tiles": [
+    "for",
+    "the street",
+    "two blocks",
+    "Go along"
+   ],
+   "answers": [
+    "Go along the street for two blocks."
+   ],
+   "explain": "Go along the street（沿著街走）+ for two blocks（兩個街區）。先說沿著哪裡，再說走多遠。"
+  },
+  {
+   "id": "u5-ord-019",
+   "format": "order",
+   "point": "directions",
+   "tiles": [
+    "at",
+    "Turn right",
+    "of Green Street and River Road",
+    "the corner"
+   ],
+   "answers": [
+    "Turn right at the corner of Green Street and River Road."
+   ],
+   "explain": "在轉角轉彎用 at：Turn right at the corner of A and B。"
+  },
+  {
+   "id": "u5-ord-020",
+   "format": "order",
+   "point": "directions",
+   "tiles": [
+    "get off",
+    "Take Bus 17",
+    "at City Hospital",
+    "and"
+   ],
+   "answers": [
+    "Take Bus 17 and get off at City Hospital."
+   ],
+   "explain": "先搭車、再下車：Take Bus 17 and get off at + 站名。get off 是「下車」。"
+  },
+  {
+   "id": "u5-ord-021",
+   "format": "order",
+   "point": "go_ving",
+   "tiles": [
+    "went",
+    "last weekend",
+    "My family",
+    "shopping"
+   ],
+   "answers": [
+    "My family went shopping last weekend."
+   ],
+   "explain": "go + V-ing：went shopping 中間不加任何字。時間 last weekend 放句尾。"
+  },
+  {
+   "id": "u5-ord-022",
+   "format": "order",
+   "point": "go_ving",
+   "tiles": [
+    "busy",
+    "was",
+    "pictures",
+    "I",
+    "taking"
+   ],
+   "answers": [
+    "I was busy taking pictures."
+   ],
+   "explain": "be busy + V-ing：was busy taking pictures（忙著拍照）。"
+  },
+  {
+   "id": "u5-ord-023",
+   "format": "order",
+   "point": "go_ving",
+   "tiles": [
+    "to listen",
+    "Many people",
+    "to the music",
+    "stopped"
+   ],
+   "answers": [
+    "Many people stopped to listen to the music."
+   ],
+   "explain": "stop + to V 是「停下來去做某事」：stopped to listen。listen to + 聽的東西，所以後面再接 to the music。"
+  },
+  {
+   "id": "u5-ord-024",
+   "format": "order",
+   "point": "go_ving",
+   "tiles": [
+    "a great experience",
+    "It was",
+    "the play",
+    "to see"
+   ],
+   "answers": [
+    "It was a great experience to see the play."
+   ],
+   "explain": "It was + 名詞 + to V：It 是虛主詞，真正的主詞 to see the play 放在後面。"
+  },
+  {
+   "id": "u5-ord-025",
+   "format": "order",
+   "point": "go_ving",
+   "tiles": [
+    "is",
+    "The plan for today",
+    "sightseeing",
+    "to go"
+   ],
+   "answers": [
+    "The plan for today is to go sightseeing."
+   ],
+   "explain": "The plan for today 是主詞，後面接 is + to V。go sightseeing 是「去觀光」。"
+  },
+  {
+   "id": "u5-ord-026",
+   "format": "order",
+   "point": "go_ving",
+   "zh": "多麼美好的一天啊！",
+   "tiles": [
+    "wonderful",
+    "What",
+    "day",
+    "a"
+   ],
+   "answers": [
+    "What a wonderful day!"
+   ],
+   "explain": "感嘆句：What + a + 形容詞 + 名詞！句尾要用驚嘆號。"
+  },
+  {
+   "id": "u5-gd-001",
+   "format": "guided",
+   "point": "how_by",
+   "zh": "我們搭公車去動物園。",
+   "prompt": "We went to the zoo {{1}} {{2}}.",
+   "blanks": [
+    {
+     "answer": "by"
+    },
+    {
+     "answer": "bus"
+    }
+   ],
+   "explain": "「搭公車」在這裡是 by bus。by 後面直接接單數的交通工具，不加 a 或 the。"
+  },
+  {
+   "id": "u5-gd-002",
+   "format": "guided",
+   "point": "how_by",
+   "zh": "你爸爸怎麼去上班？",
+   "prompt": "{{1}} {{2}} your father go to work?",
+   "blanks": [
+    {
+     "answer": "How"
+    },
+    {
+     "answer": "does"
+    }
+   ],
+   "explain": "問交通方式用 How。主詞 your father 是第三人稱單數，助動詞用 does，後面的 go 保持原形。"
+  },
+  {
+   "id": "u5-gd-003",
+   "format": "guided",
+   "point": "how_by",
+   "zh": "他們走路去公園。",
+   "prompt": "They went to the park {{1}} {{2}}.",
+   "blanks": [
+    {
+     "answer": "on"
+    },
+    {
+     "answer": "foot"
+    }
+   ],
+   "explain": "「走路」是固定片語 on foot：介系詞是 on（不是 by），foot 用單數（不是 feet）。"
+  },
+  {
+   "id": "u5-gd-004",
+   "format": "guided",
+   "point": "how_by",
+   "zh": "A：你們怎麼到機場的？B：搭計程車。",
+   "prompt": "A: {{1}} {{2}} you get to the airport?\nB: {{3}} {{4}}.",
+   "blanks": [
+    {
+     "answer": "How"
+    },
+    {
+     "answer": "did"
+    },
+    {
+     "answer": "By"
+    },
+    {
+     "answer": "taxi"
+    }
+   ],
+   "explain": "中文的「的」表示事情已經發生，助動詞用 did。簡答用 By + 交通工具：By taxi。"
+  },
+  {
+   "id": "u5-gd-005",
+   "format": "guided",
+   "point": "take_ride",
+   "zh": "我姊姊每天騎機車上班。",
+   "prompt": "My sister {{1}} {{2}} {{3}} to work every day.",
+   "blanks": [
+    {
+     "answer": "rides"
+    },
+    {
+     "answer": "(a|her)"
+    },
+    {
+     "answer": "(scooter|motorcycle)"
+    }
+   ],
+   "explain": "「騎」機車用 ride，主詞是第三人稱單數，加 s：rides。動詞後面的交通工具前要有冠詞 a 或所有格 her。"
+  },
+  {
+   "id": "u5-gd-006",
+   "format": "guided",
+   "point": "take_ride",
+   "zh": "我們昨天搭火車去臺南。",
+   "prompt": "We {{1}} {{2}} {{3}} to Tainan yesterday.",
+   "blanks": [
+    {
+     "answer": "took"
+    },
+    {
+     "answer": "(a|the)"
+    },
+    {
+     "answer": "train"
+    }
+   ],
+   "explain": "「搭」火車用 take，yesterday 要用過去式 took。take 後面的交通工具前要有冠詞：took a train。"
+  },
+  {
+   "id": "u5-gd-007",
+   "format": "guided",
+   "point": "take_ride",
+   "zh": "他爸爸今天早上開車載他去學校。",
+   "prompt": "His father {{1}} {{2}} {{3}} school this morning.",
+   "blanks": [
+    {
+     "answer": "drove"
+    },
+    {
+     "answer": "him"
+    },
+    {
+     "answer": "to"
+    }
+   ],
+   "explain": "「開車載某人去某地」是 drive + 人 + to + 地點。今天早上已經過去，用過去式 drove；「他」是受詞，用受格 him。"
+  },
+  {
+   "id": "u5-gd-008",
+   "format": "guided",
+   "point": "take_ride",
+   "zh": "我們搭捷運吧。",
+   "prompt": "Let's {{1}} {{2}} {{3}}.",
+   "blanks": [
+    {
+     "answer": "take"
+    },
+    {
+     "answer": "the"
+    },
+    {
+     "answer": "metro"
+    }
+   ],
+   "explain": "Let's 後面接原形動詞。「搭捷運」是 take the metro，metro 前面習慣用 the。"
+  },
+  {
+   "id": "u5-gd-009",
+   "format": "guided",
+   "point": "where_prep",
+   "zh": "銀行在郵局的旁邊。",
+   "prompt": "The bank is {{1}} {{2}} the post office.",
+   "blanks": [
+    {
+     "answer": "next"
+    },
+    {
+     "answer": "to"
+    }
+   ],
+   "explain": "「在…旁邊」是 next to，兩個字，to 不能漏。"
+  },
+  {
+   "id": "u5-gd-010",
+   "format": "guided",
+   "point": "where_prep",
+   "zh": "飯店在超市的對面。",
+   "prompt": "The hotel is {{1}} {{2}} the supermarket.",
+   "blanks": [
+    {
+     "answer": "across"
+    },
+    {
+     "answer": "from"
+    }
+   ],
+   "explain": "「在…對面」是 across from，兩個字，from 不能漏。"
+  },
+  {
+   "id": "u5-gd-011",
+   "format": "guided",
+   "point": "where_prep",
+   "zh": "醫院在超市和銀行的中間。",
+   "prompt": "The hospital is {{1}} the supermarket {{2}} the bank.",
+   "blanks": [
+    {
+     "answer": "between"
+    },
+    {
+     "answer": "and"
+    }
+   ],
+   "explain": "「在 A 和 B 中間」是 between A and B。between 一定和 and 搭配，不是 to 或 with。"
+  },
+  {
+   "id": "u5-gd-012",
+   "format": "guided",
+   "point": "where_prep",
+   "zh": "玩具店在第一街和公園路的轉角。",
+   "prompt": "The toy store is {{1}} the {{2}} {{3}} First Street and Park Road.",
+   "blanks": [
+    {
+     "answer": "(on|at)"
+    },
+    {
+     "answer": "corner"
+    },
+    {
+     "answer": "of"
+    }
+   ],
+   "explain": "「在 A 和 B 的轉角」是 on the corner of A and B（也可以用 at）。corner 後面要用 of。"
+  },
+  {
+   "id": "u5-gd-013",
+   "format": "guided",
+   "point": "where_prep",
+   "zh": "圖書館在你的右手邊。",
+   "prompt": "The library is {{1}} {{2}} {{3}}.",
+   "blanks": [
+    {
+     "answer": "on"
+    },
+    {
+     "answer": "your"
+    },
+    {
+     "answer": "right"
+    }
+   ],
+   "explain": "「在你的右手邊」是 on your right。左右邊的介系詞用 on。"
+  },
+  {
+   "id": "u5-gd-014",
+   "format": "guided",
+   "point": "directions",
+   "zh": "不好意思。請問我要如何到達 Mark 書店？",
+   "prompt": "Excuse me. {{1}} do I {{2}} {{3}} Mark's Bookstore?",
+   "blanks": [
+    {
+     "answer": "How"
+    },
+    {
+     "answer": "get"
+    },
+    {
+     "answer": "to"
+    }
+   ],
+   "explain": "問路用 How do I get to + 地點？get to 是「到達」，to 不能漏。"
+  },
+  {
+   "id": "u5-gd-015",
+   "format": "guided",
+   "point": "directions",
+   "zh": "直走一個街區。",
+   "prompt": "Go {{1}} {{2}} one {{3}}.",
+   "blanks": [
+    {
+     "answer": "straight"
+    },
+    {
+     "answer": "for"
+    },
+    {
+     "answer": "block"
+    }
+   ],
+   "explain": "「直走」是 go straight；「走…個街區」用 for + 數字 + block。這裡是 one，所以 block 不加 s。"
+  },
+  {
+   "id": "u5-gd-016",
+   "format": "guided",
+   "point": "directions",
+   "zh": "在車站左轉。",
+   "prompt": "{{1}} {{2}} {{3}} the station.",
+   "blanks": [
+    {
+     "answer": "Turn"
+    },
+    {
+     "answer": "left"
+    },
+    {
+     "answer": "at"
+    }
+   ],
+   "explain": "「左轉」是 turn left，turn 後面直接接 left。在某個地點轉彎用 at。"
+  },
+  {
+   "id": "u5-gd-017",
+   "format": "guided",
+   "point": "directions",
+   "zh": "沿著這條街走，然後在轉角右轉。",
+   "prompt": "Go {{1}} the street and turn {{2}} at the {{3}}.",
+   "blanks": [
+    {
+     "answer": "(along|down|up)"
+    },
+    {
+     "answer": "right"
+    },
+    {
+     "answer": "corner"
+    }
+   ],
+   "explain": "「沿著街走」是 go along／down／up the street。「在轉角右轉」是 turn right at the corner。"
+  },
+  {
+   "id": "u5-gd-018",
+   "format": "guided",
+   "point": "directions",
+   "zh": "他們剛剛在第一高中站下捷運了。",
+   "prompt": "They just {{1}} {{2}} the metro {{3}} First High School.",
+   "blanks": [
+    {
+     "answer": "got"
+    },
+    {
+     "answer": "off"
+    },
+    {
+     "answer": "at"
+    }
+   ],
+   "explain": "「下車」是 get off，已經發生所以用過去式 got off。在哪一站下車用 at + 站名。"
+  },
+  {
+   "id": "u5-gd-019",
+   "format": "guided",
+   "point": "go_ving",
+   "zh": "和家人一起去慢跑真棒。",
+   "prompt": "It's great {{1}} {{2}} {{3}} with family.",
+   "blanks": [
+    {
+     "answer": "to"
+    },
+    {
+     "answer": "go"
+    },
+    {
+     "answer": "jogging"
+    }
+   ],
+   "explain": "It's + 形容詞 + to V。「去慢跑」是 go jogging；to 後面用原形 go，jog 要重複 g 再加 ing。"
+  },
+  {
+   "id": "u5-gd-020",
+   "format": "guided",
+   "point": "go_ving",
+   "zh": "昨天下班後，男子忙著替小孩煮晚餐。",
+   "prompt": "Yesterday after work, the man {{1}} {{2}} {{3}} dinner for his kids.",
+   "blanks": [
+    {
+     "answer": "was"
+    },
+    {
+     "answer": "busy"
+    },
+    {
+     "answer": "(cooking|making)"
+    }
+   ],
+   "explain": "「忙著做某事」是 be busy + V-ing。昨天的事用 was；cook 或 make 都要改成 V-ing。"
+  },
+  {
+   "id": "u5-gd-021",
+   "format": "guided",
+   "point": "go_ving",
+   "zh": "下週六的計畫是在劇院觀賞一齣知名劇作。",
+   "prompt": "The {{1}} {{2}} next Saturday is {{3}} {{4}} a famous {{5}} at the theater.",
+   "blanks": [
+    {
+     "answer": "plan"
+    },
+    {
+     "answer": "for"
+    },
+    {
+     "answer": "to"
+    },
+    {
+     "answer": "(see|watch)"
+    },
+    {
+     "answer": "play"
+    }
+   ],
+   "explain": "「某天的計畫」是 the plan for + 時間。is 後面用 to V 當補語：to see a famous play。play 在這裡是名詞「戲劇」。"
+  },
+  {
+   "id": "u5-gd-022",
+   "format": "guided",
+   "point": "go_ving",
+   "zh": "我們上星期天去購物。",
+   "prompt": "We {{1}} {{2}} last Sunday.",
+   "blanks": [
+    {
+     "answer": "went"
+    },
+    {
+     "answer": "shopping"
+    }
+   ],
+   "explain": "「去購物」是 go shopping。上星期天是過去，go 改成 went；shop 要重複 p 再加 ing。"
+  },
+  {
+   "id": "u5-gd-023",
+   "format": "guided",
+   "point": "go_ving",
+   "zh": "多麼美好的一天啊！",
+   "prompt": "{{1}} {{2}} {{3}} day!",
+   "blanks": [
+    {
+     "answer": "What"
+    },
+    {
+     "answer": "a"
+    },
+    {
+     "answer": "(wonderful|beautiful|great|nice|lovely)"
+    }
+   ],
+   "explain": "感嘆句：What + a + 形容詞 + 單數名詞！day 是單數可數名詞，前面要有 a。"
+  },
+  {
+   "id": "u5-rw-001",
+   "format": "rewrite",
+   "point": "how_by",
+   "prompt": "Angela takes a bus to work.",
+   "cue": "用「by + 交通工具」改寫",
+   "answers": [
+    "Angela goes to work by bus."
+   ],
+   "explain": "take a bus to work = go to work by bus。改用 by 之後，動詞要換成 go（主詞是第三人稱單數，寫 goes），而且 by 後面的 bus 不加冠詞。"
+  },
+  {
+   "id": "u5-rw-002",
+   "format": "rewrite",
+   "point": "how_by",
+   "prompt": "They traveled to the USA <u>by plane</u>.",
+   "cue": "依畫線部分造原問句",
+   "answers": [
+    "How did they travel to (the USA|the U.S.A.|the US|the U.S.|America|the United States)?"
+   ],
+   "explain": "畫線部分是交通方式，用 How 來問。原句動詞 traveled 是過去式，所以助動詞用 did，後面的動詞改回原形 travel。"
+  },
+  {
+   "id": "u5-rw-003",
+   "format": "rewrite",
+   "point": "how_by",
+   "prompt": "My brother rides his motorcycle to the bank.",
+   "cue": "用「by + 交通工具」改寫",
+   "answers": [
+    "My brother goes to the bank by motorcycle."
+   ],
+   "explain": "ride his motorcycle to… = go to…by motorcycle。by 後面不能有所有格 his，也不加冠詞；動詞換成 goes。"
+  },
+  {
+   "id": "u5-rw-004",
+   "format": "rewrite",
+   "point": "how_by",
+   "prompt": "We walked to the library.",
+   "cue": "用 on foot 改寫",
+   "answers": [
+    "We went to the library on foot."
+   ],
+   "explain": "walk to + 地點 = go to + 地點 + on foot。原句是過去式 walked，所以 go 也要用過去式 went。"
+  },
+  {
+   "id": "u5-rw-005",
+   "format": "rewrite",
+   "point": "how_by",
+   "prompt": "Mr. Lin goes to the office <u>by metro</u>.",
+   "cue": "依畫線部分造原問句",
+   "answers": [
+    "How does Mr. Lin (go|get) to the office?"
+   ],
+   "explain": "畫線部分是交通方式，用 How 來問。主詞 Mr. Lin 是第三人稱單數、現在式，助動詞用 does，動詞 goes 改回原形 go。"
+  },
+  {
+   "id": "u5-rw-006",
+   "format": "rewrite",
+   "point": "take_ride",
+   "prompt": "Sam went to the shop by car.",
+   "cue": "用 drive 改寫",
+   "answers": [
+    "Sam drove [(a|his) car] to the shop."
+   ],
+   "explain": "go…by car = drive (a car) to…。原句是過去式 went，所以 drive 也用過去式 drove；a car 可以省略。"
+  },
+  {
+   "id": "u5-rw-007",
+   "format": "rewrite",
+   "point": "take_ride",
+   "prompt": "We got to Janet's place by boat.",
+   "cue": "用 take 改寫",
+   "answers": [
+    "We took a boat to Janet's place."
+   ],
+   "explain": "get to…by boat = take a boat to…。take 後面的交通工具要加冠詞 a；原句是過去式 got，所以 take 改成 took。"
+  },
+  {
+   "id": "u5-rw-008",
+   "format": "rewrite",
+   "point": "take_ride",
+   "prompt": "He goes to the supermarket by motorcycle.",
+   "cue": "用 ride 改寫",
+   "answers": [
+    "He rides (a|his) motorcycle to the supermarket."
+   ],
+   "explain": "go to…by motorcycle = ride a motorcycle to…。主詞 He 是第三人稱單數，ride 要加 s；交通工具前要加冠詞 a 或所有格 his。"
+  },
+  {
+   "id": "u5-rw-009",
+   "format": "rewrite",
+   "point": "take_ride",
+   "prompt": "They went to their grandparents' house by bus.",
+   "cue": "用 take 改寫",
+   "answers": [
+    "They took (a|the) bus to their grandparents' house."
+   ],
+   "explain": "go to…by bus = take a bus to…。過去式 went 對應 took；bus 前面要加 a 或 the。"
+  },
+  {
+   "id": "u5-rw-010",
+   "format": "rewrite",
+   "point": "take_ride",
+   "prompt": "You can go to the airport by train.",
+   "cue": "用 take 改寫",
+   "answers": [
+    "You can take (a|the) train to the airport."
+   ],
+   "explain": "can 後面接原形動詞 take；take 後面的交通工具要加冠詞：take a train to the airport。"
+  },
+  {
+   "id": "u5-rw-011",
+   "format": "rewrite",
+   "point": "where_prep",
+   "prompt": "The bank is next to the post office.",
+   "cue": "以 The post office 開頭改寫，意思不變",
+   "answers": [
+    "The post office is next to the bank."
+   ],
+   "explain": "A 在 B 的旁邊，B 也就在 A 的旁邊，所以兩個地方對調就可以：The post office is next to the bank。"
+  },
+  {
+   "id": "u5-rw-012",
+   "format": "rewrite",
+   "point": "where_prep",
+   "prompt": "The hotel is <u>across from a supermarket</u>.",
+   "cue": "依畫線部分造原問句",
+   "answers": [
+    "Where is the hotel?"
+   ],
+   "explain": "畫線部分是「位置」，用 Where 來問。be 動詞 is 要移到主詞 the hotel 前面。"
+  },
+  {
+   "id": "u5-rw-013",
+   "format": "rewrite",
+   "point": "where_prep",
+   "prompt": "There is a hospital near here.",
+   "cue": "改成 Yes/No 問句",
+   "answers": [
+    "Is there a hospital near here?"
+   ],
+   "explain": "There is… 的問句是把 is 移到 there 前面：Is there…?。句尾改成問號。"
+  },
+  {
+   "id": "u5-rw-014",
+   "format": "rewrite",
+   "point": "where_prep",
+   "prompt": "The toy store is across from the bank.",
+   "cue": "以 The bank 開頭改寫，意思不變",
+   "answers": [
+    "The bank is across from the toy store."
+   ],
+   "explain": "A 在 B 的對面，B 也就在 A 的對面，所以兩個地方對調：The bank is across from the toy store。across from 的 from 不能漏。"
+  },
+  {
+   "id": "u5-rw-015",
+   "format": "rewrite",
+   "point": "where_prep",
+   "prompt": "The supermarket is next to the bank. It is also next to the hospital.",
+   "cue": "用 between…and… 寫成一句（以 The supermarket 開頭）",
+   "answers": [
+    "The supermarket is between the bank and the hospital.",
+    "The supermarket is between the hospital and the bank."
+   ],
+   "explain": "超市的一邊是銀行、另一邊是醫院，所以超市在兩者「中間」：between the bank and the hospital。between 要和 and 搭配。"
+  },
+  {
+   "id": "u5-rw-016",
+   "format": "rewrite",
+   "point": "directions",
+   "prompt": "You go straight for two blocks.",
+   "cue": "改成祈使句",
+   "answers": [
+    "Go straight for two blocks."
+   ],
+   "explain": "祈使句是把主詞 You 去掉，直接用原形動詞開頭：Go straight for two blocks。指路都用祈使句。"
+  },
+  {
+   "id": "u5-rw-017",
+   "format": "rewrite",
+   "point": "directions",
+   "prompt": "Where is the train station?",
+   "cue": "用 How do I get to… 改寫成問路的句子",
+   "answers": [
+    "How do I get to the train station?"
+   ],
+   "explain": "問路的另一種說法是 How do I get to + 地點？get to 是「到達」，後面直接接地點。"
+  },
+  {
+   "id": "u5-rw-018",
+   "format": "rewrite",
+   "point": "directions",
+   "prompt": "Turn left at the bank.",
+   "cue": "改成否定祈使句",
+   "answers": [
+    "(Don't|Do not) turn left at the bank."
+   ],
+   "explain": "否定祈使句是在原形動詞前面加 Don't：Don't turn left…。"
+  },
+  {
+   "id": "u5-rw-019",
+   "format": "rewrite",
+   "point": "directions",
+   "prompt": "Go straight. Turn right on Park Road.",
+   "cue": "用 and 合併成一句",
+   "answers": [
+    "Go straight[,] and turn right on Park Road."
+   ],
+   "explain": "兩個連續的指路動作用 and 連接：Go straight and turn right…。合併後 turn 在句子中間，要改成小寫。"
+  },
+  {
+   "id": "u5-rw-020",
+   "format": "rewrite",
+   "point": "directions",
+   "prompt": "Take a left at the corner.",
+   "cue": "用 turn 改寫",
+   "answers": [
+    "Turn left at the corner."
+   ],
+   "explain": "take a left = turn left。用 turn 的時候後面直接接 left，不要再加 a。"
+  },
+  {
+   "id": "u5-rw-021",
+   "format": "rewrite",
+   "point": "go_ving",
+   "prompt": "Seeing the famous play with my family was a great experience.",
+   "cue": "用虛主詞 It 開頭改寫",
+   "answers": [
+    "It was a great experience to see the famous play with my family."
+   ],
+   "explain": "先寫 It was a great experience，再把真正的主詞改成不定詞放到後面：to see the famous play with my family。Seeing 要改成 to see。"
+  },
+  {
+   "id": "u5-rw-022",
+   "format": "rewrite",
+   "point": "go_ving",
+   "prompt": "The day is wonderful.",
+   "cue": "改成 What 開頭的感嘆句",
+   "answers": [
+    "What a wonderful day [it is]!"
+   ],
+   "explain": "感嘆句：What + a + 形容詞 + 名詞 (+ 主詞 + be 動詞)！所以是 What a wonderful day!，句尾用驚嘆號。"
+  },
+  {
+   "id": "u5-rw-023",
+   "format": "rewrite",
+   "point": "go_ving",
+   "prompt": "We shopped at the department store yesterday.",
+   "cue": "用「go + V-ing」改寫",
+   "answers": [
+    "We went shopping at the department store yesterday."
+   ],
+   "explain": "shop = go shopping。原句是過去式 shopped，所以 go 改成 went，後面接 shopping。go 和 shopping 中間不加 to。"
+  },
+  {
+   "id": "u5-rw-024",
+   "format": "rewrite",
+   "point": "go_ving",
+   "prompt": "I took pictures.",
+   "cue": "加入 was busy（忙著），改寫句子",
+   "answers": [
+    "I was busy taking pictures."
+   ],
+   "explain": "be busy + V-ing：加入 was busy 之後，原本的動詞 took 要改成 V-ing：taking。"
+  },
+  {
+   "id": "u5-rw-025",
+   "format": "rewrite",
+   "point": "go_ving",
+   "prompt": "It is fun to go surfing with friends.",
+   "cue": "用動名詞（V-ing）開頭改寫",
+   "answers": [
+    "Going surfing with friends is fun."
+   ],
+   "explain": "把 to go surfing with friends 改成動名詞 Going surfing with friends 放到句首當主詞。動名詞當主詞視為單數，動詞用 is。"
+  },
+  {
+   "id": "u5-rw-026",
+   "format": "rewrite",
+   "point": "go_ving",
+   "prompt": "Emily jogs in the park every morning.",
+   "cue": "用「go + V-ing」改寫",
+   "answers": [
+    "Emily goes jogging in the park every morning."
+   ],
+   "explain": "jog = go jogging。主詞 Emily 是第三人稱單數，s 加在 go 上面變成 goes，後面接 jogging。"
+  },
+  {
+   "id": "u5-tr-001",
+   "format": "translate",
+   "point": "how_by",
+   "zh": "我爸爸每天搭捷運上班。",
+   "cue": "用 by",
+   "answers": [
+    "My (father|dad) goes to work by metro every day."
+   ],
+   "explain": "「搭捷運上班」用 by 來說是 go to work by metro。主詞是第三人稱單數，go 要加 es。by 後面不加 the。"
+  },
+  {
+   "id": "u5-tr-002",
+   "format": "translate",
+   "point": "how_by",
+   "zh": "你怎麼去學校？",
+   "answers": [
+    "How do you (go|get) to school?"
+   ],
+   "explain": "問交通方式用 How。主詞是 you，助動詞用 do：How do you go to school?"
+  },
+  {
+   "id": "u5-tr-003",
+   "format": "translate",
+   "point": "how_by",
+   "zh": "他昨天早上走路去郵局。",
+   "cue": "用 went to",
+   "answers": [
+    "He went to the post office on foot yesterday morning.",
+    "Yesterday morning[,] he went to the post office on foot."
+   ],
+   "explain": "「走路去」是 go to + 地點 + on foot。昨天早上是過去的時間，用 went。on foot 不能寫成 by foot 或 on feet。"
+  },
+  {
+   "id": "u5-tr-004",
+   "format": "translate",
+   "point": "how_by",
+   "zh": "他們通常騎腳踏車去 Mary 的家。",
+   "cue": "用 by",
+   "answers": [
+    "They usually go to Mary's (house|home|place) by (bike|bicycle)."
+   ],
+   "explain": "用 by 來說是 go to…by bike。usually 放在一般動詞 go 的前面。by 後面的 bike 不加冠詞。"
+  },
+  {
+   "id": "u5-tr-005",
+   "format": "translate",
+   "point": "how_by",
+   "zh": "她上週六搭飛機去美國。",
+   "cue": "用 by",
+   "answers": [
+    "She went to (the USA|the U.S.A.|the US|the U.S.|America|the United States) by plane last Saturday.",
+    "Last Saturday[,] she went to (the USA|the U.S.A.|the US|the U.S.|America|the United States) by plane."
+   ],
+   "explain": "上週六是過去的時間，用 went。「搭飛機」是 by plane，by 後面不加冠詞。"
+  },
+  {
+   "id": "u5-tr-006",
+   "format": "translate",
+   "point": "take_ride",
+   "zh": "我不想坐公車去醫院。",
+   "cue": "用 take",
+   "answers": [
+    "I (don't|do not) want to take (a|the) bus to the hospital."
+   ],
+   "explain": "「不想做某事」是 don't want to + 原形動詞。「坐公車」是 take a bus，take 後面的交通工具要加冠詞。"
+  },
+  {
+   "id": "u5-tr-007",
+   "format": "translate",
+   "point": "take_ride",
+   "zh": "他們昨天搭計程車去機場。",
+   "cue": "用 take",
+   "answers": [
+    "They took a taxi to the airport yesterday.",
+    "Yesterday[,] they took a taxi to the airport."
+   ],
+   "explain": "「搭計程車」是 take a taxi。昨天是過去的時間，take 用過去式 took。"
+  },
+  {
+   "id": "u5-tr-008",
+   "format": "translate",
+   "point": "take_ride",
+   "zh": "我哥哥每天騎腳踏車上學。",
+   "cue": "用 ride",
+   "answers": [
+    "My [(older|big|elder)] brother rides (a|his) (bike|bicycle) to school every day."
+   ],
+   "explain": "「騎腳踏車」是 ride a bike。主詞是第三人稱單數，ride 加 s。動詞後面的交通工具前要有冠詞或所有格。"
+  },
+  {
+   "id": "u5-tr-009",
+   "format": "translate",
+   "point": "take_ride",
+   "zh": "林先生開車去上班。",
+   "cue": "用 drive；林先生＝Mr. Lin",
+   "answers": [
+    "Mr. Lin drives [(a|his) car] to work."
+   ],
+   "explain": "「開車去上班」是 drive (a car) to work，a car 可以省略。主詞 Mr. Lin 是第三人稱單數，drive 加 s。"
+  },
+  {
+   "id": "u5-tr-010",
+   "format": "translate",
+   "point": "take_ride",
+   "zh": "我們可以騎腳踏車去那間超市。",
+   "cue": "用 ride",
+   "answers": [
+    "We can ride (a bike|bikes|our bikes|a bicycle|bicycles|our bicycles) to (the|that) supermarket."
+   ],
+   "explain": "can 後面接原形動詞 ride。「騎腳踏車去某地」是 ride a bike to + 地點。"
+  },
+  {
+   "id": "u5-tr-011",
+   "format": "translate",
+   "point": "where_prep",
+   "zh": "銀行對面有一間郵局。",
+   "cue": "用 There is",
+   "answers": [
+    "There is a post office across from the bank."
+   ],
+   "explain": "「某處有某物」用 There is + a + 名詞 + 位置。「在銀行對面」是 across from the bank，from 不能漏。"
+  },
+  {
+   "id": "u5-tr-012",
+   "format": "translate",
+   "point": "where_prep",
+   "zh": "電影院在消防局對面。",
+   "answers": [
+    "The (movie theater|theater|cinema) is across from the fire station."
+   ],
+   "explain": "「在…對面」是 across from。消防局是 fire station，兩個字。"
+  },
+  {
+   "id": "u5-tr-013",
+   "format": "translate",
+   "point": "where_prep",
+   "zh": "醫院在右手邊。",
+   "answers": [
+    "The hospital is on (the|your) right[ side]."
+   ],
+   "explain": "「在右手邊」是 on the right 或 on your right，介系詞用 on。"
+  },
+  {
+   "id": "u5-tr-014",
+   "format": "translate",
+   "point": "where_prep",
+   "zh": "警察局在 First 街和 Park 路的轉角。",
+   "answers": [
+    "The police station is (on|at) the corner of First Street and Park Road."
+   ],
+   "explain": "「在 A 和 B 的轉角」是 on the corner of A and B。街名、路名是專有名詞，Street 和 Road 的第一個字母要大寫。"
+  },
+  {
+   "id": "u5-tr-015",
+   "format": "translate",
+   "point": "where_prep",
+   "zh": "書店在銀行和超市的中間。",
+   "answers": [
+    "The bookstore is between the bank and the supermarket.",
+    "The bookstore is between the supermarket and the bank."
+   ],
+   "explain": "「在 A 和 B 的中間」是 between A and B。supermarket 是一個字。"
+  },
+  {
+   "id": "u5-tr-016",
+   "format": "translate",
+   "point": "where_prep",
+   "zh": "不好意思。請問附近有餐廳嗎？",
+   "answers": [
+    "Excuse me. Is there a restaurant (nearby|near here|around here)?"
+   ],
+   "explain": "問路前先說 Excuse me.。「附近有…嗎？」是 Is there a + 場所 + near here／nearby／around here?"
+  },
+  {
+   "id": "u5-tr-017",
+   "format": "translate",
+   "point": "directions",
+   "zh": "直走兩個街區，並在 Park 路右轉。",
+   "answers": [
+    "Go straight for two blocks[,] and turn right on Park Road."
+   ],
+   "explain": "「直走兩個街區」是 go straight for two blocks（複數）。「轉進某條路」用 on：turn right on Park Road。"
+  },
+  {
+   "id": "u5-tr-018",
+   "format": "translate",
+   "point": "directions",
+   "zh": "直走，然後在郵局左轉。",
+   "answers": [
+    "Go straight[,] and [then] turn left at the post office.",
+    "Go straight[,] then turn left at the post office."
+   ],
+   "explain": "「在某個地點轉彎」用 at：turn left at the post office。turn 後面直接接 left，不加 to。"
+  },
+  {
+   "id": "u5-tr-019",
+   "format": "translate",
+   "point": "directions",
+   "zh": "我要如何從這裡到達那間旅館？",
+   "answers": [
+    "How (do|can) I get to (the|that) hotel from here?"
+   ],
+   "explain": "問路用 How do／can I get to + 地點？「從這裡」是 from here，放在句尾。"
+  },
+  {
+   "id": "u5-tr-020",
+   "format": "translate",
+   "point": "directions",
+   "zh": "在蘋果街和橘子路的轉角右轉。",
+   "cue": "蘋果街＝Apple Street，橘子路＝Orange Road",
+   "answers": [
+    "Turn right at the corner of Apple Street and Orange Road."
+   ],
+   "explain": "祈使句用原形動詞 Turn 開頭。「在…的轉角」轉彎用 at the corner of A and B。"
+  },
+  {
+   "id": "u5-tr-021",
+   "format": "translate",
+   "point": "directions",
+   "zh": "你可以搭 17 路公車，然後在市立醫院站下車。",
+   "cue": "17 路公車＝Bus 17，市立醫院＝City Hospital",
+   "answers": [
+    "You can take Bus 17[,] and [then] get off at City Hospital[ Station]."
+   ],
+   "explain": "「搭…路公車」是 take Bus + 號碼；「在…站下車」是 get off at + 站名。can 後面的 take 和 get 都用原形。"
+  },
+  {
+   "id": "u5-tr-022",
+   "format": "translate",
+   "point": "directions",
+   "zh": "沿著車站路走。超市在你的右手邊。",
+   "cue": "車站路＝Station Road",
+   "answers": [
+    "(Go|Walk) (along|down|up) Station Road. The supermarket is on your right."
+   ],
+   "explain": "「沿著…路走」是 go along／down + 路名。「在你的右手邊」是 on your right。"
+  },
+  {
+   "id": "u5-tr-023",
+   "format": "translate",
+   "point": "go_ving",
+   "zh": "我們昨晚沿著河岸騎單車。",
+   "cue": "用 go biking",
+   "answers": [
+    "We went biking along the (river bank|riverbank|river) last night.",
+    "Last night[,] we went biking along the (river bank|riverbank|river)."
+   ],
+   "explain": "「去騎單車」是 go biking，昨晚是過去的時間，用 went biking。「沿著」是 along。"
+  },
+  {
+   "id": "u5-tr-024",
+   "format": "translate",
+   "point": "go_ving",
+   "zh": "上週末去衝浪是一個有趣的體驗。",
+   "cue": "用虛主詞 It 開頭",
+   "answers": [
+    "It was (a fun|an interesting) experience to go surfing last weekend."
+   ],
+   "explain": "It was + a + 形容詞 + experience + to V。「去衝浪」是 go surfing，放在 to 後面用原形 go。上週末是過去，所以用 was。"
+  },
+  {
+   "id": "u5-tr-025",
+   "format": "translate",
+   "point": "go_ving",
+   "zh": "我媽媽正忙著煮晚餐。",
+   "answers": [
+    "My (mother|mom) is busy (cooking|making) dinner [now]."
+   ],
+   "explain": "「忙著做某事」是 be busy + V-ing：is busy cooking dinner。busy 後面不接 to V。"
+  },
+  {
+   "id": "u5-tr-026",
+   "format": "translate",
+   "point": "go_ving",
+   "zh": "今天的計畫是去觀光。",
+   "answers": [
+    "The plan for today is to go sightseeing.",
+    "Today's plan is to go sightseeing."
+   ],
+   "explain": "「今天的計畫」是 the plan for today。is 後面用 to V 說明計畫的內容：to go sightseeing。"
+  },
+  {
+   "id": "u5-tr-027",
+   "format": "translate",
+   "point": "go_ving",
+   "zh": "多麼棒的主意啊！",
+   "cue": "用 What 開頭",
+   "answers": [
+    "What a (great|good|wonderful|nice) idea [it is]!"
+   ],
+   "explain": "感嘆句：What + a + 形容詞 + 名詞！idea 是單數可數名詞，前面要有 a。"
+  },
+  {
+   "id": "u5-tr-028",
+   "format": "translate",
+   "point": "go_ving",
+   "zh": "我們上週六去百貨公司購物。",
+   "cue": "用 go shopping",
+   "answers": [
+    "We went shopping at the department store last Saturday.",
+    "Last Saturday[,] we went shopping at the department store."
+   ],
+   "explain": "「去購物」是 go shopping，上週六是過去，用 went shopping。「在百貨公司」用 at the department store，不是 to。"
+  },
+  {
+   "id": "u5-cz-1-1",
+   "format": "cloze",
+   "point": "how_by",
+   "passage": "u5-pcz-1",
+   "slot": 1,
+   "options": [
+    "in",
+    "with",
+    "by",
+    "on"
+   ],
+   "answer": "by",
+   "explain": "空格後面是沒有冠詞的 train，要用 by + 交通工具：by train。on 只用在 on foot；用 in／on 的話，交通工具前面要有冠詞。"
+  },
+  {
+   "id": "u5-cz-1-2",
+   "format": "cloze",
+   "point": "take_ride",
+   "passage": "u5-pcz-1",
+   "slot": 2,
+   "options": [
+    "rode",
+    "drove",
+    "flew",
+    "took"
+   ],
+   "answer": "took",
+   "explain": "「搭」計程車是 take a taxi，過去式 took。rode 用在腳踏車、機車；drove a taxi 是自己開計程車，他們是乘客；flew 是駕駛飛機。"
+  },
+  {
+   "id": "u5-cz-1-3",
+   "format": "cloze",
+   "point": "go_ving",
+   "passage": "u5-pcz-1",
+   "slot": 3,
+   "options": [
+    "sightsee",
+    "sightsees",
+    "sightseeing",
+    "to sightseeing"
+   ],
+   "answer": "sightseeing",
+   "explain": "go + V-ing 表示去從事某活動：went sightseeing（去觀光）。go 和 V-ing 中間不加 to。"
+  },
+  {
+   "id": "u5-cz-1-4",
+   "format": "cloze",
+   "point": "go_ving",
+   "passage": "u5-pcz-1",
+   "slot": 4,
+   "options": [
+    "taking",
+    "take",
+    "took",
+    "to take"
+   ],
+   "answer": "taking",
+   "explain": "be busy + V-ing 是「忙著做某事」：was busy taking pictures。busy 後面不接 to V。"
+  },
+  {
+   "id": "u5-cz-1-5",
+   "format": "cloze",
+   "point": "go_ving",
+   "passage": "u5-pcz-1",
+   "slot": 5,
+   "options": [
+    "tries",
+    "to try",
+    "try",
+    "tried"
+   ],
+   "answer": "to try",
+   "explain": "It was a great experience + to V：It 是虛主詞，真正的主詞是後面的不定詞 to try the local food。"
+  },
+  {
+   "id": "u5-cz-2-1",
+   "format": "cloze",
+   "point": "directions",
+   "passage": "u5-pcz-2",
+   "slot": 1,
+   "options": [
+    "get to",
+    "go",
+    "get off",
+    "get"
+   ],
+   "answer": "get to",
+   "explain": "問路的句型是 How do I get to + 地點？get 和 go 後面都要有 to 才能接地點；get off 是「下車」。"
+  },
+  {
+   "id": "u5-cz-2-2",
+   "format": "cloze",
+   "point": "directions",
+   "passage": "u5-pcz-2",
+   "slot": 2,
+   "options": [
+    "block",
+    "floor",
+    "blocks",
+    "corner"
+   ],
+   "answer": "blocks",
+   "explain": "go straight for + 數字 + blocks 是「直走…個街區」。two 後面要用複數 blocks。"
+  },
+  {
+   "id": "u5-cz-2-3",
+   "format": "cloze",
+   "point": "directions",
+   "passage": "u5-pcz-2",
+   "slot": 3,
+   "options": [
+    "of",
+    "in",
+    "for",
+    "on"
+   ],
+   "answer": "on",
+   "explain": "「轉進某條路」是 turn left on + 路名：turn left on Park Road。"
+  },
+  {
+   "id": "u5-cz-2-4",
+   "format": "cloze",
+   "point": "where_prep",
+   "passage": "u5-pcz-2",
+   "slot": 4,
+   "options": [
+    "from",
+    "to",
+    "of",
+    "with"
+   ],
+   "answer": "from",
+   "explain": "「在…對面」是 across from：The library is across from it（it 指超市）。next 才是配 to。"
+  },
+  {
+   "id": "u5-cz-2-5",
+   "format": "cloze",
+   "point": "mixed",
+   "passage": "u5-pcz-2",
+   "slot": 5,
+   "options": [
+    "took",
+    "to take",
+    "take",
+    "taking"
+   ],
+   "answer": "to take",
+   "explain": "need 後面接 to V：don't need to take a bus（不需要搭公車）。這是 Unit 4 學過的「動詞 + to V」。"
+  },
+  {
+   "id": "u5-cz-3-1",
+   "format": "cloze",
+   "point": "how_by",
+   "passage": "u5-pcz-3",
+   "slot": 1,
+   "options": [
+    "on feet",
+    "on foot",
+    "by foot",
+    "by walk"
+   ],
+   "answer": "on foot",
+   "explain": "學校很遠，所以不能「走路」上學：on foot。這是固定片語，介系詞用 on，foot 用單數。"
+  },
+  {
+   "id": "u5-cz-3-2",
+   "format": "cloze",
+   "point": "take_ride",
+   "passage": "u5-pcz-3",
+   "slot": 2,
+   "options": [
+    "drive",
+    "fly",
+    "take",
+    "walk"
+   ],
+   "answer": "take",
+   "explain": "「搭」公車是 take the bus。Ben 是學生、和姊姊一起搭車，不是自己開公車（drive）；walk 後面不能接 the bus。"
+  },
+  {
+   "id": "u5-cz-3-3",
+   "format": "cloze",
+   "point": "where_prep",
+   "passage": "u5-pcz-3",
+   "slot": 3,
+   "options": [
+    "to",
+    "of",
+    "at",
+    "from"
+   ],
+   "answer": "to",
+   "explain": "「在…旁邊」是 next to：the bus stop next to the bank。"
+  },
+  {
+   "id": "u5-cz-3-4",
+   "format": "cloze",
+   "point": "directions",
+   "passage": "u5-pcz-3",
+   "slot": 4,
+   "options": [
+    "to",
+    "up",
+    "over",
+    "off"
+   ],
+   "answer": "off",
+   "explain": "坐了二十分鐘的公車後，在學校前面那一站「下車」：get off at the stop。get up 是起床。"
+  },
+  {
+   "id": "u5-cz-3-5",
+   "format": "cloze",
+   "point": "take_ride",
+   "passage": "u5-pcz-3",
+   "slot": 5,
+   "options": [
+    "drive",
+    "drove",
+    "drives",
+    "driving"
+   ],
+   "answer": "drove",
+   "explain": "Last Friday 是過去的時間，前後文也都用過去式，所以用 drove。drive + 人 + to + 地點 是「開車載某人去某地」。"
+  },
+  {
+   "id": "u5-cz-4-1",
+   "format": "cloze",
+   "point": "mixed",
+   "passage": "u5-pcz-4",
+   "slot": 1,
+   "options": [
+    "to",
+    "with",
+    "at",
+    "for"
+   ],
+   "answer": "for",
+   "explain": "ask + 人 + for help 是「向某人求助」，介系詞用 for。"
+  },
+  {
+   "id": "u5-cz-4-2",
+   "format": "cloze",
+   "point": "where_prep",
+   "passage": "u5-pcz-4",
+   "slot": 2,
+   "options": [
+    "What",
+    "Where",
+    "How",
+    "When"
+   ],
+   "answer": "Where",
+   "explain": "後面的回答是在說郵局的「位置」（on the corner of…），所以問句用 Where。"
+  },
+  {
+   "id": "u5-cz-4-3",
+   "format": "cloze",
+   "point": "where_prep",
+   "passage": "u5-pcz-4",
+   "slot": 3,
+   "options": [
+    "at",
+    "of",
+    "to",
+    "on"
+   ],
+   "answer": "of",
+   "explain": "on the corner of A and B 是「在 A 和 B 的轉角」，corner 後面用 of。"
+  },
+  {
+   "id": "u5-cz-4-4",
+   "format": "cloze",
+   "point": "where_prep",
+   "passage": "u5-pcz-4",
+   "slot": 4,
+   "options": [
+    "across",
+    "between",
+    "next",
+    "along"
+   ],
+   "answer": "between",
+   "explain": "後面有 the bank and the fire station 兩個地方，用 between…and…。next 後面要有 to、across 後面要有 from，而且只能接一個地方。"
+  },
+  {
+   "id": "u5-cz-4-5",
+   "format": "cloze",
+   "point": "mixed",
+   "passage": "u5-pcz-4",
+   "slot": 5,
+   "options": [
+    "showed",
+    "showing",
+    "to show",
+    "show"
+   ],
+   "answer": "showing",
+   "explain": "Thank you for + V-ing：for 是介系詞，後面的動詞要用 V-ing，所以是 showing。這是 Unit 4 學過的「介系詞 + V-ing」。"
+  },
+  {
+   "id": "u5-rd-1-1",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-1",
+   "prompt": "How did Amy's family go from Taipei to Kaohsiung?",
+   "options": [
+    "By high speed rail.",
+    "By bike.",
+    "By ship.",
+    "By metro."
+   ],
+   "answer": "By high speed rail.",
+   "explain": "細節題。第一段：On Saturday morning, they took the high speed rail from Taipei。捷運是到了高雄以後去飯店搭的，船是下午去旗津搭的。"
+  },
+  {
+   "id": "u5-rd-1-2",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-1",
+   "prompt": "Why did the family stop riding their bikes?",
+   "options": [
+    "They got to Cijin.",
+    "It started to rain.",
+    "Tim was tired.",
+    "They wanted to take pictures."
+   ],
+   "answer": "Tim was tired.",
+   "explain": "細節題。第二段：Tim was tired after an hour, so they stopped riding…。so 前面就是原因。注意 stopped to take pictures 是「停下來拍照」，那是騎車途中的事，不是不騎的原因。"
+  },
+  {
+   "id": "u5-rd-1-3",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-1",
+   "prompt": "What did Amy's father NOT do in Cijin?",
+   "options": [
+    "Walk on the beach.",
+    "Go surfing.",
+    "Eat seafood.",
+    "Take a ship there."
+   ],
+   "answer": "Go surfing.",
+   "explain": "第三段說他 wanted to go surfing, but the waves were too small：想去衝浪，「但是」浪太小，所以沒有去成。其他三件事文章都說有做。"
+  },
+  {
+   "id": "u5-rd-1-4",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-1",
+   "prompt": "Which is true about the trip?",
+   "options": [
+    "They stayed in Kaohsiung for three days.",
+    "They visited Cijin on Saturday afternoon.",
+    "The restaurant was next to their hotel.",
+    "They bought gifts on Saturday."
+   ],
+   "answer": "They visited Cijin on Saturday afternoon.",
+   "explain": "第三段的 In the afternoon 接在星期六的行程後面，所以是星期六下午去旗津。行程是兩天（two-day trip）；餐廳在河的對面；買禮物是星期天的事。"
+  },
+  {
+   "id": "u5-rd-2-1",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-2",
+   "prompt": "Why does Lisa want to go to Star Bookstore?",
+   "options": [
+    "The man works there.",
+    "It is very near.",
+    "It sells English books.",
+    "It is next to the bank."
+   ],
+   "answer": "It sells English books.",
+   "explain": "Lisa 問 Happy Bookstore 有沒有賣英文書，男子說應該沒有，要買英文書得去 Star Bookstore。很近、在銀行旁邊的是 Happy Bookstore。"
+  },
+  {
+   "id": "u5-rd-2-2",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-2",
+   "prompt": "Where is Star Bookstore?",
+   "options": [
+    "Across from a fire station.",
+    "Next to a bank.",
+    "On the corner of Lake Road and Park Road.",
+    "Between a bank and a fire station."
+   ],
+   "answer": "Across from a fire station.",
+   "explain": "男子說 You can see a fire station on your left. The bookstore is across from it，it 指消防局。在銀行旁邊的是 Happy Bookstore。"
+  },
+  {
+   "id": "u5-rd-2-3",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-2",
+   "prompt": "How is Lisa going to get to Star Bookstore?",
+   "options": [
+    "By bus.",
+    "By taxi.",
+    "On foot.",
+    "By metro."
+   ],
+   "answer": "On foot.",
+   "explain": "男子說可以走路，也可以搭 12 路公車。Lisa 最後說 It's a nice day, so I want to walk，所以她要走路去。"
+  },
+  {
+   "id": "u5-rd-2-4",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-2",
+   "prompt": "Which is true?",
+   "options": [
+    "Bus 12 stops at the fire station.",
+    "Lisa needs to turn left on Lake Road.",
+    "Star Bookstore is a five-minute walk from Lisa.",
+    "Happy Bookstore is on Lake Road."
+   ],
+   "answer": "Lisa needs to turn left on Lake Road.",
+   "explain": "男子指路時說 turn left on Lake Road。走到 Star Bookstore 總共是十五分鐘（a fifteen-minute walk），五分鐘只是 Lake Road 上的那一段；公車是在 Lake Park 下車。"
+  },
+  {
+   "id": "u5-rd-3-1",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-3",
+   "prompt": "What is the reading mainly about?",
+   "options": [
+    "Mr. Chang's office.",
+    "Bikes people can rent in cities.",
+    "How to take the metro in Taipei.",
+    "Buying a good bike."
+   ],
+   "answer": "Bikes people can rent in cities.",
+   "explain": "主旨題。整篇都在介紹 YouBike：是什麼、怎麼用、誰在用、週末怎麼玩。Mr. Chang 只是其中一個例子，不是全文的重點。"
+  },
+  {
+   "id": "u5-rd-3-2",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-3",
+   "prompt": "How does Mr. Chang get to his office from City Hall Station?",
+   "options": [
+    "By bus.",
+    "On foot.",
+    "By metro.",
+    "By bike."
+   ],
+   "answer": "By bike.",
+   "explain": "第三段：gets off at City Hall Station, and then rides a YouBike to his office。捷運是從家裡到市政府站那一段；走路要二十分鐘，所以他才騎車。"
+  },
+  {
+   "id": "u5-rd-3-3",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-3",
+   "prompt": "In the second paragraph, what does \"one\" mean in \"it is easy to find one\"?",
+   "options": [
+    "A YouBike station.",
+    "A phone.",
+    "A card.",
+    "A supermarket."
+   ],
+   "answer": "A YouBike station.",
+   "explain": "代名詞題。前半句說 There are stations near metro stations, schools, parks, and supermarkets，到處都有站，所以很容易找到「一個站」。one 代替的是前面提到的 station。"
+  },
+  {
+   "id": "u5-rd-3-4",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-3",
+   "prompt": "Which is NOT true?",
+   "options": [
+    "Mr. Chang's office is six blocks away from the metro station.",
+    "There are YouBike stations near metro stations.",
+    "Some families ride YouBikes on weekends.",
+    "People must return a YouBike to the same station."
+   ],
+   "answer": "People must return a YouBike to the same station.",
+   "explain": "第一段說 rent them at one station and return them at another，可以在「另一個」站還車，不必回到同一站。其他三句都和文章相符。"
+  },
+  {
+   "id": "u5-rd-4-1",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-4",
+   "prompt": "How are most students going to the museum?",
+   "options": [
+    "By metro.",
+    "By bus.",
+    "By bike.",
+    "On foot."
+   ],
+   "answer": "By bus.",
+   "explain": "通知寫 We are going there by bus。捷運是遲到的學生才需要搭的；騎單車是下午在公園的活動，不是去博物館的方式。"
+  },
+  {
+   "id": "u5-rd-4-2",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-4",
+   "prompt": "Where is the Science Museum?",
+   "options": [
+    "Across from Museum Station.",
+    "Next to the school.",
+    "Across from a park.",
+    "Between two parks."
+   ],
+   "answer": "Across from a park.",
+   "explain": "通知寫 The museum is on the corner of Science Road and First Street, across from a big park。從 Museum Station 還要走兩個街區，所以不在車站對面。"
+  },
+  {
+   "id": "u5-rd-4-3",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-4",
+   "prompt": "What are the students going to do in the afternoon?",
+   "options": [
+    "Go shopping.",
+    "Have lunch at the park.",
+    "Go biking.",
+    "See a science show."
+   ],
+   "answer": "Go biking.",
+   "explain": "通知寫 In the afternoon, we are going biking in the park for an hour。科學表演是早上的活動；午餐是在博物館商店旁邊的餐廳。"
+  },
+  {
+   "id": "u5-rd-4-4",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u5-prd-4",
+   "prompt": "Tom gets to school at 8:10 next Friday. What does he need to do?",
+   "options": [
+    "Go back home.",
+    "Take the metro to the museum.",
+    "Wait for the bus at the school gate.",
+    "Ride a bike to the park."
+   ],
+   "answer": "Take the metro to the museum.",
+   "explain": "推論題。公車 8:00 就開了，而且不等遲到的學生。Tom 8:10 才到，已經錯過公車，通知說 Late students need to go to the museum by metro。"
+  }
+ ]
+}

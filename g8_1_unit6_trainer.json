@@ -1,0 +1,4433 @@
+{
+ "schema": 1,
+ "unit": {
+  "id": "u6",
+  "title": "八上 Unit 6",
+  "subtitle": "I'll Take Two Pairs of Gloves"
+ },
+ "points": [
+  {
+   "id": "will_future",
+   "label": "未來式 will＋原形動詞"
+  },
+  {
+   "id": "be_going_to",
+   "label": "未來式 be going to＋原形動詞"
+  },
+  {
+   "id": "time_clause",
+   "label": "when／before／after 時間子句（現在式代替未來）"
+  },
+  {
+   "id": "spend_cost",
+   "label": "花費動詞 spend／cost／pay／take"
+  },
+  {
+   "id": "shopping",
+   "label": "購物用語（a pair of、would like、價格與付款）"
+  },
+  {
+   "id": "vocab",
+   "label": "單字"
+  },
+  {
+   "id": "reading",
+   "label": "閱讀理解"
+  },
+  {
+   "id": "mixed",
+   "label": "綜合"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "u6-c-will_future",
+   "point": "will_future",
+   "title": "未來式：will + 原形動詞",
+   "blocks": [
+    {
+     "type": "rule",
+     "text": "說「將來會發生的事」用 will + 原形動詞。will 是助動詞，不管主詞是誰都不變，後面永遠接原形。否定是 will not（= won't），問句把 Will 移到句首。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "句型",
+      "例子"
+     ],
+     "rows": [
+      [
+       "肯定：主詞 + will + 原形動詞",
+       "Robert will call you tonight."
+      ],
+      [
+       "否定：主詞 + won't + 原形動詞",
+       "She won't wear that sweater."
+      ],
+      [
+       "問句：Will + 主詞 + 原形動詞?",
+       "Will you go to the party?"
+      ],
+      [
+       "簡答",
+       "Yes, I will. ／ No, I won't."
+      ],
+      [
+       "將會有：There will be + 名詞",
+       "There will be a party tonight."
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "en": "They will visit their aunt tonight.",
+       "zh": "他們今晚會去拜訪阿姨。"
+      },
+      {
+       "en": "I'll take two pairs of gloves.",
+       "zh": "我要買兩雙手套。"
+      },
+      {
+       "en": "A: What will Michael wear next Saturday? B: He will wear a tie.",
+       "zh": "A：Michael 下週六會穿什麼？B：他會打領帶。"
+      },
+      {
+       "en": "It won't rain tomorrow.",
+       "zh": "明天不會下雨。"
+      }
+     ]
+    },
+    {
+     "type": "traps",
+     "items": [
+      {
+       "wrong": "She will goes shopping.",
+       "right": "She will go shopping.",
+       "why": "will 後面永遠是原形動詞，不加 s。"
+      },
+      {
+       "wrong": "He wills come tomorrow.",
+       "right": "He will come tomorrow.",
+       "why": "will 是助動詞，第三人稱單數也不加 s。"
+      },
+      {
+       "wrong": "There will have a party.",
+       "right": "There will be a party.",
+       "why": "「將會有」是 There will be，不能用 have。"
+      },
+      {
+       "wrong": "I will am busy tomorrow.",
+       "right": "I will be busy tomorrow.",
+       "why": "am／is／are 的原形是 be。"
+      },
+      {
+       "wrong": "Do you will come?",
+       "right": "Will you come?",
+       "why": "有 will 就不需要 do／does，直接把 Will 放句首。"
+      }
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "常和未來式一起出現的時間：tomorrow、tonight、later、next week／month／year、this weekend、in the future。縮寫：I will = I'll、will not = won't。"
+    }
+   ]
+  },
+  {
+   "id": "u6-c-be_going_to",
+   "point": "be_going_to",
+   "title": "未來式：be going to + 原形動詞",
+   "blocks": [
+    {
+     "type": "rule",
+     "text": "be going to + 原形動詞 也表示未來，常用在「已經計畫好要做的事」或「看得出來快要發生的事」。be 動詞要跟著主詞變（am／is／are），to 後面接原形動詞。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "句型",
+      "例子"
+     ],
+     "rows": [
+      [
+       "肯定：主詞 + am/is/are + going to + 原形",
+       "I am going to buy a sweater."
+      ],
+      [
+       "否定：主詞 + am/is/are + not + going to + 原形",
+       "She isn't going to wear a dress."
+      ],
+      [
+       "問句：Am/Is/Are + 主詞 + going to + 原形?",
+       "Are you going to pay in cash?"
+      ],
+      [
+       "簡答",
+       "Yes, I am. ／ No, I'm not."
+      ],
+      [
+       "疑問詞問句",
+       "What are you going to do tomorrow?"
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "en": "Are you going to spend Christmas with your grandpa?",
+       "zh": "你要和爺爺一起過聖誕節嗎？"
+      },
+      {
+       "en": "Look at the dark clouds. It's going to rain.",
+       "zh": "看那些烏雲，快要下雨了。"
+      },
+      {
+       "en": "A: What is Nina going to do for the holiday? B: She's going to visit her grandparents.",
+       "zh": "A：Nina 假日要做什麼？B：她要去拜訪祖父母。"
+      },
+      {
+       "en": "We are going swimming this afternoon.",
+       "zh": "我們今天下午要去游泳。"
+      }
+     ]
+    },
+    {
+     "type": "traps",
+     "items": [
+      {
+       "wrong": "I going to buy a cap.",
+       "right": "I am going to buy a cap.",
+       "why": "be 動詞不能漏。"
+      },
+      {
+       "wrong": "She is going to buys a ring.",
+       "right": "She is going to buy a ring.",
+       "why": "to 後面接原形動詞。"
+      },
+      {
+       "wrong": "He will going to visit us.",
+       "right": "He is going to visit us.",
+       "why": "will 和 be going to 只能選一個用。"
+      },
+      {
+       "wrong": "Are you going to pay in cash? — Yes, I will.",
+       "right": "Are you going to pay in cash? — Yes, I am.",
+       "why": "用 be 動詞問，就用 be 動詞答。"
+      },
+      {
+       "wrong": "What are you going to tomorrow?",
+       "right": "What are you going to do tomorrow?",
+       "why": "問「要做什麼」時，to 後面的原形動詞 do 不能漏。"
+      }
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "will 和 be going to 多半可以互換：He will buy a cap. = He is going to buy a cap.　改寫時記得 be 動詞要配主詞。"
+    }
+   ]
+  },
+  {
+   "id": "u6-c-time_clause",
+   "point": "time_clause",
+   "title": "when／before／after 時間子句：現在式代替未來",
+   "blocks": [
+    {
+     "type": "rule",
+     "text": "when（當…時）、before（在…之前）、after（在…之後）帶出的時間子句，就算在講未來的事，也要用「現在簡單式」，不可以用 will 或 be going to。只有主要子句用未來式。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "句型",
+      "例子"
+     ],
+     "rows": [
+      [
+       "主要子句（未來式）+ when + 子句（現在式）",
+       "Robert will call you when he comes home."
+      ],
+      [
+       "When + 子句（現在式）, 主要子句（未來式）",
+       "When he comes home, Robert will call you."
+      ],
+      [
+       "before + 子句（現在式）",
+       "I will take a shower before I go to bed."
+      ],
+      [
+       "After + 子句（現在式）, 主要子句",
+       "After we have dinner, we are going to see a movie."
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "en": "I will miss you when we move to the USA next year.",
+       "zh": "明年我們搬去美國時，我會想念你。"
+      },
+      {
+       "en": "Daisy will exercise after she gets home from work.",
+       "zh": "Daisy 下班回家後會去運動。"
+      },
+      {
+       "en": "Before David goes shopping, he will practice the violin.",
+       "zh": "David 去購物前會先練小提琴。"
+      },
+      {
+       "en": "When it is sunny tomorrow, we will go on a picnic.",
+       "zh": "明天天氣晴朗時，我們會去野餐。"
+      }
+     ]
+    },
+    {
+     "type": "traps",
+     "items": [
+      {
+       "wrong": "I will call you when I will get home.",
+       "right": "I will call you when I get home.",
+       "why": "when 子句裡不能用 will，要用現在式。"
+      },
+      {
+       "wrong": "After she will finish her work, she will go home.",
+       "right": "After she finishes her work, she will go home.",
+       "why": "after 子句用現在式；主詞 she 是第三人稱單數，動詞要加 es。"
+      },
+      {
+       "wrong": "Before he go to bed, he will take a shower.",
+       "right": "Before he goes to bed, he will take a shower.",
+       "why": "子句用現在式時，第三人稱單數動詞要加 s／es。"
+      },
+      {
+       "wrong": "When I get home I will call you.",
+       "right": "When I get home, I will call you.",
+       "why": "時間子句放在句首時，後面要加逗號。"
+      },
+      {
+       "wrong": "When it rains tomorrow, we stay at home.",
+       "right": "When it rains tomorrow, we will stay at home.",
+       "why": "主要子句在講未來，要用 will 或 be going to。"
+      }
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "口訣：「時間子句不見 will」。看到 when／before／after 後面那一句，先把 will 拿掉，再檢查主詞是不是第三人稱單數。"
+    }
+   ]
+  },
+  {
+   "id": "u6-c-spend_cost",
+   "point": "spend_cost",
+   "title": "花費動詞：spend／cost／pay／take",
+   "blocks": [
+    {
+     "type": "rule",
+     "text": "四個「花費」動詞的差別在主詞和後面的搭配：人當主詞用 spend 和 pay；東西當主詞用 cost；花時間常用 It takes…。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "動詞",
+      "句型",
+      "例子"
+     ],
+     "rows": [
+      [
+       "spend（人花錢）",
+       "人 + spend + 錢 + on + 物",
+       "I spent NT$500 on the belt."
+      ],
+      [
+       "spend（人花時間）",
+       "人 + spend + 時間 + V-ing",
+       "She spends an hour practicing the piano."
+      ],
+      [
+       "cost（物花錢）",
+       "物 + cost + 人 + 錢",
+       "The belt cost me NT$500."
+      ],
+      [
+       "pay（人付錢）",
+       "人 + pay + 錢 + for + 物",
+       "I paid NT$500 for the belt."
+      ],
+      [
+       "take（花時間）",
+       "It takes + 人 + 時間 + to V",
+       "It took me an hour to finish it."
+      ],
+      [
+       "take（花時間）",
+       "V-ing… + takes + 人 + 時間",
+       "Walking to school takes me ten minutes."
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "en": "How much did the dress cost you?",
+       "zh": "那件洋裝花了你多少錢？"
+      },
+      {
+       "en": "They spent US$50 on the jeans.",
+       "zh": "他們花了五十美元買那條牛仔褲。"
+      },
+      {
+       "en": "How long does it take Lily to walk home from school?",
+       "zh": "Lily 從學校走回家要多久？"
+      },
+      {
+       "en": "Please pay for the gloves at the checkout.",
+       "zh": "請到結帳處付手套的錢。"
+      }
+     ]
+    },
+    {
+     "type": "traps",
+     "items": [
+      {
+       "wrong": "I cost NT$500 on the belt.",
+       "right": "I spent NT$500 on the belt.",
+       "why": "cost 的主詞是「東西」，人當主詞要用 spend 或 pay。"
+      },
+      {
+       "wrong": "I spent NT$500 for the belt.",
+       "right": "I spent NT$500 on the belt.",
+       "why": "spend 配 on，pay 才配 for。"
+      },
+      {
+       "wrong": "It took me an hour finishing it.",
+       "right": "It took me an hour to finish it.",
+       "why": "It takes… 後面接 to V。"
+      },
+      {
+       "wrong": "She spent two hours to make the cake.",
+       "right": "She spent two hours making the cake.",
+       "why": "spend + 時間 後面接 V-ing。"
+      },
+      {
+       "wrong": "The shoes costed me NT$2,000.",
+       "right": "The shoes cost me NT$2,000.",
+       "why": "cost 的過去式還是 cost。spend → spent、pay → paid、take → took。"
+      }
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "問價錢用 How much…?（How much did it cost you?）；問時間用 How long…?（How long does it take?）。"
+    }
+   ]
+  },
+  {
+   "id": "u6-c-shopping",
+   "point": "shopping",
+   "title": "購物用語：a pair of、would like、價格與付款",
+   "blocks": [
+    {
+     "type": "rule",
+     "text": "成雙成對的東西（shoes、socks、gloves、pants、jeans、shorts、glasses）本身是複數，用 a pair of 來數。would like 是 want 的禮貌說法，後面接名詞或 to V。"
+    },
+    {
+     "type": "table",
+     "head": [
+      "要說的事",
+      "句型",
+      "例子"
+     ],
+     "rows": [
+      [
+       "數成對的東西",
+       "a pair of／two pairs of + 複數名詞",
+       "I'll take two pairs of gloves."
+      ],
+      [
+       "主詞是 pair → 動詞看 pair",
+       "This pair of shoes is…",
+       "This pair of socks is cheap."
+      ],
+      [
+       "主詞是複數名詞 → 用複數動詞",
+       "These pants are…",
+       "The jeans are on sale."
+      ],
+      [
+       "想要",
+       "would like + 名詞／to V",
+       "I'd like to pay by card."
+      ],
+      [
+       "問價錢",
+       "How much is/are…?",
+       "How much is this sweater?"
+      ],
+      [
+       "付款方式",
+       "pay in cash／pay by card",
+       "How would you like to pay?"
+      ],
+      [
+       "價格高低",
+       "The price is high／low.",
+       "I got them at a low price."
+      ]
+     ]
+    },
+    {
+     "type": "examples",
+     "items": [
+      {
+       "en": "A: How would you like to pay, in cash or by card? B: In cash, please.",
+       "zh": "A：您想怎麼付款，付現還是刷卡？B：付現，謝謝。"
+      },
+      {
+       "en": "Many clothes and shoes are on sale now.",
+       "zh": "很多衣服和鞋子現在在特價。"
+      },
+      {
+       "en": "The total is NT$510. Here's your change.",
+       "zh": "總共是新臺幣 510 元。這是找您的零錢。"
+      },
+      {
+       "en": "Please take off your shoes before you come in.",
+       "zh": "進來前請脫鞋。"
+      }
+     ]
+    },
+    {
+     "type": "traps",
+     "items": [
+      {
+       "wrong": "I bought two pair of socks.",
+       "right": "I bought two pairs of socks.",
+       "why": "兩雙以上，pair 要加 s。"
+      },
+      {
+       "wrong": "This pair of shoes are nice.",
+       "right": "This pair of shoes is nice.",
+       "why": "主詞是單數的 pair，動詞用 is。"
+      },
+      {
+       "wrong": "I would like buy a ring.",
+       "right": "I would like to buy a ring.",
+       "why": "would like 後面接動作時要用 to V。"
+      },
+      {
+       "wrong": "I'll pay by cash.",
+       "right": "I'll pay in cash.",
+       "why": "付現是 in cash，刷卡才是 by card。"
+      },
+      {
+       "wrong": "The price is expensive.",
+       "right": "The price is high.",
+       "why": "價格用 high／low 形容；東西才用 expensive／cheap。"
+      }
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "決定要買時說 I'll take it.（單數）或 I'll take them.（複數）。穿上是 put on，脫下是 take off。"
+    }
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "id": "u6-pcz-1",
+   "kind": "cloze",
+   "title": "An Ugly Sweater Party",
+   "text": "There {{1}} an ugly sweater party at Ben's house this Friday night. Everyone needs to wear a funny or ugly sweater to the party.\n\nI don't have one, so I am going {{2}} one at the night market tomorrow. I don't want to spend too much money {{3}} it because I will only wear it one time. My sister says the sweaters there are cheap. A sweater only {{4}} about NT$300.\n\nAfter I {{5}} the sweater, I will take a picture and send it to Ben. I can't wait for the party!"
+  },
+  {
+   "id": "u6-pcz-2",
+   "kind": "cloze",
+   "title": "At the Shoe Store",
+   "text": "Clerk: May I help you?\nAmy: Yes. I'd like {{1}} a pair of running shoes.\nClerk: How about these white ones? They're {{2}} sale now. They were NT$2,500, but now they're only NT$1,800.\nAmy: They are nice. I'll take {{3}}. And how much are those socks?\nClerk: One pair is NT$100, and three {{4}} are NT$250.\nAmy: Then I'll take three pairs. What's the total?\nClerk: It's NT$2,050. How would you like to pay?\nAmy: {{5}} cash. Here's NT$2,100.\nClerk: Here's your change, NT$50. Have a nice day!"
+  },
+  {
+   "id": "u6-pcz-3",
+   "kind": "cloze",
+   "title": "Mom's Birthday",
+   "text": "This Saturday is my mom's birthday. My dad and I {{1}} going to make dinner for her. Dad will cook fish and soup, and I {{2}} a cake. Last year, it {{3}} me three hours to make a cake, but I think it will only take two hours this time.\n\nWe are also going to give her a gift. We {{4}} two thousand dollars for a beautiful ring last week. When Mom {{5}} it, she will be very happy."
+  },
+  {
+   "id": "u6-pcz-4",
+   "kind": "cloze",
+   "title": "Fast Fashion",
+   "text": "Thanks to fast fashion, people can buy new clothes {{1}} low prices today. A T-shirt only {{2}} NT$100. However, the truth behind those cheap clothes can be ugly. In some places, workers spend long hours {{3}} clothes for very low pay. What's more, making clothes uses a lot of water, and that hurts the environment.\n\nSo stop for a second before you pay. Think about this: \"{{4}} I really wear this?\" When you {{5}} shopping next time, buy only a few things."
+  },
+  {
+   "id": "u6-prd-1",
+   "kind": "reading",
+   "title": "Ugly Sweater Day",
+   "text": "In the USA, many people wear ugly sweaters in December. An ugly Christmas sweater usually has bright colors and funny pictures of Santa, snowmen, or Christmas trees on it. Some sweaters even have lights and bells!\n\nIn the past, people thought these sweaters were just ugly, and nobody wanted to wear them. Now they are popular. Many schools and offices have ugly sweater parties before Christmas. At the party, everyone wears a funny sweater, and the winner（贏家）gets a gift.\n\nUgly sweaters don't need to be expensive. You can buy one at a store for about twenty US dollars, or you can make one. Just take an old sweater and put some funny things on it. Making a sweater takes about an hour, and it costs almost nothing.\n\nThis year, Ugly Sweater Day is on the third Friday of December. What will you wear?"
+  },
+  {
+   "id": "u6-prd-2",
+   "kind": "reading",
+   "title": "Happy Clothes Store",
+   "text": "Happy Clothes Store — Winter Sale\nDecember 1 – December 15\n\nSweaters: NT$800 → NT$600\nCoats: NT$2,000 → NT$1,500\nJeans: NT$1,000 a pair. Buy two pairs and pay only NT$1,600.\nSocks: NT$50 a pair. Buy five pairs and get one pair free.\nCaps: NT$300 (not on sale)\n\n• We take cash and cards.\n• Spend NT$3,000 or more in total and get a free belt.\n• Open: 11:00 a.m. – 9:30 p.m."
+  },
+  {
+   "id": "u6-prd-3",
+   "kind": "reading",
+   "title": "Emma's Plan",
+   "text": "Emma gets NT$500 from her parents every week. In the past, she spent all of it on snacks and drinks. Last month, she saw a beautiful pair of sports shoes at a department store. The price was NT$3,600. \"That's too expensive,\" her mom said. \"I won't buy them for you. But you can save your own money.\"\n\nSo Emma made a plan. She is going to save NT$300 every week. She will bring water from home, and she won't buy drinks at school. It will take her twelve weeks to save enough money.\n\nSix weeks later, Emma already has NT$1,800. She is not going to give up. \"When I have NT$3,600, I will go to the store and buy the shoes,\" she says. \"And I will pay in cash — with my own money!\""
+  },
+  {
+   "id": "u6-prd-4",
+   "kind": "reading",
+   "title": "Going to the Night Market",
+   "text": "(Jack and Mia are talking on the phone.)\n\nJack: Hi, Mia. What are you going to do tonight?\nMia: I'm going to go to the night market with my cousin. I'd like to buy a cap and some socks. Do you want to come with us?\nJack: Sure! How will you get there?\nMia: We'll take Bus 22. It takes about fifteen minutes. We're going to meet at the bus stop at six thirty.\nJack: OK. I need a new belt. Are things there expensive?\nMia: Not at all. Last time I spent only NT$200 on a T-shirt. And most shops there only take cash, so don't forget your money.\nJack: Got it. Will we have dinner there, too?\nMia: Yes. After we finish shopping, we'll eat beef noodles. They're really good.\nJack: Great. See you at six thirty!"
+  }
+ ],
+ "items": [
+  {
+   "id": "u6-voc-001",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "This sweater is so {{1}}. I don't want to wear it to school.",
+   "blanks": [
+    {
+     "lead": "u",
+     "tail": "y",
+     "answer": "ugly"
+    }
+   ],
+   "explain": "不想穿去學校，表示這件毛衣很「醜」：ugly。相反詞是 beautiful。"
+  },
+  {
+   "id": "u6-voc-002",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "It's cold today. Put on a {{1}} before you go out.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "r",
+     "answer": "sweater"
+    }
+   ],
+   "explain": "天冷出門前要穿上的是「毛衣」sweater。注意中間是 ea。"
+  },
+  {
+   "id": "u6-voc-003",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "I can't go out {{1}}. I have a test tomorrow morning.",
+   "blanks": [
+    {
+     "lead": "t",
+     "tail": "t",
+     "answer": "tonight"
+    }
+   ],
+   "explain": "明天早上有考試，所以「今晚」不能出去：tonight（to + night）。"
+  },
+  {
+   "id": "u6-voc-004",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The movie was really {{1}}. We laughed a lot.",
+   "blanks": [
+    {
+     "lead": "f",
+     "tail": "y",
+     "answer": "funny"
+    }
+   ],
+   "explain": "大家笑個不停，表示電影很「好笑」：funny。字中間有兩個 n。"
+  },
+  {
+   "id": "u6-voc-005",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "How much did the dress {{1}} you?",
+   "blanks": [
+    {
+     "lead": "c",
+     "tail": "t",
+     "answer": "cost"
+    }
+   ],
+   "explain": "「東西」花了某人多少錢用 cost：物 + cost + 人 + 錢。did 後面用原形 cost。"
+  },
+  {
+   "id": "u6-voc-006",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The {{1}} of this coat is too high. I can't buy it.",
+   "blanks": [
+    {
+     "lead": "p",
+     "tail": "e",
+     "answer": "price"
+    }
+   ],
+   "explain": "is too high（太高）形容的是「價格」price。the price of + 物 是「某物的價格」。"
+  },
+  {
+   "id": "u6-voc-007",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Don't {{1}} too much money on clothes. You already have a lot.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "d",
+     "answer": "spend"
+    }
+   ],
+   "explain": "「花」錢在某物上是 spend + 錢 + on + 物。Don't 後面用原形 spend。"
+  },
+  {
+   "id": "u6-voc-008",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "This ring is NT$50,000. It's too {{1}} for me.",
+   "blanks": [
+    {
+     "lead": "e",
+     "tail": "e",
+     "answer": "expensive"
+    }
+   ],
+   "explain": "五萬元的戒指對我來說太「貴」了：expensive。相反詞是 cheap。"
+  },
+  {
+   "id": "u6-voc-009",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "These shoes are on {{1}} now. You can get them at half price.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "e",
+     "answer": "sale"
+    }
+   ],
+   "explain": "可以用半價買到，表示正在「特價」：on sale。"
+  },
+  {
+   "id": "u6-voc-010",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "I bought two {{1}} of socks at the night market.",
+   "blanks": [
+    {
+     "lead": "p",
+     "tail": "s",
+     "answer": "pairs"
+    }
+   ],
+   "explain": "襪子是成雙的，用 pair 來數。前面是 two，所以要用複數 pairs；只寫 pair 會錯。"
+  },
+  {
+   "id": "u6-voc-011",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The shirt is NT$400, and the cap is NT$200. The {{1}} is NT$600.",
+   "blanks": [
+    {
+     "lead": "t",
+     "tail": "l",
+     "answer": "total"
+    }
+   ],
+   "explain": "400 加 200 等於 600，是「總計」：total。in total 是「總共」。"
+  },
+  {
+   "id": "u6-voc-012",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "A: How would you like to {{1}}?\nB: In cash, please.",
+   "blanks": [
+    {
+     "lead": "p",
+     "tail": "y",
+     "answer": "pay"
+    }
+   ],
+   "explain": "回答是「付現」，所以問的是想怎麼「付款」：pay。to 後面用原形。"
+  },
+  {
+   "id": "u6-voc-013",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Ten hundred is one {{1}}.",
+   "blanks": [
+    {
+     "lead": "t",
+     "tail": "d",
+     "answer": "thousand"
+    }
+   ],
+   "explain": "十個一百是一「千」：thousand。前面有數字時 thousand 不加 s（two thousand）。"
+  },
+  {
+   "id": "u6-voc-014",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Today is Friday, so {{1}} is Saturday.",
+   "blanks": [
+    {
+     "lead": "t",
+     "tail": "w",
+     "answer": "tomorrow"
+    }
+   ],
+   "explain": "今天星期五，星期六就是「明天」：tomorrow。注意是一個 m、兩個 r。"
+  },
+  {
+   "id": "u6-voc-015",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The price of the house is very {{1}}. Not many people can buy it.",
+   "blanks": [
+    {
+     "lead": "h",
+     "tail": "h",
+     "answer": "high"
+    }
+   ],
+   "explain": "很少人買得起，表示價格很「高」：high。價格用 high／low 形容，不用 expensive。"
+  },
+  {
+   "id": "u6-voc-016",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Take the bus, not a taxi. You can {{1}} a lot of money.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "e",
+     "answer": "save"
+    }
+   ],
+   "explain": "搭公車不搭計程車可以「省」很多錢：save money。can 後面用原形。"
+  },
+  {
+   "id": "u6-voc-017",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "A: Here's one hundred dollars.\nB: The total is eighty dollars. Here's your {{1}}, twenty dollars.",
+   "blanks": [
+    {
+     "lead": "c",
+     "tail": "e",
+     "answer": "change"
+    }
+   ],
+   "explain": "付一百、東西八十，店員找回的二十元是「零錢；找零」：change。"
+  },
+  {
+   "id": "u6-voc-018",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "My sister wore a beautiful white {{1}} to the party.",
+   "blanks": [
+    {
+     "lead": "d",
+     "tail": "s",
+     "answer": "dress"
+    }
+   ],
+   "explain": "女生穿去派對的白色「洋裝」：dress。字尾是兩個 s。"
+  },
+  {
+   "id": "u6-voc-019",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The baseball player always wears a {{1}} when he plays.",
+   "blanks": [
+    {
+     "lead": "c",
+     "tail": "p",
+     "answer": "cap"
+    }
+   ],
+   "explain": "棒球員戴的、前面有帽簷的帽子是 cap。"
+  },
+  {
+   "id": "u6-voc-020",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Dad wears a white {{1}} and a tie to work.",
+   "blanks": [
+    {
+     "lead": "sh",
+     "tail": "t",
+     "answer": "shirt"
+    }
+   ],
+   "explain": "搭配領帶上班穿的是「襯衫」shirt。別和 skirt（裙子）搞混。"
+  },
+  {
+   "id": "u6-voc-021",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "These pants are too big for me. I need a {{1}}.",
+   "blanks": [
+    {
+     "lead": "b",
+     "tail": "t",
+     "answer": "belt"
+    }
+   ],
+   "explain": "褲子太大需要繫「皮帶」：belt。"
+  },
+  {
+   "id": "u6-voc-022",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Many young people like to wear a T-shirt and blue {{1}}.",
+   "blanks": [
+    {
+     "lead": "j",
+     "tail": "s",
+     "answer": "jeans"
+    }
+   ],
+   "explain": "藍色的、常搭 T 恤的是「牛仔褲」jeans。褲子永遠是複數形。"
+  },
+  {
+   "id": "u6-voc-023",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Put on your {{1}} before you put on your shoes.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "s",
+     "answer": "socks"
+    }
+   ],
+   "explain": "穿鞋之前先穿的是「襪子」socks。襪子成雙，通常用複數。"
+  },
+  {
+   "id": "u6-voc-024",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Mr. Lin wears a shirt and a {{1}} to the office every day.",
+   "blanks": [
+    {
+     "lead": "t",
+     "tail": "e",
+     "answer": "tie"
+    }
+   ],
+   "explain": "搭配襯衫、上班打的是「領帶」tie。"
+  },
+  {
+   "id": "u6-voc-025",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "It's cold. Don't wear shorts; wear long {{1}}.",
+   "blanks": [
+    {
+     "lead": "p",
+     "tail": "s",
+     "answer": "pants"
+    }
+   ],
+   "explain": "天冷不要穿短褲，要穿「長褲」：pants。永遠是複數形。"
+  },
+  {
+   "id": "u6-voc-026",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Please take off your {{1}} before you come into the house.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "s",
+     "answer": "shoes"
+    }
+   ],
+   "explain": "進屋前要脫的是「鞋子」shoes。take off 是「脫下」。"
+  },
+  {
+   "id": "u6-voc-027",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "It's hot today. I'm going to wear a T-shirt and {{1}}.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "s",
+     "answer": "shorts"
+    }
+   ],
+   "explain": "天氣熱，搭 T 恤穿的是「短褲」shorts。字面上就是 short（短的）加 s。"
+  },
+  {
+   "id": "u6-voc-028",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The sun is strong. Wear a big {{1}} to the beach.",
+   "blanks": [
+    {
+     "lead": "h",
+     "tail": "t",
+     "answer": "hat"
+    }
+   ],
+   "explain": "去海邊遮太陽戴的大「帽子」：hat。cap 是有帽簷的鴨舌帽。"
+  },
+  {
+   "id": "u6-voc-029",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "It's snowing outside. Wear a heavy {{1}}.",
+   "blanks": [
+    {
+     "lead": "c",
+     "tail": "t",
+     "answer": "coat"
+    }
+   ],
+   "explain": "下雪天要穿厚「外套；大衣」：coat。"
+  },
+  {
+   "id": "u6-voc-030",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Girls at our school wear a blue {{1}}, and boys wear pants.",
+   "blanks": [
+    {
+     "lead": "sk",
+     "tail": "t",
+     "answer": "skirt"
+    }
+   ],
+   "explain": "和男生的長褲相對，女生穿的是「裙子」skirt。別和 shirt（襯衫）搞混。"
+  },
+  {
+   "id": "u6-voc-031",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "I can't see well. I need to wear {{1}}.",
+   "blanks": [
+    {
+     "lead": "g",
+     "tail": "s",
+     "answer": "glasses"
+    }
+   ],
+   "explain": "看不清楚要戴「眼鏡」：glasses。眼鏡有兩個鏡片，永遠是複數形。"
+  },
+  {
+   "id": "u6-voc-032",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "He gave her a beautiful {{1}}, and she put it on her finger.",
+   "blanks": [
+    {
+     "lead": "r",
+     "tail": "g",
+     "answer": "ring"
+    }
+   ],
+   "explain": "戴在手指（finger）上的是「戒指」ring。"
+  },
+  {
+   "id": "u6-voc-033",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Taylor runs very {{1}}. Nobody can catch him.",
+   "blanks": [
+    {
+     "lead": "f",
+     "tail": "t",
+     "answer": "fast"
+    }
+   ],
+   "explain": "沒人追得上，表示跑得很「快」：fast。fast 當副詞時不加 ly。"
+  },
+  {
+   "id": "u6-voc-034",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The pay for this job is very {{1}}, so nobody wants to do it.",
+   "blanks": [
+    {
+     "lead": "l",
+     "tail": "w",
+     "answer": "low"
+    }
+   ],
+   "explain": "沒人想做，表示薪水很「低」：low。相反詞是 high。"
+  },
+  {
+   "id": "u6-voc-035",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "This hat is only NT$50. It's really {{1}}.",
+   "blanks": [
+    {
+     "lead": "c",
+     "tail": "p",
+     "answer": "cheap"
+    }
+   ],
+   "explain": "只要五十元，真的很「便宜」：cheap。相反詞是 expensive。"
+  },
+  {
+   "id": "u6-voc-036",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "{{1}} students in my class take the bus to school. Only a few walk.",
+   "blanks": [
+    {
+     "lead": "M",
+     "tail": "t",
+     "answer": "Most"
+    }
+   ],
+   "explain": "只有少數人走路，所以「大部分的」學生搭公車：most + 複數名詞。"
+  },
+  {
+   "id": "u6-voc-037",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "The boy fell off his bike and {{1}} his leg.",
+   "blanks": [
+    {
+     "lead": "hu",
+     "tail": "t",
+     "answer": "hurt"
+    }
+   ],
+   "explain": "從腳踏車上摔下來，「傷到」了腿：hurt。hurt 的過去式還是 hurt。"
+  },
+  {
+   "id": "u6-voc-038",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "There are sixty {{1}} in a minute.",
+   "blanks": [
+    {
+     "lead": "s",
+     "tail": "s",
+     "answer": "seconds"
+    }
+   ],
+   "explain": "一分鐘有六十「秒」：second。前面是 sixty，要用複數 seconds。"
+  },
+  {
+   "id": "u6-voc-039",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "I don't have a card. Can I pay in {{1}}?",
+   "blanks": [
+    {
+     "lead": "c",
+     "tail": "h",
+     "answer": "cash"
+    }
+   ],
+   "explain": "沒有卡，所以問能不能付「現金」：pay in cash。"
+  },
+  {
+   "id": "u6-voc-040",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "Throwing away old clothes is bad for the {{1}}.",
+   "blanks": [
+    {
+     "lead": "e",
+     "tail": "t",
+     "answer": "environment"
+    }
+   ],
+   "explain": "亂丟舊衣服對「環境」不好：environment。拼字分段記：en-vi-ron-ment。"
+  },
+  {
+   "id": "u6-voc-041",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "It's hot in here. I'm going to take {{1}} my coat.",
+   "blanks": [
+    {
+     "lead": "o",
+     "tail": "f",
+     "answer": "off"
+    }
+   ],
+   "explain": "很熱所以要「脫掉」外套：take off。相反是 put on（穿上）。"
+  },
+  {
+   "id": "u6-voc-042",
+   "format": "vocab",
+   "point": "vocab",
+   "prompt": "A: What would you {{1}} for lunch?\nB: A sandwich and some juice, please.",
+   "blanks": [
+    {
+     "lead": "l",
+     "tail": "e",
+     "answer": "like"
+    }
+   ],
+   "explain": "would like 是「想要」，是 want 比較禮貌的說法。What would you like? 是問對方想要什麼。"
+  },
+  {
+   "id": "u6-ch-001",
+   "format": "choice",
+   "point": "will_future",
+   "prompt": "My brother ___ fifteen years old next month.",
+   "options": [
+    "is will",
+    "will is",
+    "will being",
+    "will be"
+   ],
+   "answer": "will be",
+   "explain": "next month 是未來的時間，用 will + 原形動詞。is 的原形是 be，所以是 will be。will 後面不能接 is 或 being。"
+  },
+  {
+   "id": "u6-ch-002",
+   "format": "choice",
+   "point": "will_future",
+   "prompt": "A: Will you go to the party tonight?\nB: No, I ___. I need to study.",
+   "options": [
+    "don't",
+    "am not",
+    "won't",
+    "will"
+   ],
+   "answer": "won't",
+   "explain": "用 Will 問，就用 will 答。否定簡答是 No, I won't（= will not）。don't 是回答 Do…? 的；am not 是回答 Are you…? 的。"
+  },
+  {
+   "id": "u6-ch-003",
+   "format": "choice",
+   "point": "will_future",
+   "prompt": "There ___ a sweater party at school tomorrow.",
+   "options": [
+    "will be",
+    "is going",
+    "will is",
+    "will have"
+   ],
+   "answer": "will be",
+   "explain": "「將會有」是 There will be。There is／are 的未來式要把 be 動詞改成 will be，不能用 have。"
+  },
+  {
+   "id": "u6-ch-004",
+   "format": "choice",
+   "point": "will_future",
+   "prompt": "Emma will ___ her grandparents next weekend.",
+   "options": [
+    "visits",
+    "visiting",
+    "visit",
+    "to visit"
+   ],
+   "answer": "visit",
+   "explain": "will 是助動詞，後面一定接原形動詞：will visit。主詞是第三人稱單數也不加 s。"
+  },
+  {
+   "id": "u6-ch-005",
+   "format": "choice",
+   "point": "will_future",
+   "prompt": "___ Tom wear his new jeans to school tomorrow?",
+   "options": [
+    "Will",
+    "Does",
+    "Is",
+    "Did"
+   ],
+   "answer": "Will",
+   "explain": "tomorrow 是未來的時間，後面又是原形動詞 wear，所以用 Will 開頭。Is 後面要接 going to 或 V-ing；Did 是過去式。"
+  },
+  {
+   "id": "u6-ch-006",
+   "format": "choice",
+   "point": "will_future",
+   "prompt": "A: What ___ you do after school today?\nB: I'll play basketball with Ken.",
+   "options": [
+    "were",
+    "did",
+    "will",
+    "are"
+   ],
+   "answer": "will",
+   "explain": "回答用 I'll（= I will），所以問句也用 will：What will you do…?。are 後面要接 going to do 才對。"
+  },
+  {
+   "id": "u6-ch-007",
+   "format": "choice",
+   "point": "will_future",
+   "prompt": "Don't worry. I ___ you with your homework.",
+   "options": [
+    "will helps",
+    "am help",
+    "helping",
+    "will help"
+   ],
+   "answer": "will help",
+   "explain": "答應接下來要幫忙，用 will + 原形動詞：will help。will 後面的動詞不加 s。"
+  },
+  {
+   "id": "u6-ch-008",
+   "format": "choice",
+   "point": "will_future",
+   "prompt": "It ___ rain tomorrow, so we can go hiking.",
+   "options": [
+    "isn't",
+    "doesn't",
+    "wasn't",
+    "won't"
+   ],
+   "answer": "won't",
+   "explain": "tomorrow 是未來，後面是原形動詞 rain，用 will 的否定 won't。isn't 後面要接 going to rain；doesn't 是現在式；wasn't 是過去式。"
+  },
+  {
+   "id": "u6-ch-009",
+   "format": "choice",
+   "point": "will_future",
+   "prompt": "A: Where will you be at eight tonight?\nB: ___ at home.",
+   "options": [
+    "I'll",
+    "I'll be",
+    "I be",
+    "I'm being"
+   ],
+   "answer": "I'll be",
+   "explain": "回答要有完整的 will + 原形動詞：I'll be at home。只寫 I'll 少了動詞 be。"
+  },
+  {
+   "id": "u6-ch-010",
+   "format": "choice",
+   "point": "be_going_to",
+   "prompt": "I ___ buy a new cap this weekend.",
+   "options": [
+    "will going to",
+    "am going to",
+    "going to",
+    "am going"
+   ],
+   "answer": "am going to",
+   "explain": "be going to + 原形動詞：I am going to buy。be 動詞 am 和 to 都不能漏；will 和 be going to 不能一起用。"
+  },
+  {
+   "id": "u6-ch-011",
+   "format": "choice",
+   "point": "be_going_to",
+   "prompt": "A: What is Nina going to ___ for the holiday?\nB: She's going to visit her grandparents.",
+   "options": [
+    "doing",
+    "does",
+    "do",
+    "did"
+   ],
+   "answer": "do",
+   "explain": "be going to 後面接原形動詞。問「要做什麼」時，原形動詞就是 do：What is Nina going to do?"
+  },
+  {
+   "id": "u6-ch-012",
+   "format": "choice",
+   "point": "be_going_to",
+   "prompt": "Look at the dark clouds. It ___ rain soon.",
+   "options": [
+    "is going to",
+    "going to",
+    "is going",
+    "goes to"
+   ],
+   "answer": "is going to",
+   "explain": "看到烏雲，知道快要下雨，用 be going to + 原形動詞。主詞 It 配 is：It is going to rain。"
+  },
+  {
+   "id": "u6-ch-013",
+   "format": "choice",
+   "point": "be_going_to",
+   "prompt": "___ your parents going to buy a new car next year?",
+   "options": [
+    "Will",
+    "Is",
+    "Do",
+    "Are"
+   ],
+   "answer": "Are",
+   "explain": "後面有 going to，所以要用 be 動詞開頭。主詞 your parents 是複數，用 Are。Will 後面要直接接原形動詞，不會有 going to。"
+  },
+  {
+   "id": "u6-ch-014",
+   "format": "choice",
+   "point": "be_going_to",
+   "prompt": "My sister ___ going to wear a dress to the party. She will wear jeans.",
+   "options": [
+    "won't",
+    "aren't",
+    "isn't",
+    "doesn't"
+   ],
+   "answer": "isn't",
+   "explain": "後一句說她要穿牛仔褲，所以前一句是否定。後面有 going to，要用 be 動詞的否定；主詞 My sister 是單數，用 isn't。"
+  },
+  {
+   "id": "u6-ch-015",
+   "format": "choice",
+   "point": "be_going_to",
+   "prompt": "A: Are you going to go shopping tonight?\nB: Yes, ___.",
+   "options": [
+    "I am",
+    "I'm going",
+    "I do",
+    "I will"
+   ],
+   "answer": "I am",
+   "explain": "用 be 動詞問（Are you…?），就用 be 動詞答：Yes, I am。簡答不能用 I will 或 I do。"
+  },
+  {
+   "id": "u6-ch-016",
+   "format": "choice",
+   "point": "be_going_to",
+   "prompt": "Kevin and his brother ___ swimming this afternoon.",
+   "options": [
+    "are going to",
+    "goes",
+    "are going",
+    "is going"
+   ],
+   "answer": "are going",
+   "explain": "go swimming 的未來式可以寫成 be going swimming。主詞 Kevin and his brother 是複數，用 are going。are going to 後面要接原形動詞，不能接 swimming。"
+  },
+  {
+   "id": "u6-ch-017",
+   "format": "choice",
+   "point": "be_going_to",
+   "prompt": "Tom ___ going to play basketball yesterday, but it rained.",
+   "options": [
+    "was",
+    "will be",
+    "is",
+    "did"
+   ],
+   "answer": "was",
+   "explain": "was going to 表示「原本打算…（但後來沒做）」。yesterday 是過去的時間，be 動詞用過去式 was。"
+  },
+  {
+   "id": "u6-ch-018",
+   "format": "choice",
+   "point": "be_going_to",
+   "prompt": "A: ___ are you going to visit next weekend?\nB: My uncle in Tainan.",
+   "options": [
+    "Who",
+    "How",
+    "When",
+    "Where"
+   ],
+   "answer": "Who",
+   "explain": "回答是「我在臺南的叔叔」，是「人」，所以用 Who 來問。Where 問地點，回答會是 Tainan，不是 My uncle。"
+  },
+  {
+   "id": "u6-ch-019",
+   "format": "choice",
+   "point": "time_clause",
+   "prompt": "I will call you when I ___ home tonight.",
+   "options": [
+    "got",
+    "getting",
+    "will get",
+    "get"
+   ],
+   "answer": "get",
+   "explain": "when 帶出的時間子句，就算是講未來，也要用現在式，不能用 will。所以是 when I get home。"
+  },
+  {
+   "id": "u6-ch-020",
+   "format": "choice",
+   "point": "time_clause",
+   "prompt": "Before Dad ___ to work tomorrow, he will take me to school.",
+   "options": [
+    "will go",
+    "went",
+    "go",
+    "goes"
+   ],
+   "answer": "goes",
+   "explain": "Before 子句用現在式代替未來。主詞 Dad 是第三人稱單數，動詞加 es：goes。will go 是最常見的錯。"
+  },
+  {
+   "id": "u6-ch-021",
+   "format": "choice",
+   "point": "time_clause",
+   "prompt": "After we ___ dinner, we are going to watch a movie.",
+   "options": [
+    "having",
+    "had",
+    "will have",
+    "have"
+   ],
+   "answer": "have",
+   "explain": "After 子句用現在式代替未來：After we have dinner。主要子句才用未來式 are going to watch。"
+  },
+  {
+   "id": "u6-ch-022",
+   "format": "choice",
+   "point": "time_clause",
+   "prompt": "When it ___ tomorrow, we will stay at home.",
+   "options": [
+    "is going to rain",
+    "rains",
+    "will rain",
+    "rained"
+   ],
+   "answer": "rains",
+   "explain": "雖然有 tomorrow，when 子句還是要用現在式。主詞 it 是第三人稱單數：rains。will rain 和 is going to rain 都不能放在 when 子句裡。"
+  },
+  {
+   "id": "u6-ch-023",
+   "format": "choice",
+   "point": "time_clause",
+   "prompt": "She ___ a cake when her friends visit her next Sunday.",
+   "options": [
+    "making",
+    "makes",
+    "made",
+    "will make"
+   ],
+   "answer": "will make",
+   "explain": "next Sunday 是未來。when 子句用現在式 visit，主要子句就要用未來式：will make。"
+  },
+  {
+   "id": "u6-ch-024",
+   "format": "choice",
+   "point": "time_clause",
+   "prompt": "I'll take off my shoes ___ I go into the house.",
+   "options": [
+    "after",
+    "so",
+    "but",
+    "before"
+   ],
+   "answer": "before",
+   "explain": "先脫鞋、再進屋，所以是「在」進屋「之前」脫鞋：before。用 after 的話順序就反了。"
+  },
+  {
+   "id": "u6-ch-025",
+   "format": "choice",
+   "point": "time_clause",
+   "prompt": "Mom will be happy when she ___ this beautiful ring.",
+   "options": [
+    "will see",
+    "saw",
+    "sees",
+    "see"
+   ],
+   "answer": "sees",
+   "explain": "when 子句用現在式；主詞 she 是第三人稱單數，see 要加 s：sees。寫 will see 是受到主要子句 will 的影響。"
+  },
+  {
+   "id": "u6-ch-026",
+   "format": "choice",
+   "point": "time_clause",
+   "prompt": "After Lisa finishes her homework tonight, she ___ to bed.",
+   "options": [
+    "go",
+    "will go",
+    "went",
+    "going"
+   ],
+   "answer": "will go",
+   "explain": "After 子句已經用現在式 finishes，主要子句講的是今晚（未來）的事，要用未來式 will go。"
+  },
+  {
+   "id": "u6-ch-027",
+   "format": "choice",
+   "point": "time_clause",
+   "prompt": "What are you going to do after you ___ the test tomorrow?",
+   "options": [
+    "finish",
+    "will finish",
+    "finished",
+    "finishing"
+   ],
+   "answer": "finish",
+   "explain": "after 子句用現在式代替未來：after you finish the test。主要子句是 What are you going to do。"
+  },
+  {
+   "id": "u6-ch-028",
+   "format": "choice",
+   "point": "spend_cost",
+   "prompt": "Amy ___ two hundred dollars on the cake yesterday.",
+   "options": [
+    "paid",
+    "cost",
+    "spent",
+    "took"
+   ],
+   "answer": "spent",
+   "explain": "主詞是「人」、後面有 on，要用 spend + 錢 + on + 物，過去式 spent。cost 的主詞要是東西；pay 後面配 for，不是 on。"
+  },
+  {
+   "id": "u6-ch-029",
+   "format": "choice",
+   "point": "spend_cost",
+   "prompt": "The glasses ___ me three thousand dollars.",
+   "options": [
+    "cost",
+    "paid",
+    "spent",
+    "took"
+   ],
+   "answer": "cost",
+   "explain": "主詞是「東西」The glasses，要用 cost：物 + cost + 人 + 錢。spent 和 paid 的主詞要是人；took 是花時間。"
+  },
+  {
+   "id": "u6-ch-030",
+   "format": "choice",
+   "point": "spend_cost",
+   "prompt": "It ___ me an hour to clean my room.",
+   "options": [
+    "paid",
+    "cost",
+    "took",
+    "spent"
+   ],
+   "answer": "took",
+   "explain": "It takes + 人 + 時間 + to V：做某事花了某人多少時間。主詞是 It、花的是時間（an hour），用 took。"
+  },
+  {
+   "id": "u6-ch-031",
+   "format": "choice",
+   "point": "spend_cost",
+   "prompt": "Dad ___ NT$800 for the tie.",
+   "options": [
+    "cost",
+    "paid",
+    "spent",
+    "took"
+   ],
+   "answer": "paid",
+   "explain": "後面的介系詞是 for，要用 pay + 錢 + for + 物，過去式 paid。spend 配的是 on。"
+  },
+  {
+   "id": "u6-ch-032",
+   "format": "choice",
+   "point": "spend_cost",
+   "prompt": "My sister spends an hour ___ the piano every day.",
+   "options": [
+    "practices",
+    "to practice",
+    "practice",
+    "practicing"
+   ],
+   "answer": "practicing",
+   "explain": "spend + 時間 + V-ing：花時間做某事。spend 後面的動作要用 V-ing，不是 to V。"
+  },
+  {
+   "id": "u6-ch-033",
+   "format": "choice",
+   "point": "spend_cost",
+   "prompt": "It takes me twenty minutes ___ to school.",
+   "options": [
+    "walks",
+    "walking",
+    "to walk",
+    "walk"
+   ],
+   "answer": "to walk",
+   "explain": "It takes + 人 + 時間 + to V。和 spend 不同，take 後面的動作要用不定詞 to walk。"
+  },
+  {
+   "id": "u6-ch-034",
+   "format": "choice",
+   "point": "spend_cost",
+   "prompt": "A: ___ did the shoes cost you?\nB: Two thousand dollars.",
+   "options": [
+    "How often",
+    "How many",
+    "How long",
+    "How much"
+   ],
+   "answer": "How much",
+   "explain": "回答是金額，問價錢用 How much。How long 問時間長度；How many 後面要接複數名詞；How often 問頻率。"
+  },
+  {
+   "id": "u6-ch-035",
+   "format": "choice",
+   "point": "spend_cost",
+   "prompt": "A: ___ does it take to get to the museum?\nB: About half an hour.",
+   "options": [
+    "How often",
+    "How long",
+    "How far",
+    "How much"
+   ],
+   "answer": "How long",
+   "explain": "回答是「大約半小時」，是時間長度，用 How long does it take…? 來問。"
+  },
+  {
+   "id": "u6-ch-036",
+   "format": "choice",
+   "point": "spend_cost",
+   "prompt": "Riding to the supermarket usually ___ me ten minutes.",
+   "options": [
+    "costs",
+    "spends",
+    "takes",
+    "take"
+   ],
+   "answer": "takes",
+   "explain": "動名詞片語（Riding to the supermarket）當主詞，花的是時間，用 take；動名詞當主詞視為單數，所以是 takes。spend 的主詞要是人。"
+  },
+  {
+   "id": "u6-ch-037",
+   "format": "choice",
+   "point": "spend_cost",
+   "prompt": "We spent a lot of money ___ the trip.",
+   "options": [
+    "on",
+    "at",
+    "for",
+    "in"
+   ],
+   "answer": "on",
+   "explain": "spend + 錢 + on + 事物：把錢花在某事物上。介系詞固定用 on。"
+  },
+  {
+   "id": "u6-ch-038",
+   "format": "choice",
+   "point": "shopping",
+   "prompt": "Aunt Polly bought me ___ socks.",
+   "options": [
+    "two pair of",
+    "a pair",
+    "two pairs of",
+    "pairs"
+   ],
+   "answer": "two pairs of",
+   "explain": "襪子成雙，用 pair of 來數。兩雙以上 pair 要加 s：two pairs of socks。a pair 後面少了 of。"
+  },
+  {
+   "id": "u6-ch-039",
+   "format": "choice",
+   "point": "shopping",
+   "prompt": "This pair of jeans ___ very cheap.",
+   "options": [
+    "are",
+    "is",
+    "were",
+    "be"
+   ],
+   "answer": "is",
+   "explain": "主詞是 This pair（單數），不是 jeans，所以動詞用 is。看到 pair of 要先找 pair 是單數還是複數。"
+  },
+  {
+   "id": "u6-ch-040",
+   "format": "choice",
+   "point": "shopping",
+   "prompt": "These pants ___ too long for me.",
+   "options": [
+    "be",
+    "are",
+    "is",
+    "was"
+   ],
+   "answer": "are",
+   "explain": "pants（長褲）永遠是複數名詞，前面又是 These，所以動詞用 are。jeans、shorts、glasses 也一樣。"
+  },
+  {
+   "id": "u6-ch-041",
+   "format": "choice",
+   "point": "shopping",
+   "prompt": "A: How would you like to pay?\nB: ___ card.",
+   "options": [
+    "With",
+    "In",
+    "On",
+    "By"
+   ],
+   "answer": "By",
+   "explain": "「刷卡」是 pay by card，「付現」是 pay in cash。介系詞要分清楚。"
+  },
+  {
+   "id": "u6-ch-042",
+   "format": "choice",
+   "point": "shopping",
+   "prompt": "I'd like to pay ___ cash.",
+   "options": [
+    "on",
+    "at",
+    "in",
+    "by"
+   ],
+   "answer": "in",
+   "explain": "「付現」是 pay in cash。刷卡才用 by（by card）。"
+  },
+  {
+   "id": "u6-ch-043",
+   "format": "choice",
+   "point": "shopping",
+   "prompt": "I would like ___ a cup of tea, please.",
+   "options": [
+    "to have",
+    "having",
+    "have",
+    "has"
+   ],
+   "answer": "to have",
+   "explain": "would like 後面接動作時要用 to V：would like to have。would like 是 want 的禮貌說法，用法和 want 一樣。"
+  },
+  {
+   "id": "u6-ch-044",
+   "format": "choice",
+   "point": "shopping",
+   "prompt": "You can buy these caps ___ a good price today.",
+   "options": [
+    "with",
+    "on",
+    "at",
+    "in"
+   ],
+   "answer": "at",
+   "explain": "「以…的價格」用 at：at a good price、at a low price、at half price。"
+  },
+  {
+   "id": "u6-ch-045",
+   "format": "choice",
+   "point": "shopping",
+   "prompt": "A: ___ is this sweater?\nB: It's NT$990.",
+   "options": [
+    "How many",
+    "How much",
+    "How long",
+    "How old"
+   ],
+   "answer": "How much",
+   "explain": "回答是價錢，問「多少錢」用 How much is + 單數物品？"
+  },
+  {
+   "id": "u6-ch-046",
+   "format": "choice",
+   "point": "shopping",
+   "prompt": "A: What do you think of these gloves?\nB: They're nice. I'll take ___.",
+   "options": [
+    "their",
+    "it",
+    "they",
+    "them"
+   ],
+   "answer": "them",
+   "explain": "gloves 是複數，代名詞用 them；放在動詞 take 後面當受詞，要用受格。I'll take them 是「我要買這個」。"
+  },
+  {
+   "id": "u6-ch-047",
+   "format": "choice",
+   "point": "shopping",
+   "prompt": "The price of the shoes ___ too high.",
+   "options": [
+    "is",
+    "are",
+    "be",
+    "have"
+   ],
+   "answer": "is",
+   "explain": "主詞是 The price（單數），不是 shoes，所以動詞用 is。價格用 high／low 形容。"
+  },
+  {
+   "id": "u6-dlg-001",
+   "format": "dialogue",
+   "point": "shopping",
+   "prompt": "A: ___\nB: By card, please.",
+   "options": [
+    "How would you like to pay?",
+    "How much is it?",
+    "What would you like?",
+    "Can I help you?"
+   ],
+   "answer": "How would you like to pay?",
+   "explain": "回答 By card（刷卡）是付款方式，所以問的是 How would you like to pay?（您想怎麼付款？）"
+  },
+  {
+   "id": "u6-dlg-002",
+   "format": "dialogue",
+   "point": "shopping",
+   "prompt": "A: Can I pay by card?\nB: ___",
+   "options": [
+    "Yes, it's on sale.",
+    "It's two hundred dollars.",
+    "Sorry. We only take cash.",
+    "I'll take it."
+   ],
+   "answer": "Sorry. We only take cash.",
+   "explain": "客人問可不可以刷卡，店員回答「抱歉，我們只收現金」。其他選項都沒有回答能不能刷卡。"
+  },
+  {
+   "id": "u6-dlg-003",
+   "format": "dialogue",
+   "point": "spend_cost",
+   "prompt": "A: ___\nB: Around twenty minutes.",
+   "options": [
+    "When did you get to the bookstore?",
+    "How long does it take to get to the bookstore?",
+    "How often do you go to the bookstore?",
+    "How much did you spend on the tie?"
+   ],
+   "answer": "How long does it take to get to the bookstore?",
+   "explain": "回答「大約二十分鐘」是時間長度，用 How long does it take…? 來問。How much 問錢；When 問時間點；How often 問頻率。"
+  },
+  {
+   "id": "u6-dlg-004",
+   "format": "dialogue",
+   "point": "be_going_to",
+   "prompt": "A: ___\nB: To my grandpa's farm.",
+   "options": [
+    "What are you going to buy this weekend?",
+    "Are you going to visit your grandpa?",
+    "Who are you going to visit this weekend?",
+    "Where are you going to go this weekend?"
+   ],
+   "answer": "Where are you going to go this weekend?",
+   "explain": "回答 To my grandpa's farm 是「地點」，用 Where 來問。Who 的回答會是人；Are you…? 要用 Yes／No 回答。"
+  },
+  {
+   "id": "u6-dlg-005",
+   "format": "dialogue",
+   "point": "shopping",
+   "prompt": "A: What do you think of this ring?\nB: It's beautiful. ___",
+   "options": [
+    "Please take it off.",
+    "I'll take it.",
+    "It took me an hour.",
+    "Here's your change."
+   ],
+   "answer": "I'll take it.",
+   "explain": "覺得戒指很漂亮，接著說「我要買」最合理：I'll take it。take it off 是「把它脫下來」；Here's your change 是店員說的。"
+  },
+  {
+   "id": "u6-dlg-006",
+   "format": "dialogue",
+   "point": "shopping",
+   "prompt": "A: The total is NT$850.\nB: ___",
+   "options": [
+    "It's on sale.",
+    "Here's one thousand dollars.",
+    "I'd like a pair of socks.",
+    "How would you like to pay?"
+   ],
+   "answer": "Here's one thousand dollars.",
+   "explain": "店員說出總金額後，客人付錢：Here's one thousand dollars.（這是一千元。）How would you like to pay? 是店員問的。"
+  },
+  {
+   "id": "u6-dlg-007",
+   "format": "dialogue",
+   "point": "will_future",
+   "prompt": "A: Will you come to my birthday party tomorrow?\nB: ___ I'll bring a cake.",
+   "options": [
+    "Sure, I will.",
+    "No, I won't.",
+    "Yes, I do.",
+    "Sorry, I can't."
+   ],
+   "answer": "Sure, I will.",
+   "explain": "後面說「我會帶蛋糕」，表示會去，所以是 Sure, I will。用 Will 問不能用 do 回答。"
+  },
+  {
+   "id": "u6-dlg-008",
+   "format": "dialogue",
+   "point": "mixed",
+   "prompt": "A: This coat is NT$8,000.\nB: ___ I can't buy it.",
+   "options": [
+    "That's too expensive.",
+    "That's really cheap.",
+    "It's on sale.",
+    "I'll take two."
+   ],
+   "answer": "That's too expensive.",
+   "explain": "後面說買不起，表示覺得太貴：That's too expensive。"
+  },
+  {
+   "id": "u6-dlg-009",
+   "format": "dialogue",
+   "point": "spend_cost",
+   "prompt": "A: How much did you pay for the shirt?\nB: ___ It was a gift from my sister.",
+   "options": [
+    "By card.",
+    "Nothing.",
+    "It's ugly.",
+    "One hour."
+   ],
+   "answer": "Nothing.",
+   "explain": "襯衫是姊姊送的禮物，所以一毛錢都沒付：Nothing。One hour 是時間、By card 是付款方式，都答非所問。"
+  },
+  {
+   "id": "u6-dlg-010",
+   "format": "dialogue",
+   "point": "shopping",
+   "prompt": "A: May I help you?\nB: ___",
+   "options": [
+    "Yes, I'll help you.",
+    "No, I'm not going to pay.",
+    "Here's your change.",
+    "Yes, I'd like a pair of gloves."
+   ],
+   "answer": "Yes, I'd like a pair of gloves.",
+   "explain": "May I help you? 是店員招呼客人的話，客人回答想買什麼：I'd like a pair of gloves。"
+  },
+  {
+   "id": "u6-dlg-011",
+   "format": "dialogue",
+   "point": "be_going_to",
+   "prompt": "A: Are you going to wear that ugly sweater to the party?\nB: ___ It's an ugly sweater party.",
+   "options": [
+    "Yes, I do.",
+    "Yes, I am.",
+    "No, I won't.",
+    "No, I'm not."
+   ],
+   "answer": "Yes, I am.",
+   "explain": "後面說「那是醜毛衣派對」，表示就是要穿醜毛衣去，所以回答 Yes, I am。用 Are you…? 問，要用 be 動詞答。"
+  },
+  {
+   "id": "u6-dlg-012",
+   "format": "dialogue",
+   "point": "time_clause",
+   "prompt": "A: What will you do after you get home?\nB: ___",
+   "options": [
+    "I took a shower.",
+    "I take a shower every day.",
+    "I'll take a shower first.",
+    "I'm taking a shower now."
+   ],
+   "answer": "I'll take a shower first.",
+   "explain": "問的是回家之後「將會」做什麼，要用未來式回答：I'll take a shower first。其他選項是過去式、現在進行式和習慣。"
+  },
+  {
+   "id": "u6-dlg-013",
+   "format": "dialogue",
+   "point": "mixed",
+   "prompt": "A: These shoes are on sale. Buy one pair and get one pair free.\nB: ___",
+   "options": [
+    "How long does it take?",
+    "Sorry. We only take cash.",
+    "Oh, they're too expensive.",
+    "Great! I'll take two pairs."
+   ],
+   "answer": "Great! I'll take two pairs.",
+   "explain": "買一送一很划算，客人開心地說要拿兩雙。We only take cash 是店員的話；How long 是問時間。"
+  },
+  {
+   "id": "u6-dlg-014",
+   "format": "dialogue",
+   "point": "shopping",
+   "prompt": "A: Here's your change, twenty dollars. Have a nice day.\nB: ___",
+   "options": [
+    "By card.",
+    "Thanks. You too.",
+    "How much is it?",
+    "I'll take it."
+   ],
+   "answer": "Thanks. You too.",
+   "explain": "店員找零並說祝你有美好的一天，客人回答「謝謝，你也是」。這時已經結完帳，不會再問價錢或說要買。"
+  },
+  {
+   "id": "u6-vf-001",
+   "format": "verbform",
+   "point": "will_future",
+   "prompt": "Tina will {{1}} (be) fourteen next year.",
+   "blanks": [
+    {
+     "answer": "be"
+    }
+   ],
+   "explain": "will 後面接原形動詞。am／is／are 的原形是 be，所以是 will be。"
+  },
+  {
+   "id": "u6-vf-002",
+   "format": "verbform",
+   "point": "will_future",
+   "prompt": "Will your father {{1}} (drive) to work tomorrow?",
+   "blanks": [
+    {
+     "answer": "drive"
+    }
+   ],
+   "explain": "Will 開頭的問句，主詞後面的動詞用原形 drive。主詞是第三人稱單數也不加 s。"
+  },
+  {
+   "id": "u6-vf-003",
+   "format": "verbform",
+   "point": "will_future",
+   "prompt": "They won't {{1}} (go) shopping tonight.",
+   "blanks": [
+    {
+     "answer": "go"
+    }
+   ],
+   "explain": "won't = will not，後面接原形動詞 go。"
+  },
+  {
+   "id": "u6-vf-004",
+   "format": "verbform",
+   "point": "will_future",
+   "prompt": "There will {{1}} (be) a lot of people at the party tonight.",
+   "blanks": [
+    {
+     "answer": "be"
+    }
+   ],
+   "explain": "「將會有」是 There will be。will 後面用原形 be，不能寫 is 或 are。"
+  },
+  {
+   "id": "u6-vf-005",
+   "format": "verbform",
+   "point": "will_future",
+   "prompt": "My cousin {{1}} (not come) to the party tomorrow. He will be busy.",
+   "blanks": [
+    {
+     "answer": "(will not come|won't come|is not going to come|isn't going to come)"
+    }
+   ],
+   "explain": "tomorrow 是未來，否定用 will not（won't）+ 原形動詞：won't come。寫成 isn't going to come 也可以。"
+  },
+  {
+   "id": "u6-vf-006",
+   "format": "verbform",
+   "point": "will_future",
+   "prompt": "What will you {{1}} (wear) to the party tonight?",
+   "blanks": [
+    {
+     "answer": "wear"
+    }
+   ],
+   "explain": "will 的問句：What + will + 主詞 + 原形動詞？所以是 wear。"
+  },
+  {
+   "id": "u6-vf-007",
+   "format": "verbform",
+   "point": "be_going_to",
+   "prompt": "I am going to {{1}} (buy) a pair of shoes tomorrow.",
+   "blanks": [
+    {
+     "answer": "buy"
+    }
+   ],
+   "explain": "be going to 後面接原形動詞：am going to buy。"
+  },
+  {
+   "id": "u6-vf-008",
+   "format": "verbform",
+   "point": "be_going_to",
+   "prompt": "My parents {{1}} (be) going to visit my uncle next week.",
+   "blanks": [
+    {
+     "answer": "are"
+    }
+   ],
+   "explain": "be going to 的 be 動詞要配主詞。My parents 是複數，用 are。"
+  },
+  {
+   "id": "u6-vf-009",
+   "format": "verbform",
+   "point": "be_going_to",
+   "prompt": "Lisa {{1}} (be) not going to wear a skirt tomorrow.",
+   "blanks": [
+    {
+     "answer": "is"
+    }
+   ],
+   "explain": "主詞 Lisa 是第三人稱單數，be 動詞用 is。否定是在 be 動詞後面加 not。"
+  },
+  {
+   "id": "u6-vf-010",
+   "format": "verbform",
+   "point": "be_going_to",
+   "prompt": "{{1}} (be) you going to pay in cash?",
+   "blanks": [
+    {
+     "answer": "Are"
+    }
+   ],
+   "explain": "be going to 的問句把 be 動詞移到句首。主詞是 you，用 Are。"
+  },
+  {
+   "id": "u6-vf-011",
+   "format": "verbform",
+   "point": "be_going_to",
+   "prompt": "Look at the dark clouds. It is going to {{1}} (rain).",
+   "blanks": [
+    {
+     "answer": "rain"
+    }
+   ],
+   "explain": "be going to 後面接原形動詞 rain。這裡表示「看起來快要發生的事」。"
+  },
+  {
+   "id": "u6-vf-012",
+   "format": "verbform",
+   "point": "be_going_to",
+   "prompt": "What is Ken going to {{1}} (do) this weekend?",
+   "blanks": [
+    {
+     "answer": "do"
+    }
+   ],
+   "explain": "be going to 後面接原形動詞。問「要做什麼」，動詞就是 do。"
+  },
+  {
+   "id": "u6-vf-013",
+   "format": "verbform",
+   "point": "time_clause",
+   "prompt": "I will call you when I {{1}} (get) to the station.",
+   "blanks": [
+    {
+     "answer": "get"
+    }
+   ],
+   "explain": "when 子句用現在式代替未來，不能寫 will get。主詞是 I，動詞用原形 get。"
+  },
+  {
+   "id": "u6-vf-014",
+   "format": "verbform",
+   "point": "time_clause",
+   "prompt": "After Mom {{1}} (finish) her work, she will cook dinner.",
+   "blanks": [
+    {
+     "answer": "finishes"
+    }
+   ],
+   "explain": "After 子句用現在式；主詞 Mom 是第三人稱單數，finish 字尾是 sh，要加 es：finishes。"
+  },
+  {
+   "id": "u6-vf-015",
+   "format": "verbform",
+   "point": "time_clause",
+   "prompt": "Before he {{1}} (go) to bed tonight, Tom will take a shower.",
+   "blanks": [
+    {
+     "answer": "goes"
+    }
+   ],
+   "explain": "Before 子句用現在式；主詞 he 是第三人稱單數，go 加 es：goes。雖然有 tonight，也不能寫 will go。"
+  },
+  {
+   "id": "u6-vf-016",
+   "format": "verbform",
+   "point": "time_clause",
+   "prompt": "When it {{1}} (stop) raining, we are going to go jogging.",
+   "blanks": [
+    {
+     "answer": "stops"
+    }
+   ],
+   "explain": "When 子句用現在式；主詞 it 是第三人稱單數，stop 加 s：stops。"
+  },
+  {
+   "id": "u6-vf-017",
+   "format": "verbform",
+   "point": "time_clause",
+   "prompt": "My sister will buy a car after she {{1}} (save) enough money.",
+   "blanks": [
+    {
+     "answer": "saves"
+    }
+   ],
+   "explain": "after 子句用現在式；主詞 she 是第三人稱單數，save 加 s：saves。"
+  },
+  {
+   "id": "u6-vf-018",
+   "format": "verbform",
+   "point": "time_clause",
+   "prompt": "When I see Jenny tomorrow, I {{1}} (give) her the book.",
+   "blanks": [
+    {
+     "answer": "(will give|am going to give)"
+    }
+   ],
+   "explain": "When 子句已經用現在式 see，主要子句在講明天的事，要用未來式：will give（或 am going to give）。"
+  },
+  {
+   "id": "u6-vf-019",
+   "format": "verbform",
+   "point": "time_clause",
+   "prompt": "Dad will be angry when he {{1}} (see) this.",
+   "blanks": [
+    {
+     "answer": "sees"
+    }
+   ],
+   "explain": "when 子句用現在式；主詞 he 是第三人稱單數，see 加 s：sees。"
+  },
+  {
+   "id": "u6-vf-020",
+   "format": "verbform",
+   "point": "spend_cost",
+   "prompt": "It took me two hours {{1}} (finish) my homework.",
+   "blanks": [
+    {
+     "answer": "to finish"
+    }
+   ],
+   "explain": "It takes + 人 + 時間 + to V。take 後面的動作用不定詞：to finish。"
+  },
+  {
+   "id": "u6-vf-021",
+   "format": "verbform",
+   "point": "spend_cost",
+   "prompt": "My brother spent three hours {{1}} (play) video games yesterday.",
+   "blanks": [
+    {
+     "answer": "playing"
+    }
+   ],
+   "explain": "spend + 時間 + V-ing。spend 後面的動作用動名詞：playing。"
+  },
+  {
+   "id": "u6-vf-022",
+   "format": "verbform",
+   "point": "spend_cost",
+   "prompt": "The dress {{1}} (cost) me NT$1,200 last week.",
+   "blanks": [
+    {
+     "answer": "cost"
+    }
+   ],
+   "explain": "last week 是過去的時間，但 cost 的過去式還是 cost，不能寫 costed。"
+  },
+  {
+   "id": "u6-vf-023",
+   "format": "verbform",
+   "point": "spend_cost",
+   "prompt": "I {{1}} (pay) NT$500 for the cap yesterday.",
+   "blanks": [
+    {
+     "answer": "paid"
+    }
+   ],
+   "explain": "yesterday 是過去的時間，pay 的過去式是 paid（不規則），不能寫 payed。"
+  },
+  {
+   "id": "u6-vf-024",
+   "format": "verbform",
+   "point": "spend_cost",
+   "prompt": "Mom {{1}} (spend) a lot of money on food last month.",
+   "blanks": [
+    {
+     "answer": "spent"
+    }
+   ],
+   "explain": "last month 是過去的時間，spend 的過去式是 spent（不規則）。"
+  },
+  {
+   "id": "u6-vf-025",
+   "format": "verbform",
+   "point": "spend_cost",
+   "prompt": "It {{1}} (take) Lily ten minutes to walk home yesterday.",
+   "blanks": [
+    {
+     "answer": "took"
+    }
+   ],
+   "explain": "yesterday 是過去的時間，take 的過去式是 took。"
+  },
+  {
+   "id": "u6-vf-026",
+   "format": "verbform",
+   "point": "spend_cost",
+   "prompt": "Making this cake {{1}} (take) me an hour last night.",
+   "blanks": [
+    {
+     "answer": "took"
+    }
+   ],
+   "explain": "動名詞片語 Making this cake 當主詞，花的是時間，用 take；last night 是過去，所以是 took。"
+  },
+  {
+   "id": "u6-vf-027",
+   "format": "verbform",
+   "point": "spend_cost",
+   "prompt": "How much does this pair of shoes {{1}} (cost)?",
+   "blanks": [
+    {
+     "answer": "cost"
+    }
+   ],
+   "explain": "does 後面的動詞用原形 cost，不加 s。"
+  },
+  {
+   "id": "u6-vf-028",
+   "format": "verbform",
+   "point": "shopping",
+   "prompt": "I would like {{1}} (buy) a belt for my father.",
+   "blanks": [
+    {
+     "answer": "to buy"
+    }
+   ],
+   "explain": "would like 後面接動作時用 to V：would like to buy。"
+  },
+  {
+   "id": "u6-vf-029",
+   "format": "verbform",
+   "point": "shopping",
+   "prompt": "This pair of pants {{1}} (be) on sale now.",
+   "blanks": [
+    {
+     "answer": "is"
+    }
+   ],
+   "explain": "主詞是 This pair（單數），不是 pants，所以用 is。"
+  },
+  {
+   "id": "u6-vf-030",
+   "format": "verbform",
+   "point": "shopping",
+   "prompt": "These glasses {{1}} (be) too expensive. I can't buy them.",
+   "blanks": [
+    {
+     "answer": "are"
+    }
+   ],
+   "explain": "glasses（眼鏡）永遠是複數名詞，前面又是 These，用 are。"
+  },
+  {
+   "id": "u6-vf-031",
+   "format": "verbform",
+   "point": "shopping",
+   "prompt": "I bought three {{1}} (pair) of socks yesterday.",
+   "blanks": [
+    {
+     "answer": "pairs"
+    }
+   ],
+   "explain": "前面是 three，pair 要用複數 pairs。"
+  },
+  {
+   "id": "u6-vf-032",
+   "format": "verbform",
+   "point": "shopping",
+   "prompt": "Would you like {{1}} (have) some tea?",
+   "blanks": [
+    {
+     "answer": "to have"
+    }
+   ],
+   "explain": "Would you like + to V…? 是禮貌地問對方想不想做某事：to have。"
+  },
+  {
+   "id": "u6-vf-033",
+   "format": "verbform",
+   "point": "shopping",
+   "prompt": "The man makes money by {{1}} (sell) clothes and shoes.",
+   "blanks": [
+    {
+     "answer": "selling"
+    }
+   ],
+   "explain": "by 是介系詞，後面的動詞要用 V-ing：by selling（靠賣…）。這是 Unit 4 學過的「介系詞 + V-ing」。"
+  },
+  {
+   "id": "u6-vf-034",
+   "format": "verbform",
+   "point": "shopping",
+   "prompt": "My shoes {{1}} (be) wet now. I need to take them off.",
+   "blanks": [
+    {
+     "answer": "are"
+    }
+   ],
+   "explain": "shoes 是複數，現在式用 are。後面的代名詞也用複數 them。"
+  },
+  {
+   "id": "u6-ord-001",
+   "format": "order",
+   "point": "will_future",
+   "tiles": [
+    "will",
+    "tomorrow",
+    "My family",
+    "go shopping"
+   ],
+   "answers": [
+    "My family will go shopping tomorrow."
+   ],
+   "explain": "主詞 My family + will + 原形動詞片語 go shopping，時間 tomorrow 放句尾。"
+  },
+  {
+   "id": "u6-ord-002",
+   "format": "order",
+   "point": "will_future",
+   "tiles": [
+    "you",
+    "the party",
+    "Will",
+    "to",
+    "come"
+   ],
+   "answers": [
+    "Will you come to the party?"
+   ],
+   "explain": "will 的問句：Will + 主詞 + 原形動詞。come to + 地點／活動。"
+  },
+  {
+   "id": "u6-ord-003",
+   "format": "order",
+   "point": "will_future",
+   "tiles": [
+    "won't",
+    "a tie",
+    "Dad",
+    "wear",
+    "tonight"
+   ],
+   "answers": [
+    "Dad won't wear a tie tonight."
+   ],
+   "explain": "否定句：主詞 + won't + 原形動詞。wear a tie 是「打領帶」。"
+  },
+  {
+   "id": "u6-ord-004",
+   "format": "order",
+   "point": "will_future",
+   "tiles": [
+    "be",
+    "a party",
+    "There",
+    "tonight",
+    "will"
+   ],
+   "answers": [
+    "There will be a party tonight."
+   ],
+   "explain": "「將會有」是 There will be + 名詞。"
+  },
+  {
+   "id": "u6-ord-005",
+   "format": "order",
+   "point": "will_future",
+   "tiles": [
+    "will",
+    "What",
+    "wear",
+    "Michael",
+    "next Saturday"
+   ],
+   "answers": [
+    "What will Michael wear next Saturday?"
+   ],
+   "explain": "疑問詞 What + will + 主詞 Michael + 原形動詞 wear，時間放句尾。"
+  },
+  {
+   "id": "u6-ord-006",
+   "format": "order",
+   "point": "be_going_to",
+   "tiles": [
+    "going to",
+    "a sweater",
+    "buy",
+    "I am"
+   ],
+   "answers": [
+    "I am going to buy a sweater."
+   ],
+   "explain": "be going to + 原形動詞：I am going to buy…。"
+  },
+  {
+   "id": "u6-ord-007",
+   "format": "order",
+   "point": "be_going_to",
+   "tiles": [
+    "you",
+    "Are",
+    "pay in cash",
+    "going to"
+   ],
+   "answers": [
+    "Are you going to pay in cash?"
+   ],
+   "explain": "問句把 be 動詞放句首：Are + 主詞 + going to + 原形動詞。"
+  },
+  {
+   "id": "u6-ord-008",
+   "format": "order",
+   "point": "be_going_to",
+   "tiles": [
+    "is",
+    "going to",
+    "What",
+    "do",
+    "Nina",
+    "tomorrow"
+   ],
+   "answers": [
+    "What is Nina going to do tomorrow?"
+   ],
+   "explain": "What + is + 主詞 Nina + going to + do。主詞要放在 is 和 going to 中間。"
+  },
+  {
+   "id": "u6-ord-009",
+   "format": "order",
+   "point": "be_going_to",
+   "tiles": [
+    "not",
+    "those shoes",
+    "going to",
+    "buy",
+    "We are"
+   ],
+   "answers": [
+    "We are not going to buy those shoes."
+   ],
+   "explain": "否定句是在 be 動詞後面加 not：are not going to buy。"
+  },
+  {
+   "id": "u6-ord-010",
+   "format": "order",
+   "point": "be_going_to",
+   "tiles": [
+    "visit",
+    "are going to",
+    "next week",
+    "their aunt",
+    "They"
+   ],
+   "answers": [
+    "They are going to visit their aunt next week."
+   ],
+   "explain": "They are going to + 原形動詞 visit + 受詞，時間 next week 放句尾。"
+  },
+  {
+   "id": "u6-ord-011",
+   "format": "order",
+   "point": "time_clause",
+   "tiles": [
+    "when",
+    "I will",
+    "get home",
+    "call you",
+    "I"
+   ],
+   "answers": [
+    "I will call you when I get home."
+   ],
+   "explain": "主要子句 I will call you 用未來式，when 子句 I get home 用現在式。"
+  },
+  {
+   "id": "u6-ord-012",
+   "format": "order",
+   "point": "time_clause",
+   "tiles": [
+    "dinner,",
+    "After",
+    "we will",
+    "we have",
+    "watch TV"
+   ],
+   "answers": [
+    "After we have dinner, we will watch TV."
+   ],
+   "explain": "After 子句（現在式）放句首，後面加逗號，再接主要子句（未來式）。"
+  },
+  {
+   "id": "u6-ord-013",
+   "format": "order",
+   "point": "time_clause",
+   "tiles": [
+    "before",
+    "Tom will",
+    "goes to bed",
+    "he",
+    "take a shower"
+   ],
+   "answers": [
+    "Tom will take a shower before he goes to bed."
+   ],
+   "explain": "先洗澡、再睡覺：Tom will take a shower before he goes to bed。before 子句用現在式 goes。"
+  },
+  {
+   "id": "u6-ord-014",
+   "format": "order",
+   "point": "time_clause",
+   "tiles": [
+    "it stops raining,",
+    "we",
+    "When",
+    "go out",
+    "will"
+   ],
+   "answers": [
+    "When it stops raining, we will go out."
+   ],
+   "explain": "When 子句（現在式 stops）放句首，後面加逗號，主要子句用 will go out。"
+  },
+  {
+   "id": "u6-ord-015",
+   "format": "order",
+   "point": "time_clause",
+   "tiles": [
+    "she",
+    "Mom will",
+    "sees",
+    "when",
+    "be happy",
+    "the gift"
+   ],
+   "answers": [
+    "Mom will be happy when she sees the gift."
+   ],
+   "explain": "主要子句 Mom will be happy，when 子句 she sees the gift 用現在式。"
+  },
+  {
+   "id": "u6-ord-016",
+   "format": "order",
+   "point": "spend_cost",
+   "tiles": [
+    "me",
+    "cost",
+    "The glasses",
+    "two thousand dollars"
+   ],
+   "answers": [
+    "The glasses cost me two thousand dollars."
+   ],
+   "explain": "物 + cost + 人 + 錢：人（me）要緊跟在 cost 後面，錢放最後。"
+  },
+  {
+   "id": "u6-ord-017",
+   "format": "order",
+   "point": "spend_cost",
+   "tiles": [
+    "to finish",
+    "took",
+    "It",
+    "the painting",
+    "him",
+    "an hour"
+   ],
+   "answers": [
+    "It took him an hour to finish the painting."
+   ],
+   "explain": "It took + 人 + 時間 + to V。順序是：人、時間、to V。"
+  },
+  {
+   "id": "u6-ord-018",
+   "format": "order",
+   "point": "spend_cost",
+   "tiles": [
+    "on",
+    "spent",
+    "the shoes",
+    "NT$1,500",
+    "I"
+   ],
+   "answers": [
+    "I spent NT$1,500 on the shoes."
+   ],
+   "explain": "人 + spend + 錢 + on + 物。"
+  },
+  {
+   "id": "u6-ord-019",
+   "format": "order",
+   "point": "spend_cost",
+   "tiles": [
+    "for",
+    "Dad",
+    "the tie",
+    "paid",
+    "five hundred dollars"
+   ],
+   "answers": [
+    "Dad paid five hundred dollars for the tie."
+   ],
+   "explain": "人 + pay + 錢 + for + 物。"
+  },
+  {
+   "id": "u6-ord-020",
+   "format": "order",
+   "point": "spend_cost",
+   "tiles": [
+    "does it take",
+    "How long",
+    "get there",
+    "to"
+   ],
+   "answers": [
+    "How long does it take to get there?"
+   ],
+   "explain": "問花多少時間：How long does it take + to V？"
+  },
+  {
+   "id": "u6-ord-021",
+   "format": "order",
+   "point": "spend_cost",
+   "tiles": [
+    "cost",
+    "How much",
+    "did",
+    "you",
+    "the skirt"
+   ],
+   "answers": [
+    "How much did the skirt cost you?"
+   ],
+   "explain": "How much + did + 物（主詞）+ cost + 人？主詞 the skirt 要放在 did 和 cost 中間。"
+  },
+  {
+   "id": "u6-ord-022",
+   "format": "order",
+   "point": "shopping",
+   "tiles": [
+    "like",
+    "How",
+    "pay",
+    "would you",
+    "to"
+   ],
+   "answers": [
+    "How would you like to pay?"
+   ],
+   "explain": "How would you like to pay? 是店員問付款方式的固定說法。would like + to V。"
+  },
+  {
+   "id": "u6-ord-023",
+   "format": "order",
+   "point": "shopping",
+   "tiles": [
+    "a pair of",
+    "I'd like",
+    "brown",
+    "gloves"
+   ],
+   "answers": [
+    "I'd like a pair of brown gloves."
+   ],
+   "explain": "I'd like + a pair of + 形容詞 + 複數名詞。形容詞 brown 放在名詞 gloves 前面。"
+  },
+  {
+   "id": "u6-ord-024",
+   "format": "order",
+   "point": "shopping",
+   "tiles": [
+    "these socks",
+    "What",
+    "think of",
+    "do you"
+   ],
+   "answers": [
+    "What do you think of these socks?"
+   ],
+   "explain": "What do you think of + 名詞？是問對方「覺得…怎麼樣」。"
+  },
+  {
+   "id": "u6-ord-025",
+   "format": "order",
+   "point": "shopping",
+   "tiles": [
+    "two pairs",
+    "take",
+    "I'll",
+    "of gloves"
+   ],
+   "answers": [
+    "I'll take two pairs of gloves."
+   ],
+   "explain": "I'll take…是「我要買…」。two pairs of + 複數名詞。"
+  },
+  {
+   "id": "u6-ord-026",
+   "format": "order",
+   "point": "shopping",
+   "tiles": [
+    "on sale",
+    "are",
+    "The ties",
+    "right now"
+   ],
+   "answers": [
+    "The ties are on sale right now."
+   ],
+   "explain": "主詞 The ties + are + on sale（特價中），時間 right now 放句尾。"
+  },
+  {
+   "id": "u6-gd-001",
+   "format": "guided",
+   "point": "will_future",
+   "zh": "我明天會打電話給你。",
+   "prompt": "I {{1}} {{2}} you tomorrow.",
+   "blanks": [
+    {
+     "answer": "will"
+    },
+    {
+     "answer": "call"
+    }
+   ],
+   "explain": "未來式 will + 原形動詞：will call。"
+  },
+  {
+   "id": "u6-gd-002",
+   "format": "guided",
+   "point": "will_future",
+   "zh": "他們今晚不會去購物。",
+   "prompt": "They {{1}} {{2}} shopping tonight.",
+   "blanks": [
+    {
+     "answer": "won't"
+    },
+    {
+     "answer": "go"
+    }
+   ],
+   "explain": "「不會」是 will not，一格只能填一個字，所以用縮寫 won't，後面接原形 go。"
+  },
+  {
+   "id": "u6-gd-003",
+   "format": "guided",
+   "point": "will_future",
+   "zh": "你下週會穿什麼去派對？",
+   "prompt": "{{1}} {{2}} you wear to the party next week?",
+   "blanks": [
+    {
+     "answer": "What"
+    },
+    {
+     "answer": "will"
+    }
+   ],
+   "explain": "問「什麼」用 What；下週是未來，用 will。What will you wear…?"
+  },
+  {
+   "id": "u6-gd-004",
+   "format": "guided",
+   "point": "will_future",
+   "zh": "明天學校將有一場派對。",
+   "prompt": "There {{1}} {{2}} a party at school tomorrow.",
+   "blanks": [
+    {
+     "answer": "will"
+    },
+    {
+     "answer": "be"
+    }
+   ],
+   "explain": "「將會有」是 There will be，不能用 have。"
+  },
+  {
+   "id": "u6-gd-005",
+   "format": "guided",
+   "point": "be_going_to",
+   "zh": "我將要買一件毛衣。",
+   "prompt": "I am {{1}} {{2}} {{3}} a sweater.",
+   "blanks": [
+    {
+     "answer": "going"
+    },
+    {
+     "answer": "to"
+    },
+    {
+     "answer": "(buy|get)"
+    }
+   ],
+   "explain": "be going to + 原形動詞：am going to buy。"
+  },
+  {
+   "id": "u6-gd-006",
+   "format": "guided",
+   "point": "be_going_to",
+   "zh": "他們下週要去拜訪阿姨嗎？",
+   "prompt": "{{1}} they {{2}} {{3}} visit their aunt next week?",
+   "blanks": [
+    {
+     "answer": "Are"
+    },
+    {
+     "answer": "going"
+    },
+    {
+     "answer": "to"
+    }
+   ],
+   "explain": "be going to 的問句把 be 動詞放句首。主詞 they 配 Are。"
+  },
+  {
+   "id": "u6-gd-007",
+   "format": "guided",
+   "point": "be_going_to",
+   "zh": "她明天不打算穿洋裝。",
+   "prompt": "She {{1}} {{2}} to wear a {{3}} tomorrow.",
+   "blanks": [
+    {
+     "answer": "isn't"
+    },
+    {
+     "answer": "going"
+    },
+    {
+     "answer": "dress"
+    }
+   ],
+   "explain": "否定是 is not going to，這裡一格一個字，所以用 isn't。「洋裝」是 dress。"
+  },
+  {
+   "id": "u6-gd-008",
+   "format": "guided",
+   "point": "be_going_to",
+   "zh": "你這個週末打算做什麼？",
+   "prompt": "What {{1}} you {{2}} to {{3}} this weekend?",
+   "blanks": [
+    {
+     "answer": "are"
+    },
+    {
+     "answer": "going"
+    },
+    {
+     "answer": "do"
+    }
+   ],
+   "explain": "What are you going to do…? 問對方打算做什麼。to 後面的原形動詞 do 不能漏。"
+  },
+  {
+   "id": "u6-gd-009",
+   "format": "guided",
+   "point": "time_clause",
+   "zh": "我到家時會打電話給你。",
+   "prompt": "I {{1}} call you {{2}} I {{3}} home.",
+   "blanks": [
+    {
+     "answer": "will"
+    },
+    {
+     "answer": "when"
+    },
+    {
+     "answer": "(get|arrive|come)"
+    }
+   ],
+   "explain": "主要子句用 will；「當…時」是 when；when 子句用現在式 get，不能寫 will get。"
+  },
+  {
+   "id": "u6-gd-010",
+   "format": "guided",
+   "point": "time_clause",
+   "zh": "吃完晚餐後，我們會去看電影。",
+   "prompt": "{{1}} we {{2}} dinner, we will see a movie.",
+   "blanks": [
+    {
+     "answer": "After"
+    },
+    {
+     "answer": "(have|eat|finish)"
+    }
+   ],
+   "explain": "「在…之後」是 After；After 子句用現在式 have，不能加 will。"
+  },
+  {
+   "id": "u6-gd-011",
+   "format": "guided",
+   "point": "time_clause",
+   "zh": "他睡覺前會先洗澡。",
+   "prompt": "He will take a shower {{1}} he {{2}} to bed.",
+   "blanks": [
+    {
+     "answer": "before"
+    },
+    {
+     "answer": "goes"
+    }
+   ],
+   "explain": "「在…之前」是 before；before 子句用現在式，主詞 he 是第三人稱單數，所以是 goes。"
+  },
+  {
+   "id": "u6-gd-012",
+   "format": "guided",
+   "point": "time_clause",
+   "zh": "明天下雨時，我們會待在家。",
+   "prompt": "{{1}} it {{2}} tomorrow, we {{3}} stay at home.",
+   "blanks": [
+    {
+     "answer": "When"
+    },
+    {
+     "answer": "rains"
+    },
+    {
+     "answer": "will"
+    }
+   ],
+   "explain": "When 子句用現在式 rains（主詞 it 要加 s），主要子句才用 will。"
+  },
+  {
+   "id": "u6-gd-013",
+   "format": "guided",
+   "point": "spend_cost",
+   "zh": "這件外套花了我兩千元。",
+   "prompt": "The coat {{1}} {{2}} two {{3}} dollars.",
+   "blanks": [
+    {
+     "answer": "cost"
+    },
+    {
+     "answer": "me"
+    },
+    {
+     "answer": "thousand"
+    }
+   ],
+   "explain": "物 + cost + 人 + 錢。cost 的過去式還是 cost；「我」當受詞用 me；two thousand 的 thousand 不加 s。"
+  },
+  {
+   "id": "u6-gd-014",
+   "format": "guided",
+   "point": "spend_cost",
+   "zh": "走路到學校花了我二十分鐘。",
+   "prompt": "It {{1}} {{2}} twenty minutes {{3}} walk to school.",
+   "blanks": [
+    {
+     "answer": "took"
+    },
+    {
+     "answer": "me"
+    },
+    {
+     "answer": "to"
+    }
+   ],
+   "explain": "It took + 人 + 時間 + to V。take 的過去式是 took。"
+  },
+  {
+   "id": "u6-gd-015",
+   "format": "guided",
+   "point": "spend_cost",
+   "zh": "她花了三百元買那頂帽子。",
+   "prompt": "She spent three {{1}} dollars {{2}} the {{3}}.",
+   "blanks": [
+    {
+     "answer": "hundred"
+    },
+    {
+     "answer": "on"
+    },
+    {
+     "answer": "(hat|cap)"
+    }
+   ],
+   "explain": "spend + 錢 + on + 物。three hundred 的 hundred 不加 s。"
+  },
+  {
+   "id": "u6-gd-016",
+   "format": "guided",
+   "point": "spend_cost",
+   "zh": "他付了五百元買那條領帶。",
+   "prompt": "He {{1}} five hundred dollars {{2}} the {{3}}.",
+   "blanks": [
+    {
+     "answer": "paid"
+    },
+    {
+     "answer": "for"
+    },
+    {
+     "answer": "tie"
+    }
+   ],
+   "explain": "「付」是 pay，過去式 paid；pay + 錢 + for + 物。"
+  },
+  {
+   "id": "u6-gd-017",
+   "format": "guided",
+   "point": "spend_cost",
+   "zh": "你花了多少錢買這條裙子？",
+   "prompt": "{{1}} {{2}} did you spend on this {{3}}?",
+   "blanks": [
+    {
+     "answer": "How"
+    },
+    {
+     "answer": "much"
+    },
+    {
+     "answer": "skirt"
+    }
+   ],
+   "explain": "問多少錢用 How much。「裙子」是 skirt。"
+  },
+  {
+   "id": "u6-gd-018",
+   "format": "guided",
+   "point": "shopping",
+   "zh": "這些鞋子現在在特價。",
+   "prompt": "These {{1}} are {{2}} {{3}} now.",
+   "blanks": [
+    {
+     "answer": "shoes"
+    },
+    {
+     "answer": "on"
+    },
+    {
+     "answer": "sale"
+    }
+   ],
+   "explain": "「特價中」是 on sale。These 後面接複數 shoes。"
+  },
+  {
+   "id": "u6-gd-019",
+   "format": "guided",
+   "point": "shopping",
+   "zh": "請脫掉你的外套。",
+   "prompt": "Please {{1}} {{2}} your {{3}}.",
+   "blanks": [
+    {
+     "answer": "take"
+    },
+    {
+     "answer": "off"
+    },
+    {
+     "answer": "(coat|jacket)"
+    }
+   ],
+   "explain": "「脫下」是 take off。Please 後面接原形動詞。"
+  },
+  {
+   "id": "u6-gd-020",
+   "format": "guided",
+   "point": "shopping",
+   "zh": "我想要一雙襪子。",
+   "prompt": "I {{1}} {{2}} a {{3}} of socks.",
+   "blanks": [
+    {
+     "answer": "would"
+    },
+    {
+     "answer": "like"
+    },
+    {
+     "answer": "pair"
+    }
+   ],
+   "explain": "「想要」的禮貌說法是 would like。一雙是 a pair of。"
+  },
+  {
+   "id": "u6-gd-021",
+   "format": "guided",
+   "point": "shopping",
+   "zh": "這條牛仔褲的價格太高了。",
+   "prompt": "The {{1}} of the jeans {{2}} too {{3}}.",
+   "blanks": [
+    {
+     "answer": "price"
+    },
+    {
+     "answer": "is"
+    },
+    {
+     "answer": "high"
+    }
+   ],
+   "explain": "主詞是 The price（單數），動詞用 is。價格用 high 形容，不用 expensive。"
+  },
+  {
+   "id": "u6-gd-022",
+   "format": "guided",
+   "point": "shopping",
+   "zh": "您想要怎麼付款？付現還是刷卡？",
+   "prompt": "How would you like to {{1}}, in {{2}} or by {{3}}?",
+   "blanks": [
+    {
+     "answer": "pay"
+    },
+    {
+     "answer": "cash"
+    },
+    {
+     "answer": "card"
+    }
+   ],
+   "explain": "「付現」是 in cash，「刷卡」是 by card。"
+  },
+  {
+   "id": "u6-rw-001",
+   "format": "rewrite",
+   "point": "will_future",
+   "prompt": "Amy visits her grandma.",
+   "cue": "句尾加上 next Sunday，用 will 改寫",
+   "answers": [
+    "Amy will visit her (grandma|grandmother) next Sunday."
+   ],
+   "explain": "加上未來的時間 next Sunday，動詞改成 will + 原形動詞。visits 要去掉 s 變回原形：will visit。"
+  },
+  {
+   "id": "u6-rw-002",
+   "format": "rewrite",
+   "point": "will_future",
+   "prompt": "They will go shopping tonight.",
+   "cue": "改成否定句",
+   "answers": [
+    "They (won't|will not) go shopping tonight."
+   ],
+   "explain": "will 的否定是在 will 後面加 not，縮寫是 won't。後面的動詞還是原形 go。"
+  },
+  {
+   "id": "u6-rw-003",
+   "format": "rewrite",
+   "point": "will_future",
+   "prompt": "He will wear a tie to the party.",
+   "cue": "改成 Yes/No 問句",
+   "answers": [
+    "Will he wear a tie to the party?"
+   ],
+   "explain": "把 Will 移到句首，句尾改成問號：Will he wear…?"
+  },
+  {
+   "id": "u6-rw-004",
+   "format": "rewrite",
+   "point": "will_future",
+   "prompt": "Tina will buy <u>a pair of gloves</u>.",
+   "cue": "依畫線部分造原問句",
+   "answers": [
+    "What will Tina buy?"
+   ],
+   "explain": "畫線部分是「東西」，用 What 來問。What + will + 主詞 + 原形動詞？"
+  },
+  {
+   "id": "u6-rw-005",
+   "format": "rewrite",
+   "point": "will_future",
+   "prompt": "Mr. Wang is going to drive to Tainan next week.",
+   "cue": "用 will 改寫",
+   "answers": [
+    "Mr. Wang will drive to Tainan next week."
+   ],
+   "explain": "be going to 和 will 可以互換。把 is going to 換成 will，後面的原形動詞 drive 不變。"
+  },
+  {
+   "id": "u6-rw-006",
+   "format": "rewrite",
+   "point": "be_going_to",
+   "prompt": "Kevin will buy a new cap tomorrow.",
+   "cue": "用 be going to 改寫",
+   "answers": [
+    "Kevin is going to buy a new cap tomorrow."
+   ],
+   "explain": "把 will 換成 be going to。主詞 Kevin 是第三人稱單數，be 動詞用 is：is going to buy。"
+  },
+  {
+   "id": "u6-rw-007",
+   "format": "rewrite",
+   "point": "be_going_to",
+   "prompt": "I am going to pay by card.",
+   "cue": "改成否定句",
+   "answers": [
+    "(I am not|I'm not) going to pay by card."
+   ],
+   "explain": "be going to 的否定是在 be 動詞後面加 not：am not going to。"
+  },
+  {
+   "id": "u6-rw-008",
+   "format": "rewrite",
+   "point": "be_going_to",
+   "prompt": "Your sister is going to wear a skirt.",
+   "cue": "改成 Yes/No 問句",
+   "answers": [
+    "Is your sister going to wear a skirt?"
+   ],
+   "explain": "把 be 動詞 Is 移到句首；Your 在句子中間要改成小寫，句尾改成問號。"
+  },
+  {
+   "id": "u6-rw-009",
+   "format": "rewrite",
+   "point": "be_going_to",
+   "prompt": "They are going to <u>see a movie</u> tonight.",
+   "cue": "依畫線部分造原問句",
+   "answers": [
+    "What are they going to do tonight?"
+   ],
+   "explain": "畫線部分是「要做的事」，用 What…do 來問：What are they going to do tonight?。to 後面的 do 不能漏。"
+  },
+  {
+   "id": "u6-rw-010",
+   "format": "rewrite",
+   "point": "be_going_to",
+   "prompt": "We play basketball after school.",
+   "cue": "把句尾改成 after school tomorrow，用 be going to 改寫",
+   "answers": [
+    "(We are|We're) going to play basketball after school tomorrow."
+   ],
+   "explain": "加上 tomorrow 變成未來的事。主詞 We 配 are：are going to play。"
+  },
+  {
+   "id": "u6-rw-011",
+   "format": "rewrite",
+   "point": "time_clause",
+   "prompt": "I will get home. I will call you.",
+   "cue": "用 when 合併成一句（以 I will call 開頭）",
+   "answers": [
+    "(I will|I'll) call you when I get home."
+   ],
+   "explain": "when 子句要用現在式代替未來，所以 I will get home 要改成 I get home：I will call you when I get home。"
+  },
+  {
+   "id": "u6-rw-012",
+   "format": "rewrite",
+   "point": "time_clause",
+   "prompt": "Tom will finish his homework. Then he will watch TV.",
+   "cue": "用 After 開頭合併成一句",
+   "answers": [
+    "After Tom finishes his homework, he will watch TV."
+   ],
+   "explain": "After 子句用現在式：will finish 改成 finishes（主詞 Tom 是第三人稱單數）。子句放句首，後面要加逗號。"
+  },
+  {
+   "id": "u6-rw-013",
+   "format": "rewrite",
+   "point": "time_clause",
+   "prompt": "Mom will go to work. She will make breakfast first.",
+   "cue": "用 Before 開頭合併成一句",
+   "answers": [
+    "Before Mom goes to work, she will make breakfast[ first]."
+   ],
+   "explain": "Before 子句用現在式：will go 改成 goes。先做早餐、再去上班，所以是 Before Mom goes to work, she will make breakfast。"
+  },
+  {
+   "id": "u6-rw-014",
+   "format": "rewrite",
+   "point": "time_clause",
+   "prompt": "We will go hiking when it stops raining.",
+   "cue": "把 when 子句移到句首",
+   "answers": [
+    "When it stops raining, we will go hiking."
+   ],
+   "explain": "時間子句移到句首時，後面要加逗號；we 在句子中間要改成小寫。"
+  },
+  {
+   "id": "u6-rw-015",
+   "format": "rewrite",
+   "point": "time_clause",
+   "prompt": "After she has lunch, Lisa will go to the library.",
+   "cue": "把 after 子句移到句尾（以 Lisa 開頭）",
+   "answers": [
+    "Lisa will go to the library after she has lunch."
+   ],
+   "explain": "時間子句移到句尾時，中間不需要逗號，after 改成小寫：Lisa will go to the library after she has lunch。"
+  },
+  {
+   "id": "u6-rw-016",
+   "format": "rewrite",
+   "point": "spend_cost",
+   "prompt": "I spent NT$500 on the belt.",
+   "cue": "用 The belt cost… 改寫",
+   "answers": [
+    "The belt cost me NT$500."
+   ],
+   "explain": "人 + spend + 錢 + on + 物 = 物 + cost + 人 + 錢。主詞換成 The belt，I 變成受格 me。cost 的過去式還是 cost。"
+  },
+  {
+   "id": "u6-rw-017",
+   "format": "rewrite",
+   "point": "spend_cost",
+   "prompt": "The skirt cost her NT$900.",
+   "cue": "用 She paid… 改寫",
+   "answers": [
+    "She paid NT$900 for the skirt."
+   ],
+   "explain": "物 + cost + 人 + 錢 = 人 + pay + 錢 + for + 物。pay 的過去式是 paid，後面配 for。"
+  },
+  {
+   "id": "u6-rw-018",
+   "format": "rewrite",
+   "point": "spend_cost",
+   "prompt": "He paid NT$2,000 for the shoes.",
+   "cue": "用 He spent… 改寫",
+   "answers": [
+    "He spent NT$2,000 on the shoes."
+   ],
+   "explain": "pay…for = spend…on。動詞換成 spent，介系詞也要從 for 換成 on。"
+  },
+  {
+   "id": "u6-rw-019",
+   "format": "rewrite",
+   "point": "spend_cost",
+   "prompt": "Jack spent thirty minutes cleaning his room.",
+   "cue": "用 It took… 改寫",
+   "answers": [
+    "It took Jack thirty minutes to clean his room."
+   ],
+   "explain": "人 + spend + 時間 + V-ing = It takes + 人 + 時間 + to V。cleaning 要改成 to clean。"
+  },
+  {
+   "id": "u6-rw-020",
+   "format": "rewrite",
+   "point": "spend_cost",
+   "prompt": "It took her two hours to make the cake.",
+   "cue": "用 She spent… 改寫",
+   "answers": [
+    "She spent two hours making the cake."
+   ],
+   "explain": "It took + 人 + 時間 + to V = 人 + spent + 時間 + V-ing。her 變成主格 She，to make 改成 making。"
+  },
+  {
+   "id": "u6-rw-021",
+   "format": "rewrite",
+   "point": "spend_cost",
+   "prompt": "The jeans cost him <u>NT$1,200</u>.",
+   "cue": "依畫線部分造原問句",
+   "answers": [
+    "How much did the jeans cost him?"
+   ],
+   "explain": "畫線部分是價錢，用 How much 來問。cost 在這裡是過去式，所以助動詞用 did，後面的 cost 是原形。"
+  },
+  {
+   "id": "u6-rw-022",
+   "format": "rewrite",
+   "point": "spend_cost",
+   "prompt": "It takes Lily <u>ten minutes</u> to walk to school.",
+   "cue": "依畫線部分造原問句",
+   "answers": [
+    "How long does it take Lily to walk to school?"
+   ],
+   "explain": "畫線部分是時間長度，用 How long 來問。takes 是現在式第三人稱單數，助動詞用 does，動詞改回原形 take。"
+  },
+  {
+   "id": "u6-rw-023",
+   "format": "rewrite",
+   "point": "shopping",
+   "prompt": "I want a cup of coffee.",
+   "cue": "用 would like 改寫",
+   "answers": [
+    "(I would|I'd) like a cup of coffee."
+   ],
+   "explain": "would like 是 want 的禮貌說法，後面一樣接名詞：I would like a cup of coffee。"
+  },
+  {
+   "id": "u6-rw-024",
+   "format": "rewrite",
+   "point": "shopping",
+   "prompt": "I want to buy a ring.",
+   "cue": "用 would like 改寫",
+   "answers": [
+    "(I would|I'd) like to buy a ring."
+   ],
+   "explain": "want to V = would like to V。to 不能漏：would like to buy。"
+  },
+  {
+   "id": "u6-rw-025",
+   "format": "rewrite",
+   "point": "shopping",
+   "prompt": "This sweater is <u>NT$800</u>.",
+   "cue": "依畫線部分造原問句",
+   "answers": [
+    "How much is this sweater?",
+    "What is the price of this sweater?"
+   ],
+   "explain": "畫線部分是價錢，用 How much is + 物品？來問。"
+  },
+  {
+   "id": "u6-rw-026",
+   "format": "rewrite",
+   "point": "shopping",
+   "prompt": "The shoes are cheap.",
+   "cue": "用 The price of… 開頭改寫",
+   "answers": [
+    "The price of the shoes is low."
+   ],
+   "explain": "東西用 cheap／expensive，價格用 low／high。主詞變成單數的 The price，動詞用 is。"
+  },
+  {
+   "id": "u6-rw-027",
+   "format": "rewrite",
+   "point": "shopping",
+   "prompt": "I'll pay <u>by card</u>.",
+   "cue": "依畫線部分造原問句（用 would you like）",
+   "answers": [
+    "How would you like to pay?"
+   ],
+   "explain": "畫線部分是付款方式，用 How 來問：How would you like to pay?"
+  },
+  {
+   "id": "u6-rw-028",
+   "format": "rewrite",
+   "point": "shopping",
+   "prompt": "I have one pair of gloves.",
+   "cue": "把 one 改成 three，改寫句子",
+   "answers": [
+    "I have three pairs of gloves."
+   ],
+   "explain": "三雙是 three pairs of，pair 要加 s。"
+  },
+  {
+   "id": "u6-tr-001",
+   "format": "translate",
+   "point": "will_future",
+   "zh": "我明天會打電話給你。",
+   "cue": "用 will",
+   "answers": [
+    "(I will|I'll) call you tomorrow.",
+    "Tomorrow[,] (I will|I'll) call you."
+   ],
+   "explain": "未來式 will + 原形動詞：will call。tomorrow 放句尾。"
+  },
+  {
+   "id": "u6-tr-002",
+   "format": "translate",
+   "point": "will_future",
+   "zh": "他今晚不會來派對。",
+   "cue": "用 will",
+   "answers": [
+    "He (won't|will not) come to the party tonight."
+   ],
+   "explain": "「不會」是 won't（will not）+ 原形動詞。「來派對」是 come to the party。"
+  },
+  {
+   "id": "u6-tr-003",
+   "format": "translate",
+   "point": "will_future",
+   "zh": "你明天會穿牛仔褲去上學嗎？",
+   "cue": "用 will",
+   "answers": [
+    "Will you wear jeans to school tomorrow?"
+   ],
+   "explain": "will 的問句把 Will 放句首。「穿…去上學」是 wear…to school。"
+  },
+  {
+   "id": "u6-tr-004",
+   "format": "translate",
+   "point": "will_future",
+   "zh": "下週五將會有一場考試。",
+   "cue": "用 There will",
+   "answers": [
+    "There will be (a test|an exam) next Friday."
+   ],
+   "explain": "「將會有」是 There will be + 名詞。星期的第一個字母要大寫。"
+  },
+  {
+   "id": "u6-tr-005",
+   "format": "translate",
+   "point": "will_future",
+   "zh": "Michael 下週六會穿什麼？",
+   "cue": "用 will",
+   "answers": [
+    "What will Michael wear next Saturday?"
+   ],
+   "explain": "What + will + 主詞 + 原形動詞？"
+  },
+  {
+   "id": "u6-tr-006",
+   "format": "translate",
+   "point": "be_going_to",
+   "zh": "我這個週末要買一雙鞋子。",
+   "cue": "用 be going to",
+   "answers": [
+    "(I am|I'm) going to buy a pair of shoes this weekend."
+   ],
+   "explain": "be going to + 原形動詞。「一雙鞋子」是 a pair of shoes。"
+  },
+  {
+   "id": "u6-tr-007",
+   "format": "translate",
+   "point": "be_going_to",
+   "zh": "她今晚不打算看電視。",
+   "cue": "用 be going to",
+   "answers": [
+    "(She is not|She isn't|She's not) going to watch TV tonight."
+   ],
+   "explain": "否定是 is not going to + 原形動詞。"
+  },
+  {
+   "id": "u6-tr-008",
+   "format": "translate",
+   "point": "be_going_to",
+   "zh": "你們明天打算做什麼？",
+   "cue": "用 be going to",
+   "answers": [
+    "What are you going to do tomorrow?"
+   ],
+   "explain": "What are you going to do…? to 後面的原形動詞 do 不能漏。"
+  },
+  {
+   "id": "u6-tr-009",
+   "format": "translate",
+   "point": "be_going_to",
+   "zh": "他們下週要去拜訪祖父母嗎？",
+   "cue": "用 be going to",
+   "answers": [
+    "Are they going to visit their (grandparents|grandpa and grandma|grandfather and grandmother) next week?"
+   ],
+   "explain": "be going to 的問句把 be 動詞放句首。主詞 they 配 Are。"
+  },
+  {
+   "id": "u6-tr-010",
+   "format": "translate",
+   "point": "be_going_to",
+   "zh": "Tom 要用現金付款。",
+   "cue": "用 be going to",
+   "answers": [
+    "Tom is going to pay in cash."
+   ],
+   "explain": "「用現金付款」是 pay in cash。主詞 Tom 配 is。"
+  },
+  {
+   "id": "u6-tr-011",
+   "format": "translate",
+   "point": "time_clause",
+   "zh": "我到家時會打電話給你。",
+   "cue": "用 will 和 when",
+   "answers": [
+    "(I will|I'll) call you when I get home.",
+    "When I get home, (I will|I'll) call you."
+   ],
+   "explain": "主要子句用 will call，when 子句用現在式 get，不能寫 will get。home 前面不加 to。"
+  },
+  {
+   "id": "u6-tr-012",
+   "format": "translate",
+   "point": "time_clause",
+   "zh": "吃完晚餐後，他們要去看電影。",
+   "cue": "用 After 開頭和 be going to",
+   "answers": [
+    "After they (have|eat|finish) dinner, (they are|they're) going to (see|watch) a movie."
+   ],
+   "explain": "After 子句用現在式 have dinner，後面加逗號；主要子句用 are going to see a movie。"
+  },
+  {
+   "id": "u6-tr-013",
+   "format": "translate",
+   "point": "time_clause",
+   "zh": "Amy 睡覺前會先寫完功課。",
+   "cue": "用 will 和 before",
+   "answers": [
+    "Amy will finish her homework[ first] before she goes to bed.",
+    "Before Amy goes to bed, she will finish her homework[ first]."
+   ],
+   "explain": "before 子句用現在式；主詞是第三人稱單數，所以是 goes to bed。主要子句用 will finish。"
+  },
+  {
+   "id": "u6-tr-014",
+   "format": "translate",
+   "point": "time_clause",
+   "zh": "明天天氣晴朗時，我們會去野餐。",
+   "cue": "用 When 開頭和 will",
+   "answers": [
+    "When it is sunny tomorrow, (we will|we'll) (go on a picnic|have a picnic|go picnicking)."
+   ],
+   "explain": "When 子句用現在式 it is sunny，不能寫 it will be sunny。主要子句用 will go on a picnic。"
+  },
+  {
+   "id": "u6-tr-015",
+   "format": "translate",
+   "point": "time_clause",
+   "zh": "媽媽看到這個禮物時會很開心。",
+   "cue": "用 will 和 when",
+   "answers": [
+    "(Mom|Mother|My mom|My mother) will be happy when she sees (this|the) (gift|present).",
+    "When (Mom|Mother|My mom|My mother) sees (this|the) (gift|present), she will be happy."
+   ],
+   "explain": "主要子句用 will be happy；when 子句用現在式，主詞 she 是第三人稱單數，所以是 sees。"
+  },
+  {
+   "id": "u6-tr-016",
+   "format": "translate",
+   "point": "spend_cost",
+   "zh": "這雙鞋子花了我三千元。",
+   "cue": "用 cost",
+   "answers": [
+    "(This pair of shoes|The shoes|These shoes) cost me (three thousand|3,000) [NT ]dollars.",
+    "(This pair of shoes|The shoes|These shoes) cost me NT$3,000."
+   ],
+   "explain": "物 + cost + 人 + 錢。cost 的過去式還是 cost。three thousand 的 thousand 不加 s。"
+  },
+  {
+   "id": "u6-tr-017",
+   "format": "translate",
+   "point": "spend_cost",
+   "zh": "我花了兩個小時做這個蛋糕。",
+   "cue": "用 It took",
+   "answers": [
+    "It took me two hours to make (this|the) cake."
+   ],
+   "explain": "It took + 人 + 時間 + to V。take 後面的動作用 to make。"
+  },
+  {
+   "id": "u6-tr-018",
+   "format": "translate",
+   "point": "spend_cost",
+   "zh": "她花了五百元買那條皮帶。",
+   "cue": "用 spend",
+   "answers": [
+    "She spent (five hundred|500) [NT ]dollars on (that|the) belt.",
+    "She spent NT$500 on (that|the) belt."
+   ],
+   "explain": "人 + spend + 錢 + on + 物。spend 的過去式是 spent，介系詞用 on。"
+  },
+  {
+   "id": "u6-tr-019",
+   "format": "translate",
+   "point": "spend_cost",
+   "zh": "我爸爸付了一千元買這件外套。",
+   "cue": "用 pay",
+   "answers": [
+    "My (father|dad) paid (one thousand|a thousand|1,000) [NT ]dollars for (this|the) (coat|jacket).",
+    "My (father|dad) paid NT$1,000 for (this|the) (coat|jacket)."
+   ],
+   "explain": "人 + pay + 錢 + for + 物。pay 的過去式是 paid，介系詞用 for。"
+  },
+  {
+   "id": "u6-tr-020",
+   "format": "translate",
+   "point": "spend_cost",
+   "zh": "你花了多少錢買這副眼鏡？",
+   "cue": "用 spend",
+   "answers": [
+    "How much [money] did you spend on (these glasses|the glasses|this pair of glasses)?"
+   ],
+   "explain": "How much (money) + did + 人 + spend + on + 物？did 後面用原形 spend。"
+  },
+  {
+   "id": "u6-tr-021",
+   "format": "translate",
+   "point": "spend_cost",
+   "zh": "從這裡到車站要花多久時間？",
+   "cue": "用 take",
+   "answers": [
+    "How long does it take to (get|go) to the station from here?",
+    "How long does it take to (get|go) from here to the station?"
+   ],
+   "explain": "問花多久時間：How long does it take + to V？"
+  },
+  {
+   "id": "u6-tr-022",
+   "format": "translate",
+   "point": "spend_cost",
+   "zh": "我每天花一小時練習鋼琴。",
+   "cue": "用 spend",
+   "answers": [
+    "I spend (an|one) hour practicing the piano every day.",
+    "Every day[,] I spend (an|one) hour practicing the piano."
+   ],
+   "explain": "人 + spend + 時間 + V-ing。每天是習慣，用現在式 spend；後面的動作用 practicing。"
+  },
+  {
+   "id": "u6-tr-023",
+   "format": "translate",
+   "point": "shopping",
+   "zh": "我想要一杯茶。",
+   "cue": "用 would like",
+   "answers": [
+    "(I would|I'd) like a cup of tea."
+   ],
+   "explain": "would like + 名詞。「一杯茶」是 a cup of tea。"
+  },
+  {
+   "id": "u6-tr-024",
+   "format": "translate",
+   "point": "shopping",
+   "zh": "我想要買兩雙襪子。",
+   "cue": "用 would like",
+   "answers": [
+    "(I would|I'd) like to buy two pairs of socks."
+   ],
+   "explain": "would like + to V。兩雙是 two pairs of，pair 要加 s。"
+  },
+  {
+   "id": "u6-tr-025",
+   "format": "translate",
+   "point": "shopping",
+   "zh": "這條裙子多少錢？",
+   "answers": [
+    "How much is (this|the) skirt?",
+    "How much does (this|the) skirt cost?",
+    "What is the price of (this|the) skirt?"
+   ],
+   "explain": "問價錢最常用 How much is + 物品？"
+  },
+  {
+   "id": "u6-tr-026",
+   "format": "translate",
+   "point": "shopping",
+   "zh": "這些短褲現在特價中。",
+   "answers": [
+    "(These|The) shorts are on sale [right ]now."
+   ],
+   "explain": "「特價中」是 on sale。shorts 是複數，動詞用 are。"
+  },
+  {
+   "id": "u6-tr-027",
+   "format": "translate",
+   "point": "shopping",
+   "zh": "請脫掉你的鞋子。",
+   "answers": [
+    "Please take off your shoes.",
+    "Please take your shoes off.",
+    "Take off your shoes, please.",
+    "Take your shoes off, please."
+   ],
+   "explain": "「脫下」是 take off。Please 後面接原形動詞。"
+  },
+  {
+   "id": "u6-tr-028",
+   "format": "translate",
+   "point": "shopping",
+   "zh": "您想要怎麼付款？",
+   "cue": "用 would like",
+   "answers": [
+    "How would you like to pay?"
+   ],
+   "explain": "How would you like to pay? 是店員問付款方式的固定說法。"
+  },
+  {
+   "id": "u6-tr-029",
+   "format": "translate",
+   "point": "shopping",
+   "zh": "這頂帽子的價格太高了。",
+   "cue": "用 price",
+   "answers": [
+    "The price of (this|the) (hat|cap) is too high."
+   ],
+   "explain": "「某物的價格」是 the price of + 物。價格用 high 形容，不用 expensive。"
+  },
+  {
+   "id": "u6-cz-1-1",
+   "format": "cloze",
+   "point": "will_future",
+   "passage": "u6-pcz-1",
+   "slot": 1,
+   "options": [
+    "will be",
+    "will have",
+    "will is",
+    "is going"
+   ],
+   "answer": "will be",
+   "explain": "this Friday night 是未來，「將會有」是 There will be。will 後面接原形 be，不能用 have。"
+  },
+  {
+   "id": "u6-cz-1-2",
+   "format": "cloze",
+   "point": "be_going_to",
+   "passage": "u6-pcz-1",
+   "slot": 2,
+   "options": [
+    "to buy",
+    "to buying",
+    "buy",
+    "buying"
+   ],
+   "answer": "to buy",
+   "explain": "be going to + 原形動詞：am going to buy。to 不能漏，to 後面用原形。"
+  },
+  {
+   "id": "u6-cz-1-3",
+   "format": "cloze",
+   "point": "spend_cost",
+   "passage": "u6-pcz-1",
+   "slot": 3,
+   "options": [
+    "for",
+    "at",
+    "in",
+    "on"
+   ],
+   "answer": "on",
+   "explain": "spend + 錢 + on + 物：把錢花在某物上，介系詞用 on。"
+  },
+  {
+   "id": "u6-cz-1-4",
+   "format": "cloze",
+   "point": "spend_cost",
+   "passage": "u6-pcz-1",
+   "slot": 4,
+   "options": [
+    "costs",
+    "takes",
+    "pays",
+    "spends"
+   ],
+   "answer": "costs",
+   "explain": "主詞是「東西」A sweater，後面是金額，用 cost。主詞是單數，所以是 costs。spend 和 pay 的主詞要是人。"
+  },
+  {
+   "id": "u6-cz-1-5",
+   "format": "cloze",
+   "point": "time_clause",
+   "passage": "u6-pcz-1",
+   "slot": 5,
+   "options": [
+    "bought",
+    "buy",
+    "am going to buy",
+    "will buy"
+   ],
+   "answer": "buy",
+   "explain": "After 子句用現在式代替未來，不能用 will 或 be going to：After I buy the sweater。"
+  },
+  {
+   "id": "u6-cz-2-1",
+   "format": "cloze",
+   "point": "shopping",
+   "passage": "u6-pcz-2",
+   "slot": 1,
+   "options": [
+    "buy",
+    "to buy",
+    "bought",
+    "buying"
+   ],
+   "answer": "to buy",
+   "explain": "I'd like = I would like，後面接動作時用 to V：would like to buy。"
+  },
+  {
+   "id": "u6-cz-2-2",
+   "format": "cloze",
+   "point": "shopping",
+   "passage": "u6-pcz-2",
+   "slot": 2,
+   "options": [
+    "on",
+    "in",
+    "for",
+    "at"
+   ],
+   "answer": "on",
+   "explain": "「特價中」是 on sale。後一句說從 2,500 降到 1,800，就是在特價。"
+  },
+  {
+   "id": "u6-cz-2-3",
+   "format": "cloze",
+   "point": "shopping",
+   "passage": "u6-pcz-2",
+   "slot": 3,
+   "options": [
+    "it",
+    "them",
+    "their",
+    "they"
+   ],
+   "answer": "them",
+   "explain": "指的是前面的 shoes（複數），放在動詞 take 後面當受詞，用受格 them。"
+  },
+  {
+   "id": "u6-cz-2-4",
+   "format": "cloze",
+   "point": "shopping",
+   "passage": "u6-pcz-2",
+   "slot": 4,
+   "options": [
+    "pairs of",
+    "pair",
+    "pair of",
+    "pairs"
+   ],
+   "answer": "pairs",
+   "explain": "前面是 three，pair 要用複數 pairs。後面直接接動詞 are，沒有名詞，所以不加 of。"
+  },
+  {
+   "id": "u6-cz-2-5",
+   "format": "cloze",
+   "point": "shopping",
+   "passage": "u6-pcz-2",
+   "slot": 5,
+   "options": [
+    "In",
+    "With",
+    "On",
+    "By"
+   ],
+   "answer": "In",
+   "explain": "「付現」是 pay in cash，所以回答 In cash。刷卡才用 By card。"
+  },
+  {
+   "id": "u6-cz-3-1",
+   "format": "cloze",
+   "point": "be_going_to",
+   "passage": "u6-pcz-3",
+   "slot": 1,
+   "options": [
+    "am",
+    "will",
+    "are",
+    "is"
+   ],
+   "answer": "are",
+   "explain": "主詞 My dad and I 是兩個人（複數），be 動詞用 are。不要因為最靠近的是 I 就寫 am；will 後面不會接 going to。"
+  },
+  {
+   "id": "u6-cz-3-2",
+   "format": "cloze",
+   "point": "will_future",
+   "passage": "u6-pcz-3",
+   "slot": 2,
+   "options": [
+    "will makes",
+    "made",
+    "making",
+    "will make"
+   ],
+   "answer": "will make",
+   "explain": "前半句用 Dad will cook，後半句也是在講星期六要做的事，用 will + 原形動詞：will make。"
+  },
+  {
+   "id": "u6-cz-3-3",
+   "format": "cloze",
+   "point": "spend_cost",
+   "passage": "u6-pcz-3",
+   "slot": 3,
+   "options": [
+    "cost",
+    "took",
+    "spent",
+    "paid"
+   ],
+   "answer": "took",
+   "explain": "it + 動詞 + 人 + 時間 + to V，花的是時間（three hours），用 take；Last year 是過去，所以是 took。"
+  },
+  {
+   "id": "u6-cz-3-4",
+   "format": "cloze",
+   "point": "spend_cost",
+   "passage": "u6-pcz-3",
+   "slot": 4,
+   "options": [
+    "paid",
+    "took",
+    "spent",
+    "cost"
+   ],
+   "answer": "paid",
+   "explain": "主詞是人、後面的介系詞是 for，用 pay + 錢 + for + 物，過去式 paid。spend 配的是 on。"
+  },
+  {
+   "id": "u6-cz-3-5",
+   "format": "cloze",
+   "point": "time_clause",
+   "passage": "u6-pcz-3",
+   "slot": 5,
+   "options": [
+    "sees",
+    "saw",
+    "will see",
+    "is going to see"
+   ],
+   "answer": "sees",
+   "explain": "When 子句用現在式代替未來；主詞 Mom 是第三人稱單數，所以是 sees。"
+  },
+  {
+   "id": "u6-cz-4-1",
+   "format": "cloze",
+   "point": "shopping",
+   "passage": "u6-pcz-4",
+   "slot": 1,
+   "options": [
+    "at",
+    "with",
+    "in",
+    "on"
+   ],
+   "answer": "at",
+   "explain": "「以…的價格」用 at：at low prices。"
+  },
+  {
+   "id": "u6-cz-4-2",
+   "format": "cloze",
+   "point": "spend_cost",
+   "passage": "u6-pcz-4",
+   "slot": 2,
+   "options": [
+    "costs",
+    "pays",
+    "spends",
+    "takes"
+   ],
+   "answer": "costs",
+   "explain": "主詞是「東西」A T-shirt，後面是金額，用 cost；主詞單數，所以是 costs。"
+  },
+  {
+   "id": "u6-cz-4-3",
+   "format": "cloze",
+   "point": "spend_cost",
+   "passage": "u6-pcz-4",
+   "slot": 3,
+   "options": [
+    "make",
+    "to make",
+    "made",
+    "making"
+   ],
+   "answer": "making",
+   "explain": "spend + 時間 + V-ing：spend long hours making clothes。spend 後面的動作不用 to V。"
+  },
+  {
+   "id": "u6-cz-4-4",
+   "format": "cloze",
+   "point": "will_future",
+   "passage": "u6-pcz-4",
+   "slot": 4,
+   "options": [
+    "Was",
+    "Did",
+    "Will",
+    "Am"
+   ],
+   "answer": "Will",
+   "explain": "付錢之前想的是「我以後真的會穿嗎？」，是未來的事；後面是原形動詞 wear，所以用 Will。Am 和 Was 後面不能接原形動詞。"
+  },
+  {
+   "id": "u6-cz-4-5",
+   "format": "cloze",
+   "point": "time_clause",
+   "passage": "u6-pcz-4",
+   "slot": 5,
+   "options": [
+    "will go",
+    "go",
+    "went",
+    "are going to go"
+   ],
+   "answer": "go",
+   "explain": "When 子句用現在式代替未來：When you go shopping next time。雖然有 next time，也不能用 will。"
+  },
+  {
+   "id": "u6-rd-1-1",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-1",
+   "prompt": "What is the reading mainly about?",
+   "options": [
+    "The price of sweaters in the USA.",
+    "Why Christmas is in December.",
+    "How to wash a sweater.",
+    "A popular activity with ugly sweaters."
+   ],
+   "answer": "A popular activity with ugly sweaters.",
+   "explain": "主旨題。整篇在介紹大家穿醜毛衣、辦醜毛衣派對這個流行的活動。價錢只在第三段提到一點，不是全文重點。"
+  },
+  {
+   "id": "u6-rd-1-2",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-1",
+   "prompt": "What can we learn about ugly sweaters in the past?",
+   "options": [
+    "They were very expensive.",
+    "Only kids wore them.",
+    "People wore them to parties.",
+    "People didn't like to wear them."
+   ],
+   "answer": "People didn't like to wear them.",
+   "explain": "第二段：In the past, people thought these sweaters were just ugly, and nobody wanted to wear them。穿去派對是「現在」的事。"
+  },
+  {
+   "id": "u6-rd-1-3",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-1",
+   "prompt": "How much does it cost to make an ugly sweater at home?",
+   "options": [
+    "About twenty US dollars.",
+    "Almost nothing.",
+    "About an hour.",
+    "A lot of money."
+   ],
+   "answer": "Almost nothing.",
+   "explain": "第三段：Making a sweater takes about an hour, and it costs almost nothing。二十美元是在店裡買的價錢；一小時是時間，不是錢。"
+  },
+  {
+   "id": "u6-rd-1-4",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-1",
+   "prompt": "Which is NOT true?",
+   "options": [
+    "The winner at the party gets a gift.",
+    "People wear ugly sweaters to parties after Christmas.",
+    "You can make an ugly sweater from an old one.",
+    "Some ugly sweaters have lights on them."
+   ],
+   "answer": "People wear ugly sweaters to parties after Christmas.",
+   "explain": "第二段說派對是在聖誕節「之前」（before Christmas），不是之後。其他三句都和文章相符。"
+  },
+  {
+   "id": "u6-rd-2-1",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-2",
+   "prompt": "Kelly is going to buy a sweater and a coat on December 10. How much will she pay?",
+   "options": [
+    "NT$2,100.",
+    "NT$2,800.",
+    "NT$1,500.",
+    "NT$2,600."
+   ],
+   "answer": "NT$2,100.",
+   "explain": "12 月 10 日在特價期間內。毛衣特價 600、外套特價 1,500，合計 2,100 元。2,800 是原價的合計。"
+  },
+  {
+   "id": "u6-rd-2-2",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-2",
+   "prompt": "Mr. Wu wants six pairs of socks. How much will he pay on December 5?",
+   "options": [
+    "NT$200.",
+    "NT$50.",
+    "NT$300.",
+    "NT$250."
+   ],
+   "answer": "NT$250.",
+   "explain": "襪子買五雙送一雙，所以只要付五雙的錢就能拿到六雙：50 × 5 = 250 元。"
+  },
+  {
+   "id": "u6-rd-2-3",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-2",
+   "prompt": "Who will get a free belt?",
+   "options": [
+    "David. He buys three sweaters and a cap.",
+    "Amy. She buys two coats.",
+    "Ben. He buys two pairs of jeans and a sweater.",
+    "Cindy. She buys a coat and a cap."
+   ],
+   "answer": "Amy. She buys two coats.",
+   "explain": "消費滿 3,000 元送皮帶。Amy：1,500 × 2 = 3,000，剛好達到。Ben：1,600 + 600 = 2,200。Cindy：1,500 + 300 = 1,800。David：600 × 3 + 300 = 2,100。"
+  },
+  {
+   "id": "u6-rd-2-4",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-2",
+   "prompt": "Which is true?",
+   "options": [
+    "People can pay by card at the store.",
+    "Caps are on sale, too.",
+    "The sale is for one month.",
+    "The store opens at nine thirty in the morning."
+   ],
+   "answer": "People can pay by card at the store.",
+   "explain": "廣告寫 We take cash and cards，所以可以刷卡。帽子標明 not on sale；特價只有 12 月 1 日到 15 日；九點半是晚上關門的時間。"
+  },
+  {
+   "id": "u6-rd-3-1",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-3",
+   "prompt": "Why didn't Emma's mom buy the shoes for her?",
+   "options": [
+    "They were too expensive.",
+    "The store didn't take cards.",
+    "They were ugly.",
+    "Emma had too many shoes."
+   ],
+   "answer": "They were too expensive.",
+   "explain": "第一段媽媽說 That's too expensive. I won't buy them for you。原因就是太貴。"
+  },
+  {
+   "id": "u6-rd-3-2",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-3",
+   "prompt": "How does Emma save money?",
+   "options": [
+    "She gets a job.",
+    "She doesn't buy drinks at school.",
+    "She walks to school.",
+    "She sells her old shoes."
+   ],
+   "answer": "She doesn't buy drinks at school.",
+   "explain": "第二段：She will bring water from home, and she won't buy drinks at school。自己帶水、不買飲料來省錢。"
+  },
+  {
+   "id": "u6-rd-3-3",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-3",
+   "prompt": "How much money does Emma still need to save now?",
+   "options": [
+    "NT$300.",
+    "NT$1,800.",
+    "NT$3,600.",
+    "NT$3,000."
+   ],
+   "answer": "NT$1,800.",
+   "explain": "鞋子 3,600 元，Emma 現在已經存了 1,800 元，還差 3,600 − 1,800 = 1,800 元。"
+  },
+  {
+   "id": "u6-rd-3-4",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-3",
+   "prompt": "What will Emma do when she has enough money?",
+   "options": [
+    "She will give the money to her mom.",
+    "She will buy the shoes in cash.",
+    "She will pay for the shoes by card.",
+    "She will buy snacks and drinks."
+   ],
+   "answer": "She will buy the shoes in cash.",
+   "explain": "最後一段：When I have NT$3,600, I will go to the store and buy the shoes… I will pay in cash。是付現，不是刷卡。"
+  },
+  {
+   "id": "u6-rd-4-1",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-4",
+   "prompt": "What is Jack going to buy at the night market?",
+   "options": [
+    "Some socks.",
+    "A T-shirt.",
+    "A belt.",
+    "A cap."
+   ],
+   "answer": "A belt.",
+   "explain": "Jack 說 I need a new belt。帽子和襪子是 Mia 要買的；T 恤是 Mia 上次買的。"
+  },
+  {
+   "id": "u6-rd-4-2",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-4",
+   "prompt": "How long does it take to get to the night market by bus?",
+   "options": [
+    "About thirty minutes.",
+    "About six minutes.",
+    "About twenty-two minutes.",
+    "About fifteen minutes."
+   ],
+   "answer": "About fifteen minutes.",
+   "explain": "Mia 說 We'll take Bus 22. It takes about fifteen minutes。22 是公車號碼，六點半是集合時間。"
+  },
+  {
+   "id": "u6-rd-4-3",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-4",
+   "prompt": "Why does Mia tell Jack to bring money?",
+   "options": [
+    "Mia doesn't have any money.",
+    "Most shops there only take cash.",
+    "Things there are very expensive.",
+    "Jack needs to pay for the bus."
+   ],
+   "answer": "Most shops there only take cash.",
+   "explain": "Mia 說 most shops there only take cash, so don't forget your money。so 前面就是原因。她也說那裡的東西一點都不貴。"
+  },
+  {
+   "id": "u6-rd-4-4",
+   "format": "reading",
+   "point": "reading",
+   "passage": "u6-prd-4",
+   "prompt": "What will they do first at the night market?",
+   "options": [
+    "Eat beef noodles.",
+    "Take Bus 22.",
+    "Go shopping.",
+    "Buy a T-shirt."
+   ],
+   "answer": "Go shopping.",
+   "explain": "Mia 說 After we finish shopping, we'll eat beef noodles：逛完「之後」才吃牛肉麵，所以先購物。搭公車是到夜市之前的事。"
+  }
+ ]
+}

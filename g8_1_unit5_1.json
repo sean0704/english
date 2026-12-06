@@ -1,0 +1,122 @@
+[
+  {
+    "english": "metro",
+    "chinese": "捷運",
+    "phonetics": "[ˈmɛtro]",
+    "example": "Let's go by metro because our hotel is near Green Park Station."
+  },
+  {
+    "english": "lost",
+    "chinese": "迷路的",
+    "phonetics": "[lɔst]",
+    "example": "We are lost, but we don't have a map."
+  },
+  {
+    "english": "map",
+    "chinese": "地圖",
+    "phonetics": "[mæp]",
+    "example": "Look at the map. We need to turn right at the corner."
+  },
+  {
+    "english": "ask",
+    "chinese": "請求；詢問",
+    "phonetics": "[æsk]",
+    "example": "Let's ask someone for help."
+  },
+  {
+    "english": "Excuse me.",
+    "chinese": "（對不起）請問…。",
+    "phonetics": "[ɪkˈskjuz ˌmi]",
+    "example": "Excuse me. How do we get to the May Fair Hotel?"
+  },
+  {
+    "english": "straight",
+    "chinese": "直地；直的",
+    "phonetics": "[stret]",
+    "example": "Go straight and turn left on Berkeley Street."
+  },
+  {
+    "english": "turn left",
+    "chinese": "向左轉",
+    "phonetics": "[ˌtɝn ˈlɛft]",
+    "example": "Turn left at the corner of Stratton Street and Berkeley Street."
+  },
+  {
+    "english": "along",
+    "chinese": "沿著",
+    "phonetics": "[əˈlɔŋ]",
+    "example": "Go along the street for two blocks."
+  },
+  {
+    "english": "block",
+    "chinese": "街區",
+    "phonetics": "[blɑk]",
+    "example": "My house is just two blocks away from here."
+  },
+  {
+    "english": "corner",
+    "chinese": "轉角；角落",
+    "phonetics": "[ˈkɔrnɚ]",
+    "example": "The bank is on the corner of Adam Street and Joy Road."
+  },
+  {
+    "english": "across from",
+    "chinese": "在…的對面",
+    "phonetics": "[əˈkrɔs frəm]",
+    "example": "The hotel is across from a supermarket."
+  },
+  {
+    "english": "supermarket",
+    "chinese": "超市",
+    "phonetics": "[ˈsupɚˌmɑrkɪt]",
+    "example": "You can buy a lot of things at supermarkets."
+  },
+  {
+    "english": "ground",
+    "chinese": "地面",
+    "phonetics": "[graʊnd]",
+    "example": "It didn't rain last night. The ground is dry."
+  },
+  {
+    "english": "sir",
+    "chinese": "先生",
+    "phonetics": "[sɝ]",
+    "example": "This is the ground floor, sir."
+  },
+  {
+    "english": "on foot",
+    "chinese": "步行",
+    "phonetics": "[ɑn ˈfʊt]",
+    "example": "We can go there on foot."
+  },
+  {
+    "english": "take",
+    "chinese": "搭乘（交通工具）",
+    "phonetics": "[tek]",
+    "example": "We can take the train or the Tube."
+  },
+  {
+    "english": "by",
+    "chinese": "搭乘；藉由…方式",
+    "phonetics": "[baɪ]",
+    "example": "We went there by bus."
+  },
+  {
+    "english": "get off",
+    "chinese": "下（車、飛機等）",
+    "phonetics": "[ˌgɛt ˈɔf]",
+    "example": "We need to get off at the next bus stop."
+  },
+  {
+    "english": "get",
+    "chinese": "到達",
+    "phonetics": "[gɛt]",
+    "example": "You can get to the shop by bus."
+  },
+  {
+    "english": "right",
+    "chinese": "右邊（的）",
+    "phonetics": "[raɪt]",
+    "example": "Go up the stairs, and it's the first one on the right."
+  }
+]

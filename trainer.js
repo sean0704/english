@@ -812,8 +812,9 @@
         main.appendChild(formats);
 
         // ---------- 右欄：模擬段考（診斷卷放在最下面） ----------
-        // 合卷只放在 Unit 4：兩個單元都學過才適合考，也避免同一張合卷在兩個單元各領一次及格點數
-        const scopes = [unitKey].concat(unitKey === 'u4' && core.hasUnit('u3') ? ['u34'] : []);
+        // 合卷只放在範圍內的最後一個單元（Unit 4、Unit 6）：兩個單元都學過才適合考，也避免同一張合卷在兩個單元各領一次及格點數
+        const combined = C.COMBINED_SCOPE[unitKey];
+        const scopes = [unitKey].concat(combined && C.SCOPES[combined].every(k => core.hasUnit(k)) ? [combined] : []);
         const mockGrid = h('div', 'trainer-mock-grid');
         scopes.forEach(scope => {
             ['half', 'full'].forEach(kind => {
@@ -821,7 +822,7 @@
                 const best = core.bestExam(scope, kind);
                 const card = h('div', 'trainer-mock-card');
                 card.appendChild(h('h3', 'trainer-mock-title', `${C.SCOPE_LABELS[scope]}｜${spec.label}`));
-                if (scope === 'u34' && kind === 'full') card.appendChild(h('span', 'trainer-tag', '最接近段考'));
+                if (scope === combined && kind === 'full') card.appendChild(h('span', 'trainer-tag', '最接近段考'));
                 card.appendChild(h('p', 'trainer-mock-meta', `${spec.minutes} 分鐘・${kind === 'full' ? '100 分' : '約 50 分，換算成百分'}`));
                 card.appendChild(h('span', `trainer-rate ${best === null ? 'none' : best >= 80 ? 'good' : best >= 60 ? '' : 'low'}`, best === null ? '還沒考過' : `最高 ${best} 分`));
                 card.appendChild(button('開始考試', 'secondary', () => startExam(scope, kind, false)));

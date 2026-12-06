@@ -14,6 +14,8 @@
     const UNITS = [
         { key: 'u3', path: 'g8_1_unit3_trainer.json', short: 'Unit 3' },
         { key: 'u4', path: 'g8_1_unit4_trainer.json', short: 'Unit 4' },
+        { key: 'u5', path: 'g8_1_unit5_trainer.json', short: 'Unit 5' },
+        { key: 'u6', path: 'g8_1_unit6_trainer.json', short: 'Unit 6' },
     ];
 
     const FORMATS = [
@@ -49,8 +51,10 @@
         },
     };
     const SECTION_NUMERALS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
-    const SCOPES = { u3: ['u3'], u4: ['u4'], u34: ['u3', 'u4'] };
-    const SCOPE_LABELS = { u3: 'Unit 3', u4: 'Unit 4', u34: 'Unit 3＋4 合卷' };
+    const SCOPES = { u3: ['u3'], u4: ['u4'], u34: ['u3', 'u4'], u5: ['u5'], u6: ['u6'], u56: ['u5', 'u6'] };
+    // 合卷只放在範圍內的最後一個單元：{ 單元: 合卷範圍 }
+    const COMBINED_SCOPE = { u4: 'u34', u6: 'u56' };
+    const SCOPE_LABELS = { u3: 'Unit 3', u4: 'Unit 4', u34: 'Unit 3＋4 合卷', u5: 'Unit 5', u6: 'Unit 6', u56: 'Unit 5＋6 合卷' };
     const CTX_LABELS = { diag: '診斷', concept: '觀念卡檢核', ladder: '文法點階梯', format: '題型專練', mock: '模擬段考', review: '錯題訂正', cram: '錯題總複習' };
     const VERDICT_LABELS = { ok: '對', careless: '對（粗心）', wrong: '錯', blank: '未作答' };
 
@@ -555,7 +559,7 @@
             lines.push('');
             lines.push(`- 匯出時間：${fmtTime(env.now())}`);
             lines.push(`- 範圍：${days ? `最近 ${days} 天` : '全部紀錄'}，共 ${entries.length} 筆作答`);
-            lines.push('- 教材：翰林版八年級上學期 Unit 3（過去進行式、when 子句、時間逆讀法、片語動詞）、Unit 4（不定詞與動名詞）');
+            lines.push('- 教材：翰林版八年級上學期 Unit 3（過去進行式、when 子句、時間逆讀法、片語動詞）、Unit 4（不定詞與動名詞）、Unit 5（交通方式 by／take／ride／drive、位置介系詞、問路與指路、go + V-ing）、Unit 6（未來式 will／be going to、時間子句、spend／cost／pay／take、購物用語）');
             lines.push('- 結果欄：對／對（粗心）＝文法對但大小寫或標點有誤／錯／未作答');
             lines.push('');
 
@@ -642,5 +646,5 @@
         };
     }
 
-    return { createCore, UNITS, FORMATS, FORMAT_BY_ID, STAGES, STAGE_BY_FORMAT, MOCK, SCOPES, SCOPE_LABELS, CTX_LABELS, VERDICT_LABELS, SESSION_SIZE, DAILY_CAP, PASS_RATE, FORMAT_ONCE, addDays, pct };
+    return { createCore, UNITS, FORMATS, FORMAT_BY_ID, STAGES, STAGE_BY_FORMAT, MOCK, SCOPES, COMBINED_SCOPE, SCOPE_LABELS, CTX_LABELS, VERDICT_LABELS, SESSION_SIZE, DAILY_CAP, PASS_RATE, FORMAT_ONCE, addDays, pct };
 });

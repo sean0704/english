@@ -1,0 +1,122 @@
+[
+  {
+    "english": "will",
+    "chinese": "將",
+    "phonetics": "[wɪl]",
+    "example": "Robert will call you when he comes home."
+  },
+  {
+    "english": "ugly",
+    "chinese": "醜的",
+    "phonetics": "[ˈʌglɪ]",
+    "example": "There will be an ugly Christmas sweater party tonight."
+  },
+  {
+    "english": "sweater",
+    "chinese": "毛衣",
+    "phonetics": "[ˈswɛtɚ]",
+    "example": "Don't spend that much money on a sweater."
+  },
+  {
+    "english": "tonight",
+    "chinese": "今晚",
+    "phonetics": "[təˈnaɪt]",
+    "example": "They will visit their aunt tonight."
+  },
+  {
+    "english": "funny",
+    "chinese": "滑稽的",
+    "phonetics": "[ˈfʌnɪ]",
+    "example": "This movie was really funny. I laughed a lot when I saw it."
+  },
+  {
+    "english": "cost",
+    "chinese": "價錢為；花費",
+    "phonetics": "[kɔst]",
+    "example": "How much did the dress cost you?"
+  },
+  {
+    "english": "price",
+    "chinese": "價格",
+    "phonetics": "[praɪs]",
+    "example": "Hmm, the price is a little high."
+  },
+  {
+    "english": "spend",
+    "chinese": "花費（時間、金錢）",
+    "phonetics": "[spɛnd]",
+    "example": "Are you going to spend Christmas with your grandpa?"
+  },
+  {
+    "english": "expensive",
+    "chinese": "昂貴的",
+    "phonetics": "[ɪkˈspɛnsɪv]",
+    "example": "Everything in this restaurant is expensive."
+  },
+  {
+    "english": "on sale",
+    "chinese": "特價中",
+    "phonetics": "[ɑn ˈsel]",
+    "example": "Many clothes and shoes are on sale now."
+  },
+  {
+    "english": "pair",
+    "chinese": "（一）雙；（一）對",
+    "phonetics": "[pɛr]",
+    "example": "I got this pair of glasses at the shop over there."
+  },
+  {
+    "english": "total",
+    "chinese": "總計（的）；全部（的）",
+    "phonetics": "[ˈtotl̩]",
+    "example": "The total is NT$510."
+  },
+  {
+    "english": "pay",
+    "chinese": "付費；工資",
+    "phonetics": "[pe]",
+    "example": "How would you like to pay, in cash or by card?"
+  },
+  {
+    "english": "thousand",
+    "chinese": "千",
+    "phonetics": "[ˈθaʊzn̩d]",
+    "example": "Here is one thousand dollars."
+  },
+  {
+    "english": "tomorrow",
+    "chinese": "明天",
+    "phonetics": "[təˈmɔro]",
+    "example": "We will go shopping tomorrow afternoon."
+  },
+  {
+    "english": "high",
+    "chinese": "高的",
+    "phonetics": "[haɪ]",
+    "example": "That mountain is so high."
+  },
+  {
+    "english": "save",
+    "chinese": "節省",
+    "phonetics": "[sev]",
+    "example": "She can have it, and you can save some money."
+  },
+  {
+    "english": "would like",
+    "chinese": "想要",
+    "phonetics": "[wʊd ˈlaɪk]",
+    "example": "I would like a cup of coffee."
+  },
+  {
+    "english": "change",
+    "chinese": "找零",
+    "phonetics": "[tʃendʒ]",
+    "example": "Here's your change. Have a nice day."
+  },
+  {
+    "english": "take",
+    "chinese": "花費（時間）",
+    "phonetics": "[tek]",
+    "example": "How long does it take Lily to walk home from school?"
+  }
+]
