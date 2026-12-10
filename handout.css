@@ -1,0 +1,363 @@
+/* 講義填空 — 樣式（只放 .handout-* 規則；色彩沿用 style.css 的變數） */
+
+.handout-container {
+    width: 94%;
+    max-width: 760px;
+    align-self: flex-start;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.handout-loading {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 4rem 0;
+}
+
+/* ---------- 標題列 ---------- */
+.handout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.handout-title {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--text-color);
+}
+
+.handout-subtitle {
+    margin: 0.15rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- 卡片 ---------- */
+.handout-card {
+    background: var(--container-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.9rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.handout-facts {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    color: var(--text-color);
+}
+
+.handout-facts li {
+    margin-bottom: 0.35rem;
+}
+
+.handout-option {
+    display: block;
+    margin-bottom: 1.1rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.handout-option input {
+    width: 1.05rem;
+    height: 1.05rem;
+    vertical-align: -0.15rem;
+}
+
+.handout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.handout-container .start-button {
+    width: auto;
+    margin: 0;
+    font-size: 1.05rem;
+    padding: 0.7rem 1.6rem;
+}
+
+.handout-container .start-button.handout-small {
+    font-size: 0.92rem;
+    padding: 0.55rem 1rem;
+}
+
+.handout-fineprint {
+    margin: 0.8rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* ---------- 進度 ---------- */
+.handout-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.handout-progress-track {
+    flex: 1;
+    height: 0.6rem;
+    background: var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.handout-progress-fill {
+    height: 100%;
+    background: var(--correct-color);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.handout-progress-text {
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 愛心 ---------- */
+.handout-hearts {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: -0.25rem 0 0.9rem;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--incorrect-color); /* 裝置不支援彩色表情符號時，愛心仍顯示為紅色 */
+}
+
+.handout-heart {
+    opacity: 0.25;
+    filter: grayscale(1);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.handout-heart.full {
+    opacity: 1;
+    filter: none;
+}
+
+.handout-refill {
+    margin: -0.5rem 0 0.9rem;
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--notice-color);
+}
+
+.handout-result-hearts {
+    margin: 0.3rem 0 0;
+    color: var(--text-color);
+}
+
+/* ---------- 題目 ---------- */
+.handout-again {
+    display: inline-block;
+    margin: 0 0 0.6rem;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--notice-color);
+    border: 1px solid var(--notice-color);
+    border-radius: 999px;
+}
+
+.handout-zh {
+    margin: 0 0 0.9rem;
+    font-size: 1.15rem;
+    color: var(--header-color);
+}
+
+.handout-sentence {
+    margin: 0 0 1.1rem;
+    font-size: 1.35rem;
+    line-height: 2.5;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.handout-blank {
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0 0.2rem;
+    padding: 0.2rem 0.45rem;
+    font: inherit;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--text-color);
+    background: var(--bg-color);
+    border: none;
+    border-bottom: 2px solid var(--header-color);
+    border-radius: 0.35rem 0.35rem 0 0;
+    outline: none;
+}
+
+.handout-blank::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.75;
+}
+
+.handout-blank:focus {
+    border-bottom-color: #63b3ed;
+    box-shadow: 0 0 0 2px rgba(99, 179, 237, 0.35);
+}
+
+.handout-blank.is-right {
+    color: var(--correct-color);
+    border-bottom-color: var(--correct-color);
+}
+
+.handout-blank.is-wrong {
+    border-bottom-color: var(--incorrect-color);
+    background: rgba(229, 62, 62, 0.12);
+}
+
+/* ---------- 批改結果 ---------- */
+.handout-feedback {
+    min-height: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.handout-feedback.is-right,
+.handout-feedback.is-wrong {
+    padding: 0.85rem 1rem;
+    border-radius: 0.6rem;
+    border-left: 4px solid var(--correct-color);
+    background: rgba(72, 187, 120, 0.1);
+}
+
+.handout-feedback.is-wrong {
+    border-left-color: var(--incorrect-color);
+    background: rgba(229, 62, 62, 0.1);
+}
+
+.handout-verdict {
+    margin: 0 0 0.3rem;
+    font-weight: 700;
+}
+
+.handout-feedback.is-right .handout-verdict {
+    color: var(--correct-color);
+}
+
+.handout-feedback.is-wrong .handout-verdict {
+    color: var(--incorrect-text);
+}
+
+.handout-full {
+    margin: 0 0 0.3rem;
+    font-size: 1.1rem;
+    color: var(--text-color);
+}
+
+.handout-answer {
+    color: var(--notice-color);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.handout-note {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+
+.handout-speak {
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.4rem;
+    font-size: 1rem;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+.handout-speak:hover {
+    border-color: var(--header-color);
+}
+
+/* ---------- 結算 ---------- */
+.handout-result {
+    text-align: center;
+}
+
+.handout-result .handout-actions {
+    justify-content: center;
+    margin-top: 1.1rem;
+}
+
+.handout-result-icon {
+    margin: 0;
+    font-size: 2.6rem;
+    line-height: 1.2;
+}
+
+.handout-result-title {
+    margin: 0.2rem 0 0.4rem;
+    font-size: 1.4rem;
+    color: var(--text-color);
+}
+
+.handout-result-score {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-color);
+}
+
+.handout-result-points {
+    margin: 0.4rem 0 0;
+    color: var(--notice-color);
+}
+
+.handout-missed-title {
+    margin: 0 0 0.8rem;
+    font-size: 1.05rem;
+    color: var(--text-color);
+}
+
+.handout-missed {
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.handout-missed .handout-zh {
+    margin-bottom: 0.25rem;
+    font-size: 0.98rem;
+}
+
+@media (max-width: 768px) {
+    .handout-card {
+        padding: 1.1rem;
+    }
+
+    .handout-title {
+        font-size: 1.1rem;
+    }
+
+    .handout-sentence {
+        font-size: 1.15rem;
+        line-height: 2.4;
+    }
+
+    .handout-zh {
+        font-size: 1.05rem;
+    }
+
+    .handout-container .start-button {
+        flex: 1 1 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .handout-progress-fill,
+    .handout-heart {
+        transition: none;
+    }
+}

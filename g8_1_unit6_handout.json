@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "unit": { "title": "八上 Unit 6 講義", "subtitle": "單字片語例句填空" },
+  "groups": [
+    { "id": "1", "label": "單字 1–23", "pages": "p.73–77" },
+    { "id": "2", "label": "單字 24–45", "pages": "p.77–80" }
+  ],
+  "items": [
+    { "id": "u6h-001", "group": "1", "no": 1, "word": "will", "zh": "喬納森五月的時候會去拜訪他妹妹。", "prompt": "Jonathan {{1}} {{2}} his sister in May.", "blanks": [{ "answer": "will" }, { "answer": "visit" }], "note": "will 是表未來的助動詞，後面接原形動詞。" },
+
+    { "id": "u6h-002", "group": "1", "no": 2, "word": "ugly", "zh": "這裡許多房屋都很醜陋。", "prompt": "A lot of houses here are {{1}}.", "blanks": [{ "answer": "ugly" }], "note": "ugly 當形容詞，表「醜的；醜惡的」。" },
+    { "id": "u6h-003", "group": "1", "no": 2, "word": "ugly", "zh": "他們正試圖隱藏醜惡的真相。", "prompt": "They are trying to hide the {{1}} {{2}}.", "blanks": [{ "answer": "ugly" }, { "answer": "truth" }], "note": "ugly 也可表「醜惡的」：the ugly truth 醜惡的真相。" },
+
+    { "id": "u6h-004", "group": "1", "no": 3, "word": "sweater", "zh": "那件藍色的毛衣對羅斯來說太小了。", "prompt": "That blue {{1}} is too small for Ross.", "blanks": [{ "answer": "sweater" }], "note": "sweater（名詞）毛衣。" },
+
+    { "id": "u6h-005", "group": "1", "no": 4, "word": "tonight", "zh": "今晚我們要吃吃喝喝、一起同歡。", "prompt": "{{1}}, we'll eat, drink, and have fun together.", "blanks": [{ "answer": "Tonight" }], "note": "tonight 當時間副詞，表「今晚」，可放在句首或句尾。" },
+    { "id": "u6h-006", "group": "1", "no": 4, "word": "tonight", "zh": "今晚將下雨。", "prompt": "{{1}} will be rainy.", "blanks": [{ "answer": "Tonight" }], "note": "tonight 也可當名詞，這裡當主詞。" },
+
+    { "id": "u6h-007", "group": "1", "no": 5, "word": "funny", "zh": "我在 YouTube 上看到一支搞笑影片。", "prompt": "I saw a {{1}} video on YouTube.", "blanks": [{ "answer": "funny" }], "note": "funny 指「滑稽的；好笑的」。" },
+    { "id": "u6h-008", "group": "1", "no": 5, "word": "funny", "zh": "我的電腦發出奇怪的聲響。", "prompt": "My computer is making a {{1}} sound.", "blanks": [{ "answer": "funny" }], "note": "一字多義：funny 也表「奇怪的」。" },
+
+    { "id": "u6h-009", "group": "1", "no": 6, "word": "cost", "zh": "寫出 cost 的動詞三態（過去式、過去分詞）", "prompt": "cost — {{1}} — {{2}}", "blanks": [{ "answer": "cost" }, { "answer": "cost" }], "note": "cost 的三態同形：cost — cost — cost。" },
+    { "id": "u6h-010", "group": "1", "no": 6, "word": "cost", "zh": "那件大衣要價三千元。", "prompt": "That coat {{1}} three thousand dollars.", "blanks": [{ "answer": "(costs|cost)" }], "note": "cost 當動詞表某物「要價多少錢」，主詞是事物。" },
+    { "id": "u6h-011", "group": "1", "no": 6, "word": "cost", "zh": "居住在這座城市的費用對我來說太高。", "prompt": "The {{1}} of living in this city is too high for me.", "blanks": [{ "answer": "cost" }], "note": "cost 也可當名詞，表「花費；費用」。" },
+
+    { "id": "u6h-012", "group": "1", "no": 7, "word": "price", "zh": "那家商店以低廉的價格賣衣服。", "prompt": "The store sells clothes at {{1}} {{2}}.", "blanks": [{ "answer": "low" }, { "answer": "(prices|price)" }], "note": "price 是可數名詞；「價格高／低」用 high／low 形容。" },
+
+    { "id": "u6h-013", "group": "1", "no": 8, "word": "spend", "zh": "寫出 spend 的動詞三態（過去式、過去分詞）", "prompt": "spend — {{1}} — {{2}}", "blanks": [{ "answer": "spent" }, { "answer": "spent" }], "note": "spend — spent — spent。" },
+    { "id": "u6h-014", "group": "1", "no": 8, "word": "spend", "zh": "凱文花了二十分鐘修理抽屜。", "prompt": "Kevin {{1}} twenty minutes {{2}} the drawer.", "blanks": [{ "answer": "spent" }, { "answer": "(fixing|repairing)" }], "note": "spend＋時間／金錢＋V-ing。" },
+    { "id": "u6h-015", "group": "1", "no": 8, "word": "spend", "zh": "山姆每個月在食物上花很多錢。", "prompt": "Sam {{1}} a lot of money {{2}} food every month.", "blanks": [{ "answer": "spends" }, { "answer": "on" }], "note": "spend＋時間／金錢＋on＋名詞。" },
+
+    { "id": "u6h-016", "group": "1", "no": 9, "word": "expensive", "zh": "expensive（昂貴的）的反義字", "prompt": "expensive ↔ {{1}}", "blanks": [{ "answer": "cheap" }], "note": "expensive 昂貴的 ↔ cheap 便宜的。" },
+    { "id": "u6h-017", "group": "1", "no": 9, "word": "expensive", "zh": "他搬離那座城市，因為住那裡很昂貴。", "prompt": "He left the city because it's {{1}} to live there.", "blanks": [{ "answer": "expensive" }], "note": "expensive 當形容詞，表「昂貴的」。" },
+
+    { "id": "u6h-018", "group": "1", "no": 10, "word": "on sale", "zh": "現在店裡每樣東西都在特價中。", "prompt": "Everything in the store is now {{1}} {{2}}.", "blanks": [{ "answer": "on" }, { "answer": "sale" }], "note": "on sale 表「特價中」。" },
+    { "id": "u6h-019", "group": "1", "no": 10, "word": "on sale", "zh": "這幅畫是非賣品。", "prompt": "This painting is not {{1}} {{2}}.", "blanks": [{ "answer": "for" }, { "answer": "sale" }], "note": "for sale 表「待售；出售中」，和 on sale（特價中）不同。" },
+    { "id": "u6h-020", "group": "1", "no": 10, "word": "on sale", "zh": "這間商店正舉辦大拍賣。", "prompt": "The shop is {{1}} a big {{2}}.", "blanks": [{ "answer": "(having|holding)" }, { "answer": "sale" }], "note": "sale 當名詞，表「銷售；特賣會」：have a sale 舉辦特賣。" },
+
+    { "id": "u6h-021", "group": "1", "no": 11, "word": "pair", "zh": "這雙襪子賣多少錢？", "prompt": "How much does {{1}} {{2}} {{3}} socks {{4}}?", "blanks": [{ "answer": "this" }, { "answer": "pair" }, { "answer": "of" }, { "answer": "cost" }], "note": "pair 是計量單位詞，用於成雙成對的東西；主詞是 this pair，動詞用單數。" },
+
+    { "id": "u6h-022", "group": "1", "no": 12, "word": "total", "zh": "這個班上一共有二十個學生。", "prompt": "The {{1}} number of students in the class is twenty.", "blanks": [{ "answer": "total" }], "note": "total 當形容詞，表「總計的；全部的」。" },
+    { "id": "u6h-023", "group": "1", "no": 12, "word": "total", "zh": "A：這些食物總價多少？", "prompt": "A: What's the {{1}} for the food?", "blanks": [{ "answer": "total" }], "note": "total 當名詞，表「總額；總數」。" },
+    { "id": "u6h-024", "group": "1", "no": 12, "word": "total", "zh": "B：總共新臺幣五百元。", "prompt": "B: It's NT$500 {{1}} {{2}}.", "blanks": [{ "answer": "in" }, { "answer": "total" }], "note": "片語 in total 指「總共」，常放在數字後方。" },
+
+    { "id": "u6h-025", "group": "1", "no": 13, "word": "pay", "zh": "寫出 pay 的動詞三態（過去式、過去分詞）", "prompt": "pay — {{1}} — {{2}}", "blanks": [{ "answer": "paid" }, { "answer": "paid" }], "note": "pay — paid — paid。" },
+    { "id": "u6h-026", "group": "1", "no": 13, "word": "pay", "zh": "湯姆付了兩百元買這頂帽子。", "prompt": "Tom {{1}} $200 {{2}} the cap.", "blanks": [{ "answer": "paid" }, { "answer": "for" }], "note": "pay＋錢＋for＋物：付（錢）買某物。" },
+    { "id": "u6h-027", "group": "1", "no": 13, "word": "pay", "zh": "你可以幫我洗碗嗎？我付你五百元。", "prompt": "Can you do the dishes for me? I'll {{1}} you $500.", "blanks": [{ "answer": "pay" }], "note": "pay＋人＋錢：付給（某人）多少錢。" },
+    { "id": "u6h-028", "group": "1", "no": 13, "word": "pay", "zh": "這是個好工作，但工資有點低。", "prompt": "It's a nice job, but the {{1}} is a little {{2}}.", "blanks": [{ "answer": "pay" }, { "answer": "low" }], "note": "pay 也可當名詞，表「工資」，通常不可數。" },
+    { "id": "u6h-029", "group": "1", "no": 13, "word": "pay", "zh": "有一天她會付出代價的。", "prompt": "She'll {{1}} {{2}} {{3}} one day.", "blanks": [{ "answer": "pay" }, { "answer": "the" }, { "answer": "price" }], "note": "補充：pay the price 付出代價；吃苦頭。" },
+
+    { "id": "u6h-030", "group": "1", "no": 14, "word": "thousand", "zh": "這支手機只賣新臺幣九千元。", "prompt": "The phone only costs {{1}} {{2}} NT dollars.", "blanks": [{ "answer": "nine" }, { "answer": "thousand" }], "note": "thousand 放在名詞前，不管前面數字為何都用單數。" },
+    { "id": "u6h-031", "group": "1", "no": 14, "word": "thousand", "zh": "好幾千人去那個樂團的演唱會。", "prompt": "{{1}} {{2}} people went to the band's concert.", "blanks": [{ "answer": "Thousands" }, { "answer": "of" }], "note": "補充：thousands of… 數以千計的…（這時 thousand 要加 s）。" },
+
+    { "id": "u6h-032", "group": "1", "no": 15, "word": "tomorrow", "zh": "我們明天晚上可以一起吃晚餐嗎？", "prompt": "Can we have dinner together {{1}} night?", "blanks": [{ "answer": "tomorrow" }], "note": "tomorrow 當時間副詞，表「明天」。" },
+    { "id": "u6h-033", "group": "1", "no": 15, "word": "tomorrow", "zh": "明天是我妹妹的生日。", "prompt": "{{1}} is my sister's birthday.", "blanks": [{ "answer": "Tomorrow" }], "note": "tomorrow 也可當名詞，這裡當主詞。" },
+
+    { "id": "u6h-034", "group": "1", "no": 16, "word": "high", "zh": "房價對許多年輕人來說太高了。", "prompt": "House prices are too {{1}} for many young people.", "blanks": [{ "answer": "high" }], "note": "high 形容位置、價格、程度等，反義字是 low；形容人、動植物的高用 tall。" },
+
+    { "id": "u6h-035", "group": "1", "no": 17, "word": "save", "zh": "為了省錢，我決定要騎單車去上學。", "prompt": "{{1}} {{2}} {{3}}, I decided to ride a bike to school.", "blanks": [{ "answer": "To" }, { "answer": "save" }, { "answer": "money" }], "note": "save 表「節省；省下」：save money 省錢。" },
+    { "id": "u6h-036", "group": "1", "no": 17, "word": "save", "zh": "那醫生拯救了那小男孩的性命。", "prompt": "The doctor {{1}} the little boy's life.", "blanks": [{ "answer": "saved" }], "note": "一字多義：save 也表「拯救」。" },
+
+    { "id": "u6h-037", "group": "1", "no": 18, "word": "would like", "zh": "我們想要去游泳。", "prompt": "We {{1}} {{2}} to go swimming.", "blanks": [{ "answer": "would" }, { "answer": "like" }], "note": "would like 表「想要」，後面可接名詞或不定詞，比 want 更有禮貌。" },
+    { "id": "u6h-038", "group": "1", "no": 18, "word": "would like", "zh": "我想要一碗沙拉，謝謝。", "prompt": "{{1}} {{2}} a bowl of salad, please.", "blanks": [{ "answer": "(I'd|I would)" }, { "answer": "like" }], "note": "would 可以和人稱代名詞主格縮寫成 'd：I'd like = I would like。" },
+    { "id": "u6h-039", "group": "1", "no": 18, "word": "would like", "zh": "你想要喝點茶嗎？", "prompt": "{{1}} you {{2}} some tea?", "blanks": [{ "answer": "Would" }, { "answer": "like" }], "note": "would 是助動詞，問句把 would 移到句首。" },
+
+    { "id": "u6h-040", "group": "1", "no": 19, "word": "change", "zh": "A：總共是九十元。", "prompt": "A: The {{1}} is ninety dollars.", "blanks": [{ "answer": "total" }], "note": "the total 總額。" },
+    { "id": "u6h-041", "group": "1", "no": 19, "word": "change", "zh": "B：這裡是一百元。不用找零。", "prompt": "B: Here is one hundred. {{1}} {{2}} {{3}}.", "blanks": [{ "answer": "Keep" }, { "answer": "the" }, { "answer": "change" }], "note": "change 表「找零；零錢」時是不可數名詞：Keep the change. 不用找了。" },
+
+    { "id": "u6h-042", "group": "1", "no": 20, "word": "take", "zh": "洗碗花了瑪莉一個小時。", "prompt": "Doing the dishes {{1}} Mary {{2}} {{3}}.", "blanks": [{ "answer": "took" }, { "answer": "(an|one)" }, { "answer": "hour" }], "note": "take 表「花費（時間）」，主詞通常是事物或虛主詞 it。" },
+
+    { "id": "u6h-043", "group": "1", "no": 21, "word": "dress", "zh": "她穿那件洋裝真好看。", "prompt": "She's beautiful {{1}} {{2}} {{3}}.", "blanks": [{ "answer": "in" }, { "answer": "(that|the)" }, { "answer": "dress" }], "note": "dress 當名詞表「洋裝」；in＋衣物 表「穿著…」。" },
+    { "id": "u6h-044", "group": "1", "no": 21, "word": "dress", "zh": "麥可幫他的孩子們穿衣，再開車送他們上學。", "prompt": "Mike {{1}} his kids and drove them to school.", "blanks": [{ "answer": "dressed" }], "note": "dress 當動詞，表「打扮；穿衣」。" },
+    { "id": "u6h-045", "group": "1", "no": 21, "word": "dress", "zh": "納森為了這場晚宴盛裝打扮。", "prompt": "Nathan {{1}} {{2}} for the dinner party.", "blanks": [{ "answer": "dressed" }, { "answer": "up" }], "note": "補充：dress up 盛裝打扮。" },
+
+    { "id": "u6h-046", "group": "1", "no": 22, "word": "cap", "zh": "那個女孩回到家，就脫下了夾克和帽子。", "prompt": "The girl {{1}} {{2}} her jacket and {{3}} when she got home.", "blanks": [{ "answer": "took" }, { "answer": "off" }, { "answer": "cap" }], "note": "cap 指無邊或前有遮簷的帽子；take off 脫下。" },
+
+    { "id": "u6h-047", "group": "1", "no": 23, "word": "shirt", "zh": "布萊恩今天穿了一件藍色的襯衫。", "prompt": "Brian is wearing a blue {{1}} today.", "blanks": [{ "answer": "shirt" }], "note": "shirt 指有鈕扣和衣領的「襯衫」。" },
+
+    { "id": "u6h-048", "group": "2", "no": 24, "word": "belt", "zh": "我需要一條搭配這件褲子的腰帶。", "prompt": "I need a {{1}} for the pants.", "blanks": [{ "answer": "belt" }], "note": "belt（名詞）腰帶。" },
+
+    { "id": "u6h-049", "group": "2", "no": 25, "word": "jeans", "zh": "這兩條牛仔褲售價五千元。", "prompt": "The {{1}} {{2}} {{3}} {{4}} cost $5000.", "blanks": [{ "answer": "two" }, { "answer": "pairs" }, { "answer": "of" }, { "answer": "jeans" }], "note": "褲類恆用複數，單位詞用 pair：a pair of jeans 一條牛仔褲、two pairs of jeans 兩條。" },
+
+    { "id": "u6h-050", "group": "2", "no": 26, "word": "sock", "zh": "朱利安昨天穿了兩隻不一樣的襪子去學校。", "prompt": "Julian wore two different {{1}} to school yesterday.", "blanks": [{ "answer": "socks" }], "note": "sock 襪子；a pair of socks 一雙襪子。" },
+
+    { "id": "u6h-051", "group": "2", "no": 27, "word": "tie", "zh": "丹的父親在他第一天上班時送給他一條領帶。", "prompt": "Dan's father gave him a {{1}} on his first day of work.", "blanks": [{ "answer": "tie" }], "note": "tie 當名詞，指「領帶」。" },
+    { "id": "u6h-052", "group": "2", "no": 27, "word": "tie", "zh": "小梅格不會繫她自己的鞋帶。", "prompt": "Little Meg can't {{1}} her own shoes.", "blanks": [{ "answer": "tie" }], "note": "一字多義：tie 當動詞，指「打結；繫上」。" },
+
+    { "id": "u6h-053", "group": "2", "no": 28, "word": "pants", "zh": "這條褲子對我來說太小了。", "prompt": "The {{1}} {{2}} too small for me.", "blanks": [{ "answer": "pants" }, { "answer": "are" }], "note": "pants 恆用複數，動詞也用複數 are；a pair of pants 一條長褲。" },
+
+    { "id": "u6h-054", "group": "2", "no": 29, "word": "shoe", "zh": "我左腳這隻鞋子有個破洞。", "prompt": "There is a hole in my left {{1}}.", "blanks": [{ "answer": "shoe" }], "note": "shoe 是可數名詞；一隻用單數，a pair of shoes 一雙鞋子。" },
+
+    { "id": "u6h-055", "group": "2", "no": 30, "word": "T-shirt", "zh": "艾倫穿著一件有她的臉的 T 恤。", "prompt": "Ellen is wearing a {{1}} with her face on it.", "blanks": [{ "answer": "T-shirt" }], "note": "T-shirt（名詞）T 恤，中間有連字號。" },
+
+    { "id": "u6h-056", "group": "2", "no": 31, "word": "shorts", "zh": "學生們夏天穿短褲去學校。", "prompt": "The students wear {{1}} to school in summer.", "blanks": [{ "answer": "shorts" }], "note": "shorts 同 pants、jeans，恆用複數；a pair of shorts 一條短褲。" },
+
+    { "id": "u6h-057", "group": "2", "no": 32, "word": "hat", "zh": "那位戴紅帽子的女子是誰？", "prompt": "Who is the woman {{1}} the red {{2}}?", "blanks": [{ "answer": "(in|with|wearing)" }, { "answer": "hat" }], "note": "hat 通常指四周有帽簷的帽子；in＋衣物 表「穿戴著…」。" },
+
+    { "id": "u6h-058", "group": "2", "no": 33, "word": "coat", "zh": "這件棕色的外套很溫暖。", "prompt": "This brown {{1}} is very warm.", "blanks": [{ "answer": "coat" }], "note": "coat 表「外套；大衣」。" },
+
+    { "id": "u6h-059", "group": "2", "no": 34, "word": "skirt", "zh": "米雅不常穿裙子；她常穿長褲。", "prompt": "Mia seldom wears a {{1}}; she often wears pants.", "blanks": [{ "answer": "skirt" }], "note": "skirt（名詞）裙子。" },
+
+    { "id": "u6h-060", "group": "2", "no": 35, "word": "glasses", "zh": "山姆打籃球時弄破了他的眼鏡。", "prompt": "Sam broke his {{1}} when he played basketball.", "blanks": [{ "answer": "glasses" }], "note": "glasses 表「眼鏡」時恆為複數，量詞用 pair。" },
+    { "id": "u6h-061", "group": "2", "no": 35, "word": "glasses", "zh": "我可以要一杯水嗎？", "prompt": "Can I have {{1}} {{2}} {{3}} {{4}}?", "blanks": [{ "answer": "a" }, { "answer": "glass" }, { "answer": "of" }, { "answer": "water" }], "note": "一字多義：glass 當可數名詞表「玻璃杯」；a glass of water 一杯水。" },
+
+    { "id": "u6h-062", "group": "2", "no": 36, "word": "ring", "zh": "這枚戒指是我爸媽送我的禮物。", "prompt": "The {{1}} is a gift from my parents.", "blanks": [{ "answer": "ring" }], "note": "ring 表「戒指；環（狀物）」。" },
+    { "id": "u6h-063", "group": "2", "no": 36, "word": "ring", "zh": "這些孩子們圍著老師坐一圈。", "prompt": "The children sat {{1}} {{2}} {{3}} around the teacher.", "blanks": [{ "answer": "in" }, { "answer": "a" }, { "answer": "ring" }], "note": "ring 也表「環（狀物）」：in a ring 圍成一圈。" },
+    { "id": "u6h-064", "group": "2", "no": 36, "word": "ring", "zh": "寫出 ring 的動詞三態（過去式、過去分詞）", "prompt": "ring — {{1}} — {{2}}", "blanks": [{ "answer": "rang" }, { "answer": "rung" }], "note": "ring — rang — rung。" },
+    { "id": "u6h-065", "group": "2", "no": 36, "word": "ring", "zh": "有人正在按鈴。", "prompt": "Someone is {{1}} the bell.", "blanks": [{ "answer": "ringing" }], "note": "一字多義：ring 當動詞，表「敲響（鐘或鈴）」。" },
+
+    { "id": "u6h-066", "group": "2", "no": 37, "word": "take off", "zh": "屋子裡很熱，所以我脫掉夾克。", "prompt": "It was hot in the room, so I {{1}} {{2}} my jacket.", "blanks": [{ "answer": "took" }, { "answer": "off" }], "note": "take off 是可分片語動詞，表「脫下」；前面是 was，所以用過去式 took。" },
+
+    { "id": "u6h-067", "group": "2", "no": 38, "word": "fast", "zh": "傑瑞米每天吃速食。", "prompt": "Jeremy eats {{1}} {{2}} every day.", "blanks": [{ "answer": "fast" }, { "answer": "food" }], "note": "fast 當形容詞，表「快的」：fast food 速食。" },
+    { "id": "u6h-068", "group": "2", "no": 38, "word": "fast", "zh": "史嘉蕾跑得很快。", "prompt": "Scarlett {{1}} {{2}} {{3}}.", "blanks": [{ "answer": "runs" }, { "answer": "(very|so|really)" }, { "answer": "fast" }], "note": "fast 也可當情狀副詞，修飾動詞（副詞也是 fast，不加 ly）。" },
+
+    { "id": "u6h-069", "group": "2", "no": 39, "word": "low", "zh": "這些房子之間有座矮牆。", "prompt": "There is a {{1}} wall between the houses.", "blanks": [{ "answer": "low" }], "note": "low 表「低的」，可形容高度、價格、程度。" },
+    { "id": "u6h-070", "group": "2", "no": 39, "word": "low", "zh": "那臺電視的價格很低。", "prompt": "The {{1}} of the TV is {{2}}.", "blanks": [{ "answer": "price" }, { "answer": "low" }], "note": "價格的高低用 high／low：The price is low.（便宜的東西才用 cheap）" },
+
+    { "id": "u6h-071", "group": "2", "no": 40, "word": "cheap", "zh": "這些雞蛋很便宜。我們買一些吧。", "prompt": "The eggs are {{1}}. Let's buy some.", "blanks": [{ "answer": "cheap" }], "note": "cheap 是形容詞，表「便宜的」。" },
+    { "id": "u6h-072", "group": "2", "no": 40, "word": "cheap", "zh": "瓊斯先生在萬聖夜給小孩子廉價糖果。", "prompt": "Mr. Jones gives {{1}} candy to kids on Halloween.", "blanks": [{ "answer": "cheap" }], "note": "cheap 也可表「廉價的；品質低劣的」，帶有貶義。" },
+
+    { "id": "u6h-073", "group": "2", "no": 41, "word": "what's more", "zh": "這件襯衫很漂亮，而且還很便宜。", "prompt": "The shirt is beautiful. {{1}} {{2}}, it's cheap.", "blanks": [{ "answer": "(What's|What is)" }, { "answer": "more" }], "note": "What's more 是轉折語，常放在句首，用來帶出新的資訊。" },
+
+    { "id": "u6h-074", "group": "2", "no": 42, "word": "most", "zh": "這裡大多數的玩具來自我們的學生。", "prompt": "{{1}} toys here are from our students.", "blanks": [{ "answer": "Most" }], "note": "most 當形容詞，表「大部分的」。" },
+
+    { "id": "u6h-075", "group": "2", "no": 43, "word": "hurt", "zh": "寫出 hurt 的動詞三態（過去式、過去分詞）", "prompt": "hurt — {{1}} — {{2}}", "blanks": [{ "answer": "hurt" }, { "answer": "hurt" }], "note": "hurt 的三態同形：hurt — hurt — hurt。" },
+    { "id": "u6h-076", "group": "2", "no": 43, "word": "hurt", "zh": "我的牙齒痛。我需要去看牙醫。", "prompt": "My tooth {{1}}. I need to see a dentist.", "blanks": [{ "answer": "hurts" }], "note": "hurt 當動詞，表「傷害；（使）感到疼痛」；主詞 My tooth 是單數，現在式加 s。" },
+
+    { "id": "u6h-077", "group": "2", "no": 44, "word": "come off", "zh": "有些糖從餅乾上脫落了。", "prompt": "Some sugar {{1}} {{2}} the cookies.", "blanks": [{ "answer": "(came|comes)" }, { "answer": "off" }], "note": "come off 是不可分片語動詞，表「從…脫落」。" },
+
+    { "id": "u6h-078", "group": "2", "no": 45, "word": "second", "zh": "等一下。你剛剛說什麼？", "prompt": "{{1}} {{2}} {{3}}. What did you just say?", "blanks": [{ "answer": "(Wait|Just)" }, { "answer": "a" }, { "answer": "second" }], "note": "second 當名詞表「秒」，也引申作「瞬間；短暫的時間」：Wait a second. 等一下。" },
+    { "id": "u6h-079", "group": "2", "no": 45, "word": "second", "zh": "我們在旅程的第二天參訪了一座寺廟。", "prompt": "We visited a temple {{1}} {{2}} {{3}} {{4}} of our trip.", "blanks": [{ "answer": "on" }, { "answer": "the" }, { "answer": "second" }, { "answer": "day" }], "note": "一字多義：second 當形容詞，表「第二的」；特定的某一天用介系詞 on。" }
+  ]
+}

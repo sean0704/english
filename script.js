@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 首頁元素
     const modeBtnSpelling = document.getElementById('mode-btn-spelling');
     const modeBtnTrainer = document.getElementById('mode-btn-trainer');
+    const modeBtnHandout = document.getElementById('mode-btn-handout');
+    const handoutContainer = document.getElementById('handout-container');
     const wordListSelectEl = document.getElementById('word-list-select');
     const startGameBtn = document.getElementById('start-game-btn');
 
@@ -140,6 +142,13 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: '六年級 上 Unit 4', path: 'g6_1_unit4.json', type: 'spelling' },
         { name: '六年級 上 中秋節與閱讀補充', path: 'g6_1_unit3_4_extra.json', type: 'spelling' },
         { name: '六年級 上 Phonics 3~5', path: 'g6_1_phonics3_5.json', type: 'spelling', disabled: true },
+        // 講義填空：老師講義的例句填空（題目在 file 指定的 JSON，path 只是代號；group 是講義的分組，all＝全部混合）
+        { name: '八上 Unit 5 講義 ①（單字 1–23）', short: 'U5 講義 ①', path: 'handout:u5:1', file: 'g8_1_unit5_handout.json', group: '1', type: 'handout' },
+        { name: '八上 Unit 5 講義 ②（單字 24–45）', short: 'U5 講義 ②', path: 'handout:u5:2', file: 'g8_1_unit5_handout.json', group: '2', type: 'handout' },
+        { name: '八上 Unit 5 講義 全部混合', short: 'U5 全部混合', path: 'handout:u5:all', file: 'g8_1_unit5_handout.json', group: 'all', type: 'handout' },
+        { name: '八上 Unit 6 講義 ①（單字 1–23）', short: 'U6 講義 ①', path: 'handout:u6:1', file: 'g8_1_unit6_handout.json', group: '1', type: 'handout' },
+        { name: '八上 Unit 6 講義 ②（單字 24–45）', short: 'U6 講義 ②', path: 'handout:u6:2', file: 'g8_1_unit6_handout.json', group: '2', type: 'handout' },
+        { name: '八上 Unit 6 講義 全部混合', short: 'U6 全部混合', path: 'handout:u6:all', file: 'g8_1_unit6_handout.json', group: 'all', type: 'handout' },
         // 英打練習的關卡（題目在 typing.js，path 只是關卡代號）
         { name: '第 1 關　基本鍵位（ASDF JKL;）', path: 'typing:home', type: 'typing' },
         { name: '第 2 關　上排鍵（QWERTY）', path: 'typing:top', type: 'typing' },
@@ -323,13 +332,13 @@ document.addEventListener('DOMContentLoaded', () => {
             .map(record => ({ ...record, points: toNumber(record.points), reason: String(record.reason ?? '') }))
             .filter(record => Number.isFinite(record.points));
 
-        const trainerPaths = new Set(wordLists.filter(list => list.type === 'trainer').map(list => list.path));
+        const trainerPaths = new Set(wordLists.filter(list => list.type === 'trainer' || list.type === 'handout').map(list => list.path));
         Object.keys(stats.unitData).forEach(unitPath => {
             if (!isPlainObject(stats.unitData[unitPath])) stats.unitData[unitPath] = {};
             const unit = stats.unitData[unitPath];
             if (!isPlainObject(unit.achievements)) unit.achievements = {};
             if (!Array.isArray(unit.completionHistory)) unit.completionHistory = [];
-            // 補齊舊玩家的「初試身手」成就標記，避免重複領取點數（段考特訓單元沒有這項成就）
+            // 補齊舊玩家的「初試身手」成就標記，避免重複領取點數（段考特訓與講義填空的單元沒有這項成就）
             if (unit.completionHistory.length > 0 && !trainerPaths.has(unitPath)) {
                 unit.achievements.FIRST_CLEAR = true;
             }
@@ -1774,11 +1783,13 @@ document.addEventListener('DOMContentLoaded', () => {
         stopWordAudio();
         if (window.TrainerMode) window.TrainerMode.stop();
         if (window.TypingMode) window.TypingMode.stop();
+        if (window.HandoutMode) window.HandoutMode.stop();
         currentWord = null;
 
         gameContainer.style.display = 'none';
         trainerContainer.style.display = 'none';
         typingContainer.style.display = 'none';
+        if (handoutContainer) handoutContainer.style.display = 'none';
         completionContainer.style.display = 'none';
         spellingFormEl.style.display = 'none';
         startContainer.style.display = 'flex';
@@ -1819,6 +1830,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 首頁：模式與單元選擇 ---
     const modeButtons = { spelling: modeBtnSpelling, trainer: modeBtnTrainer, typing: modeBtnTyping };
+    // 舊的 index.html 沒有講義填空的按鈕與容器，那時就不開放這個模式
+    if (modeBtnHandout && handoutContainer) modeButtons.handout = modeBtnHandout;
 
     // 記住上次選的模式，以及每個模式上次選的單元（存在瀏覽器，重新整理後仍保留）
     let lastSelection = { mode: '', paths: {} };
@@ -1857,7 +1870,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 首頁「如何獲得點數？」區塊：依目前選擇的模式列出對應的得點方式
-    const MODE_LABELS = { spelling: '單字拼寫', trainer: '段考特訓', typing: '英打練習' };
+    const MODE_LABELS = { spelling: '單字拼寫', trainer: '段考特訓', typing: '英打練習', handout: '講義填空' };
 
     function getUnitPointsInfoTexts() {
         const roundText = Object.entries(ROUND_REWARDS)
@@ -1908,14 +1921,25 @@ document.addEventListener('DOMContentLoaded', () => {
         '🎯 弱點加強和 ⏱️ A 到 Z 計時挑戰不計點數。',
     ];
 
+    // 講義填空的點數（規則在 handout.js 的 grantRewards）：第一次完成只給一次，其餘每個單元每天算一次
+    const HANDOUT_REWARDS = { FIRST_CLEAR: 20, DAILY: 10 };
+    const HANDOUT_POINTS_INFO = [
+        { heading: '🎁 只給一次' },
+        `每個單元第一次完成 +${HANDOUT_REWARDS.FIRST_CLEAR}（講義 ①、②、全部混合各算一次）。`,
+        { heading: '🔁 每天都有' },
+        `每個單元每天完成 +${HANDOUT_REWARDS.DAILY}（講義 ①、②、全部混合各算一次），每天只算一次，重練不會再拿。`,
+    ];
+
     function getPointsInfoTexts(mode) {
         if (mode === 'spelling') return getUnitPointsInfoTexts();
+        if (mode === 'handout') return HANDOUT_POINTS_INFO;
         if (mode === 'trainer') return TRAINER_POINTS_INFO;
         if (mode === 'typing') return TYPING_POINTS_INFO;
         return [
             '單字拼寫：每天過關就有點數，還能拿獎牌和成就。',
             '段考特訓：模擬段考及格、訂正錯題、練完文法點，都有點數。',
             '英打練習：打字打怪闖關，過關和打得準都有點數。',
+            '講義填空：練老師講義的例句，完成一組就有點數。',
             '👆 點一下上面的練習模式，看看怎麼拿點數！',
         ];
     }
@@ -2213,9 +2237,36 @@ document.addEventListener('DOMContentLoaded', () => {
         spellingFormEl.style.display = 'none';
         completionContainer.style.display = 'none';
         trainerContainer.style.display = 'none';
+        if (handoutContainer) handoutContainer.style.display = 'none';
         typingContainer.style.display = 'block';
         window.scrollTo(0, 0);
         window.TypingMode.start(typingBridge, listInfo);
+    }
+
+    // 講義填空：只列出目前選的那份講義（同一個題庫檔）的金幣，今天拿過的亮起來
+    function updateHandoutRewardsBadge(selectedPath) {
+        const ledger = isPlainObject(playerStats.handoutRewards) ? playerStats.handoutRewards : {};
+        const daily = isPlainObject(ledger.daily) && ledger.daily.date === getLocalDateString() ? ledger.daily : null;
+        const flags = daily && isPlainObject(daily.flags) ? daily.flags : {};
+        const selected = wordLists.find(list => list.type === 'handout' && list.path === selectedPath);
+        const lists = wordLists.filter(list => list.type === 'handout' && !list.disabled && (!selected || list.file === selected.file));
+        const maxOf = () => HANDOUT_REWARDS.DAILY;
+        const dailyMax = lists.reduce((sum, list) => sum + maxOf(list), 0);
+        const earned = lists.reduce((sum, list) => sum + (Number(flags[list.path]) || 0), 0);
+
+        unitRewardsBadgeContainer.innerHTML = '';
+        unitRewardsBadgeContainer.style.display = 'flex';
+        lists.forEach(list => {
+            unitRewardsBadgeContainer.appendChild(createRewardBadge(maxOf(list), (list.short || list.name).replace(/^U\d+\s*/, ''), Number(flags[list.path]) > 0));
+        });
+
+        if (earned >= dailyMax) {
+            setUnitRewardsHint(`🎉 太棒了！這份講義今天的點數 ${dailyMax} 點都拿到了！`, 'done');
+        } else if (earned > 0) {
+            setUnitRewardsHint(`🔥 這份講義今天已拿 ${earned} / ${dailyMax} 點，繼續加油！`, 'gold');
+        } else {
+            setUnitRewardsHint(`💡 每完成一個單元 +${HANDOUT_REWARDS.DAILY}，這份講義今天最多 ${dailyMax} 點！`);
+        }
     }
 
     function updateUnitRewardsBadge() {
@@ -2229,6 +2280,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (activeGameMode === 'typing' && wordListSelectEl.value) {
             updateTypingRewardsBadge(wordListSelectEl.value);
+            return;
+        }
+        if (activeGameMode === 'handout' && wordListSelectEl.value) {
+            updateHandoutRewardsBadge(wordListSelectEl.value);
             return;
         }
 
@@ -2290,9 +2345,29 @@ document.addEventListener('DOMContentLoaded', () => {
             gameContainer.style.display = 'none';
             spellingFormEl.style.display = 'none';
             completionContainer.style.display = 'none';
+            if (handoutContainer) handoutContainer.style.display = 'none';
             trainerContainer.style.display = 'block';
             window.scrollTo(0, 0);
             window.TrainerMode.start(trainerBridge, listInfo);
+            return;
+        }
+
+        // 講義填空：題目與畫面都在 handout.js
+        if (mode === 'handout') {
+            if (!window.HandoutMode || !handoutContainer) {
+                showDialog({ title: '載入失敗', message: '講義填空的程式沒有載入成功，請重新整理頁面再試一次。' });
+                return;
+            }
+            saveSelection();
+            startContainer.style.display = 'none';
+            gameContainer.style.display = 'none';
+            spellingFormEl.style.display = 'none';
+            completionContainer.style.display = 'none';
+            trainerContainer.style.display = 'none';
+            typingContainer.style.display = 'none';
+            handoutContainer.style.display = 'block';
+            window.scrollTo(0, 0);
+            window.HandoutMode.start(handoutBridge, listInfo);
             return;
         }
 
@@ -2496,6 +2571,31 @@ document.addEventListener('DOMContentLoaded', () => {
         exit: () => showStartScreen(),
     };
 
+    // --- 講義填空的接點：handout.js 透過這組函式使用共用工具與點數 ---
+    const handoutBridge = {
+        showDialog, getLocalDateString, readStorage, writeStorage,
+        fetchJson: url => fetchJsonWithTimeout(url, { cache: 'no-cache' }, LOAD_TIMEOUT_MS),
+        getPreferredVoice: () => (synth ? getPreferredVoice() : null),
+        rewards: HANDOUT_REWARDS,
+        // 點數帳本與總點數放在同一份存檔：{ once: { 單元代號: 第一次完成的日期 }, daily: { date, points, flags: { 單元代號: 今天已拿點數 } } }
+        getLedger() {
+            if (!isPlainObject(playerStats.handoutRewards)) playerStats.handoutRewards = {};
+            const ledger = playerStats.handoutRewards;
+            if (!isPlainObject(ledger.once)) ledger.once = {};
+            return ledger;
+        },
+        grantPoints(points, label) {
+            if (!(points > 0)) return;
+            grantPoints(points, `講義填空：${label}`, { title: '講義填空', label });
+            saveProgress();
+            updateTotalPointsDisplay();
+        },
+        saveLedger: () => saveProgress(),
+        // 每天第一次完成一組時記一筆，接上「修練狂魔」的練習天數
+        recordPracticeDay: unitPath => trainerBridge.recordPracticeDay(unitPath),
+        exit: () => showStartScreen(),
+    };
+
     // --- 程式進入點 ---
     function main() {
         loadProgress();
@@ -2575,7 +2675,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // 練習途中重新整理、關閉分頁或按上一頁離站前，請瀏覽器先跳出確認（這次練習的進度不會保留）
         window.addEventListener('beforeunload', event => {
             const isPracticing = gameContainer.style.display !== 'none' || Boolean(window.TrainerMode && window.TrainerMode.isBusy())
-                || Boolean(window.TypingMode && window.TypingMode.isBusy());
+                || Boolean(window.TypingMode && window.TypingMode.isBusy())
+                || Boolean(window.HandoutMode && window.HandoutMode.isBusy());
             if (!isPracticing) return;
             event.preventDefault();
             event.returnValue = '';

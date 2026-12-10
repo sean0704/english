@@ -16,10 +16,10 @@
     <script>
         (function () {
             var v = Date.now();
-            ['style.css', 'trainer.css', 'typing.css'].forEach(function (file) {
+            ['style.css', 'trainer.css', 'typing.css', 'handout.css'].forEach(function (file) {
                 document.write('<link rel="stylesheet" href="' + file + '?v=' + v + '">');
             });
-            ['trainer-grading.js', 'trainer-core.js', 'trainer.js', 'typing.js', 'script.js'].forEach(function (file) {
+            ['trainer-grading.js', 'trainer-core.js', 'trainer.js', 'typing.js', 'handout.js', 'script.js'].forEach(function (file) {
                 document.write('<script src="' + file + '?v=' + v + '" defer><\/script>');
             });
         })();
@@ -51,6 +51,7 @@
                 <div class="mode-selection" role="group" aria-labelledby="mode-step-title">
                     <button id="mode-btn-spelling" class="start-button secondary" type="button" data-mode="spelling" aria-pressed="false">單字拼寫</button>
                     <button id="mode-btn-trainer" class="start-button secondary" type="button" data-mode="trainer" aria-pressed="false">段考特訓</button>
+                    <button id="mode-btn-handout" class="start-button secondary" type="button" data-mode="handout" aria-pressed="false">講義填空</button>
                 </div>
             </div>
 
@@ -103,6 +104,9 @@
 
     <!-- 段考特訓（畫面由 trainer.js 產生） -->
     <div id="trainer-container" class="trainer-container" style="display: none;"></div>
+
+    <!-- 講義填空（畫面由 handout.js 產生） -->
+    <div id="handout-container" class="handout-container" style="display: none;"></div>
 
     <!-- 結算畫面 -->
     <div id="completion-container" class="start-container completion-container" style="display: none;">
