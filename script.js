@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const modeBtnTrainer = document.getElementById('mode-btn-trainer');
     const modeBtnHandout = document.getElementById('mode-btn-handout');
     const handoutContainer = document.getElementById('handout-container');
+    const modeBtnTranslate = document.getElementById('mode-btn-translate');
+    const translateContainer = document.getElementById('translate-container');
     const wordListSelectEl = document.getElementById('word-list-select');
     const startGameBtn = document.getElementById('start-game-btn');
 
@@ -149,6 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: '八上 Unit 6 講義 ①（單字 1–23）', short: 'U6 講義 ①', path: 'handout:u6:1', file: 'g8_1_unit6_handout.json', group: '1', type: 'handout' },
         { name: '八上 Unit 6 講義 ②（單字 24–45）', short: 'U6 講義 ②', path: 'handout:u6:2', file: 'g8_1_unit6_handout.json', group: '2', type: 'handout' },
         { name: '八上 Unit 6 講義 全部混合', short: 'U6 全部混合', path: 'handout:u6:all', file: 'g8_1_unit6_handout.json', group: 'all', type: 'handout' },
+        { name: '八上 Unit 5 指路中翻英（講義 p.68）', short: 'U5 指路翻譯', path: 'translate:u5:p68', file: 'g8_1_unit5_translate.json', type: 'translate' },
         // 英打練習的關卡（題目在 typing.js，path 只是關卡代號）
         { name: '第 1 關　基本鍵位（ASDF JKL;）', path: 'typing:home', type: 'typing' },
         { name: '第 2 關　上排鍵（QWERTY）', path: 'typing:top', type: 'typing' },
@@ -332,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .map(record => ({ ...record, points: toNumber(record.points), reason: String(record.reason ?? '') }))
             .filter(record => Number.isFinite(record.points));
 
-        const trainerPaths = new Set(wordLists.filter(list => list.type === 'trainer' || list.type === 'handout').map(list => list.path));
+        const trainerPaths = new Set(wordLists.filter(list => list.type === 'trainer' || list.type === 'handout' || list.type === 'translate').map(list => list.path));
         Object.keys(stats.unitData).forEach(unitPath => {
             if (!isPlainObject(stats.unitData[unitPath])) stats.unitData[unitPath] = {};
             const unit = stats.unitData[unitPath];
@@ -1784,12 +1787,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.TrainerMode) window.TrainerMode.stop();
         if (window.TypingMode) window.TypingMode.stop();
         if (window.HandoutMode) window.HandoutMode.stop();
+        if (window.TranslateMode) window.TranslateMode.stop();
         currentWord = null;
 
         gameContainer.style.display = 'none';
         trainerContainer.style.display = 'none';
         typingContainer.style.display = 'none';
         if (handoutContainer) handoutContainer.style.display = 'none';
+        if (translateContainer) translateContainer.style.display = 'none';
         completionContainer.style.display = 'none';
         spellingFormEl.style.display = 'none';
         startContainer.style.display = 'flex';
@@ -1832,6 +1837,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modeButtons = { spelling: modeBtnSpelling, trainer: modeBtnTrainer, typing: modeBtnTyping };
     // 舊的 index.html 沒有講義填空的按鈕與容器，那時就不開放這個模式
     if (modeBtnHandout && handoutContainer) modeButtons.handout = modeBtnHandout;
+    if (modeBtnTranslate && translateContainer) modeButtons.translate = modeBtnTranslate;
 
     // 記住上次選的模式，以及每個模式上次選的單元（存在瀏覽器，重新整理後仍保留）
     let lastSelection = { mode: '', paths: {} };
@@ -1870,7 +1876,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 首頁「如何獲得點數？」區塊：依目前選擇的模式列出對應的得點方式
-    const MODE_LABELS = { spelling: '單字拼寫', trainer: '段考特訓', typing: '英打練習', handout: '講義填空' };
+    const MODE_LABELS = { spelling: '單字拼寫', trainer: '段考特訓', typing: '英打練習', handout: '講義填空', translate: '翻譯特訓' };
 
     function getUnitPointsInfoTexts() {
         const roundText = Object.entries(ROUND_REWARDS)
@@ -1930,7 +1936,18 @@ document.addEventListener('DOMContentLoaded', () => {
         `每個單元每天完成 +${HANDOUT_REWARDS.DAILY}（講義 ①、②、全部混合各算一次），每天只算一次，重練不會再拿。`,
     ];
 
+    // 翻譯特訓的點數（規則在 translate.js 的 grantRewards）
+    const TRANSLATE_REWARDS = { FIRST_CLEAR: 20, DAILY: 10 };
+    const TRANSLATE_POINTS_INFO = [
+        { heading: '🎁 只給一次' },
+        `每個單元第一次完成兩關 +${TRANSLATE_REWARDS.FIRST_CLEAR}。`,
+        { heading: '🔁 每天都有' },
+        `每個單元每天完成兩關 +${TRANSLATE_REWARDS.DAILY}，每天只算一次，重練不會再拿。`,
+        '「只練錯過的」和「紙筆默寫」不計點數。',
+    ];
+
     function getPointsInfoTexts(mode) {
+        if (mode === 'translate') return TRANSLATE_POINTS_INFO;
         if (mode === 'spelling') return getUnitPointsInfoTexts();
         if (mode === 'handout') return HANDOUT_POINTS_INFO;
         if (mode === 'trainer') return TRAINER_POINTS_INFO;
@@ -1940,6 +1957,7 @@ document.addEventListener('DOMContentLoaded', () => {
             '段考特訓：模擬段考及格、訂正錯題、練完文法點，都有點數。',
             '英打練習：打字打怪闖關，過關和打得準都有點數。',
             '講義填空：練老師講義的例句，完成一組就有點數。',
+            '翻譯特訓：把小考的中翻英句子練到一字不差，完成就有點數。',
             '👆 點一下上面的練習模式，看看怎麼拿點數！',
         ];
     }
@@ -2371,6 +2389,26 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // 翻譯特訓：題目與畫面都在 translate.js
+        if (mode === 'translate') {
+            if (!window.TranslateMode || !translateContainer) {
+                showDialog({ title: '載入失敗', message: '翻譯特訓的程式沒有載入成功，請重新整理頁面再試一次。' });
+                return;
+            }
+            saveSelection();
+            startContainer.style.display = 'none';
+            gameContainer.style.display = 'none';
+            spellingFormEl.style.display = 'none';
+            completionContainer.style.display = 'none';
+            trainerContainer.style.display = 'none';
+            typingContainer.style.display = 'none';
+            if (handoutContainer) handoutContainer.style.display = 'none';
+            translateContainer.style.display = 'block';
+            window.scrollTo(0, 0);
+            window.TranslateMode.start(translateBridge, listInfo);
+            return;
+        }
+
         // 英打練習：題目與畫面都在 typing.js
         if (mode === 'typing') {
             await launchTyping(listInfo, true);
@@ -2596,6 +2634,30 @@ document.addEventListener('DOMContentLoaded', () => {
         exit: () => showStartScreen(),
     };
 
+    // --- 翻譯特訓的接點：translate.js 透過這組函式使用共用工具與點數 ---
+    const translateBridge = {
+        showDialog, getLocalDateString, readStorage, writeStorage,
+        fetchJson: url => fetchJsonWithTimeout(url, { cache: 'no-cache' }, LOAD_TIMEOUT_MS),
+        getPreferredVoice: () => (synth ? getPreferredVoice() : null),
+        rewards: TRANSLATE_REWARDS,
+        // 點數帳本：{ once: { 單元代號: 第一次完成的日期 }, daily: { date, flags: { 單元代號: 今天已拿點數 } } }
+        getLedger() {
+            if (!isPlainObject(playerStats.translateRewards)) playerStats.translateRewards = {};
+            const ledger = playerStats.translateRewards;
+            if (!isPlainObject(ledger.once)) ledger.once = {};
+            return ledger;
+        },
+        grantPoints(points, label) {
+            if (!(points > 0)) return;
+            grantPoints(points, `翻譯特訓：${label}`, { title: '翻譯特訓', label });
+            saveProgress();
+            updateTotalPointsDisplay();
+        },
+        saveLedger: () => saveProgress(),
+        recordPracticeDay: unitPath => trainerBridge.recordPracticeDay(unitPath),
+        exit: () => showStartScreen(),
+    };
+
     // --- 程式進入點 ---
     function main() {
         loadProgress();
@@ -2676,7 +2738,8 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('beforeunload', event => {
             const isPracticing = gameContainer.style.display !== 'none' || Boolean(window.TrainerMode && window.TrainerMode.isBusy())
                 || Boolean(window.TypingMode && window.TypingMode.isBusy())
-                || Boolean(window.HandoutMode && window.HandoutMode.isBusy());
+                || Boolean(window.HandoutMode && window.HandoutMode.isBusy())
+                || Boolean(window.TranslateMode && window.TranslateMode.isBusy());
             if (!isPracticing) return;
             event.preventDefault();
             event.returnValue = '';

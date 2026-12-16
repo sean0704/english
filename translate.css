@@ -1,0 +1,149 @@
+/* 翻譯特訓 — 樣式（只放 .translate-* 規則；卡片等外觀沿用 handout.css，色彩沿用 style.css 的變數） */
+
+.translate-label {
+    display: inline-block;
+    margin: 0 0 0.5rem;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+}
+
+.handout-again + .translate-label {
+    margin-left: 0.4rem;
+}
+
+/* ---------- 第 1 關：字塊 ---------- */
+.translate-line,
+.translate-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.translate-line {
+    min-height: 3.2rem;
+    padding: 0.6rem;
+    align-items: center;
+    border: 2px dashed var(--border-color);
+    border-radius: 0.7rem;
+}
+
+.translate-placeholder {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.translate-chip {
+    padding: 0.45rem 0.8rem;
+    font: inherit;
+    font-size: 1.15rem;
+    color: var(--text-color);
+    background: var(--bg-color);
+    border: 1px solid var(--header-color);
+    border-radius: 0.55rem;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.translate-chip:hover:not(:disabled) {
+    border-color: #63b3ed;
+}
+
+.translate-chip.is-wrong {
+    border-color: var(--incorrect-color);
+    background: rgba(229, 62, 62, 0.15);
+}
+
+.translate-chip.is-right {
+    border-color: var(--correct-color);
+    color: var(--correct-color);
+    cursor: default;
+    opacity: 1;
+}
+
+/* ---------- 第 2 關：整句輸入 ---------- */
+.translate-input {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 1rem;
+    padding: 0.7rem 0.8rem;
+    font: inherit;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    background: var(--bg-color);
+    border: 2px solid var(--header-color);
+    border-radius: 0.6rem;
+    outline: none;
+}
+
+.translate-input:focus {
+    border-color: #63b3ed;
+    box-shadow: 0 0 0 2px rgba(99, 179, 237, 0.35);
+}
+
+.translate-input.is-wrong {
+    border-color: var(--incorrect-color);
+}
+
+.translate-input.is-right {
+    border-color: var(--correct-color);
+    color: var(--correct-color);
+}
+
+.translate-diff {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.translate-bad {
+    color: var(--incorrect-text);
+    text-decoration: line-through;
+}
+
+.translate-good {
+    margin-left: 0.2rem;
+    padding: 0 0.25rem;
+    color: var(--correct-color);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--correct-color);
+}
+
+.translate-notes {
+    margin: 0.2rem 0 0.4rem;
+    padding-left: 1.2rem;
+    color: var(--text-color);
+}
+
+.translate-todo {
+    margin: 0.6rem 0 0;
+    font-weight: 600;
+    color: var(--notice-color);
+}
+
+.translate-reasons {
+    margin: 0 0 0.3rem;
+    font-size: 0.95rem;
+    color: var(--incorrect-text);
+}
+
+/* ---------- 紙筆默寫 ---------- */
+.translate-paper-tip {
+    margin: 0 0 0.8rem;
+    font-size: 0.95rem;
+}
+
+.translate-paper-actions {
+    margin-top: 0.8rem;
+}
+
+.translate-model[hidden] {
+    display: none;
+}
