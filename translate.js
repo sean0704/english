@@ -194,11 +194,35 @@
         return button;
     }
 
+    // 把文字接到 parent 後面，其中的 the 另外標成藍色（Ryan 常多寫或漏寫 the）
+    function appendMarkingThe(parent, text) {
+        text.split(/\b(the)\b/i).forEach((part, index) => {
+            if (!part) return;
+            if (index % 2 === 1) parent.appendChild(h('span', 'translate-the', part));
+            else parent.appendChild(document.createTextNode(part));
+        });
+    }
+
     function answerLine(item) {
-        const line = h('p', 'handout-full translate-model', modelAnswer(item));
+        const line = h('p', 'handout-full translate-model');
+        appendMarkingThe(line, modelAnswer(item));
         line.appendChild(speakButton(modelAnswer(item)));
         return line;
     }
+
+    // 這一句 the 的用法說明；emphasize＝這次就是錯在 the，要特別醒目
+    function theNote(item, emphasize) {
+        if (!item.the) return null;
+        return h('p', `translate-the-note${emphasize ? ' is-hit' : ''}`, `${emphasize ? '📌 這次錯在 the！' : '🔹 '}${item.the}`);
+    }
+
+    function appendTheNote(parent, item, emphasize) {
+        const note = theNote(item, emphasize);
+        if (note) parent.appendChild(note);
+    }
+
+    const isThe = word => String(word || '').toLowerCase() === 'the';
+    const involvesThe = ops => (ops || []).some(op => op.type !== 'same' && (isThe(op.given) || isThe(op.expected)));
 
     async function confirmQuit() {
         const leave = await bridge.showDialog({
@@ -294,9 +318,11 @@
                 const match = new RegExp(`(^|[^A-Za-z])(${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![A-Za-z])`).exec(rest);
                 if (match && (!hit || match.index + match[1].length < hit.index)) hit = { index: match.index + match[1].length, key };
             });
-            if (!hit) { line.appendChild(document.createTextNode(rest)); break; }
-            if (hit.index > 0) line.appendChild(document.createTextNode(rest.slice(0, hit.index)));
-            line.appendChild(h('span', 'translate-key', hit.key));
+            if (!hit) { appendMarkingThe(line, rest); break; }
+            if (hit.index > 0) appendMarkingThe(line, rest.slice(0, hit.index));
+            const keySpan = h('span', 'translate-key');
+            appendMarkingThe(keySpan, hit.key);
+            line.appendChild(keySpan);
             rest = rest.slice(hit.index + hit.key.length);
         }
         line.appendChild(speakButton(text));
@@ -330,7 +356,15 @@
         tools.appendChild(all);
         tools.appendChild(back);
         root.appendChild(header(tools));
-        root.appendChild(h('p', 'translate-pv-lead', '橘色是最容易錯的片語，紅色小標是扣分點。看完按最下面的按鈕開始默寫。'));
+        root.appendChild(h('p', 'translate-pv-lead', '橘色是最容易錯的片語，紅色小標是扣分點，藍色底線是 the。看完按最下面的按鈕開始默寫。'));
+        if (Array.isArray(data.unit.theRule) && data.unit.theRule.length > 0) {
+            const rule = h('section', 'translate-the-rule');
+            rule.appendChild(h('h3', 'translate-the-rule-title', '什麼時候要加 the？'));
+            const list = h('ol', 'translate-the-rule-list');
+            data.unit.theRule.forEach(text => list.appendChild(h('li', '', text)));
+            rule.appendChild(list);
+            root.appendChild(rule);
+        }
 
         // 同一個題號的句子放在同一張卡
         const groups = [];
@@ -350,6 +384,7 @@
                 row.appendChild(h('p', 'translate-pv-zh', item.zh));
                 row.appendChild(markedSentence(item));
                 if (item.tip) row.appendChild(h('span', 'translate-pv-tip', `⚠️ ${item.tip}`));
+                appendTheNote(row, item, false);
                 body.appendChild(row);
             });
             card.appendChild(body);
@@ -452,6 +487,7 @@
             feedback.innerHTML = '';
             feedback.appendChild(h('p', 'handout-verdict', '✅ 完全正確！'));
             if (item.note) feedback.appendChild(h('p', 'handout-note', `📖 ${item.note}`));
+            appendTheNote(feedback, item, false);
             speak(model);
             actions.innerHTML = '';
             const next = h('button', 'start-button', session.queue.length === 0 ? '看結果' : '下一句', { type: 'button' });
@@ -465,7 +501,9 @@
             state.phase = 'copy';
             settle(false);
             const reasons = ops ? diffReasons(ops) : ['不會寫，看了答案'];
+            const hitThe = involvesThe(ops);
             markMissed(item, reasons);
+            if (hitThe) session.missedById[item.id].the = true;
             feedback.className = 'handout-feedback is-wrong';
             feedback.innerHTML = '';
             if (ops) {
@@ -476,8 +514,10 @@
             } else {
                 feedback.appendChild(h('p', 'handout-verdict', '沒關係，先看答案：'));
             }
+            if (hitThe) appendTheNote(feedback, item, true);
             feedback.appendChild(h('p', 'handout-note', '正確的句子：'));
             feedback.appendChild(answerLine(item));
+            if (!hitThe) appendTheNote(feedback, item, false);
             if (item.note) feedback.appendChild(h('p', 'handout-note', `📖 ${item.note}`));
             feedback.appendChild(h('p', 'translate-todo', '👉 照著正確的句子打一遍，等一下會再考這句。'));
             speak(model);
@@ -565,6 +605,7 @@
             row.appendChild(h('p', 'handout-zh', `${entry.item.label ? `${entry.item.label}　` : ''}${entry.item.zh}`));
             row.appendChild(answerLine(entry.item));
             if (entry.reasons.length > 0) row.appendChild(h('p', 'translate-reasons', `⚠️ 你錯的地方：${entry.reasons.join('、')}`));
+            appendTheNote(row, entry.item, Boolean(entry.the));
             if (entry.item.note) row.appendChild(h('p', 'handout-note', `📖 ${entry.item.note}`));
             list.appendChild(row);
         });
