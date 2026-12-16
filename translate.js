@@ -370,6 +370,16 @@
         tools.appendChild(back);
         root.appendChild(header(tools));
         root.appendChild(h('p', 'translate-pv-lead', '橘色是最容易錯的片語，紅色小標是扣分點，藍色底線是 the。看完按最下面的按鈕開始默寫。'));
+        // 單元自己的文法規則卡（例如 be going to 還是 will）：[{ title, items: [] }]
+        (Array.isArray(data.unit.rules) ? data.unit.rules : []).forEach(entry => {
+            if (!entry || !Array.isArray(entry.items) || entry.items.length === 0) return;
+            const rule = h('section', 'translate-the-rule translate-grammar-rule');
+            rule.appendChild(h('h3', 'translate-the-rule-title', entry.title || '文法重點'));
+            const list = h('ol', 'translate-the-rule-list');
+            entry.items.forEach(text => list.appendChild(h('li', '', text)));
+            rule.appendChild(list);
+            root.appendChild(rule);
+        });
         if (Array.isArray(data.unit.theRule) && data.unit.theRule.length > 0) {
             const rule = h('section', 'translate-the-rule');
             rule.appendChild(h('h3', 'translate-the-rule-title', '什麼時候要加 the？'));

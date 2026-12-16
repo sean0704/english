@@ -446,3 +446,13 @@
         animation: none;
     }
 }
+
+/* 單元的文法規則卡：和 the 規則卡同一個版型，用橘色區分 */
+.translate-grammar-rule {
+    background: rgba(246, 173, 85, 0.08);
+    border-color: rgba(246, 173, 85, 0.5);
+}
+
+.translate-grammar-rule .translate-the-rule-title {
+    color: var(--notice-color);
+}
