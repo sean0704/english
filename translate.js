@@ -1,11 +1,16 @@
 // 翻譯特訓 — 把固定幾句中翻英練到一字不差。對外只有 window.TranslateMode = { start, stop, isBusy }
 // 題庫是獨立的 JSON（見 g8_1_unit5_translate.json）；批改沿用 trainer-grading.js 的 gradeSentence。
-// 流程：先看一遍句子與答案 → 默寫（整句打字，錯的最後再考）→ 結算與紙筆默寫。
+// 流程：先看一遍句子與答案 → 默寫 → 結算與紙筆默寫。
+// 默寫有兩種：即時回饋（每打一個字母馬上判對錯，打錯會擋住，有音效與連擊）和考試模式（整句打完才批改）。
 (function () {
     'use strict';
 
     const STORAGE_KEY = 'englishTranslate_v1';
     const POINTS_PER_WORD = 5;      // 老師的規則：錯一字扣 5 分
+    const MISS_LOCK_MS = 450;       // 即時回饋：打錯後這段時間內按的鍵不算（也不會被打進去）
+    const REVEAL_AFTER = 3;         // 即時回饋：同一個位置連錯這麼多次就補上正確字母
+    const REQUEUE_MISSES = 3;       // 即時回饋：一句失誤這麼多次以上，最後再練一次
+    const COMBO_MARKS = [10, 25, 50, 100, 150, 200];   // 連擊到這些數字有特別音效
 
     let bridge = null;
     let root = null;
@@ -248,15 +253,20 @@
         const facts = h('ul', 'handout-facts');
         facts.appendChild(h('li', '', `共 ${data.items.length} 句，都是小考會考的句子，大約 10 分鐘練完。`));
         facts.appendChild(h('li', '', '先把全部句子和答案看一遍、聽一遍，再開始默寫。'));
-        facts.appendChild(h('li', '', '默寫：看中文，自己打出整句。大小寫、句點、問號都要對，跟考試一樣。'));
-        facts.appendChild(h('li', '', `考試錯一個字扣 ${POINTS_PER_WORD} 分，所以寫錯的句子會在最後再考一次，全部寫對才算完成。`));
-        facts.appendChild(h('li', '', typeof best === 'number' ? `目前最佳紀錄：一次寫對 ${best}%` : '還沒有練習紀錄。'));
+        facts.appendChild(h('li', '', '默寫：看中文，自己打出整句。每打一個字母馬上知道對不對，打錯會被擋住，要打對才能繼續。'));
+        facts.appendChild(h('li', '', `大小寫、空白、句點、問號都要打。連續打對會累積連擊 🔥；同一個位置連錯 ${REVEAL_AFTER} 次會幫你補上。`));
+        facts.appendChild(h('li', '', `一句失誤 ${REQUEUE_MISSES} 次以上，最後會再練一次。`));
+        facts.appendChild(h('li', '', `「考試模式」沒有即時提示，整句打完才批改（考試錯一個字扣 ${POINTS_PER_WORD} 分），考前用來檢驗自己。`));
+        facts.appendChild(h('li', '', typeof best === 'number' ? `目前最佳紀錄：${best}% 的句子一次寫對` : '還沒有練習紀錄。'));
         card.appendChild(facts);
 
         const actions = h('div', 'handout-actions');
         const begin = h('button', 'start-button', '開始練習', { type: 'button' });
         begin.addEventListener('click', renderPreview);
         actions.appendChild(begin);
+        const exam = h('button', 'start-button secondary', '✍️ 考試模式', { type: 'button' });
+        exam.addEventListener('click', () => beginSession('full', null, 'exam'));
+        actions.appendChild(exam);
         if (weak.length > 0) {
             const review = h('button', 'start-button secondary', `只練錯過的 ${weak.length} 句`, { type: 'button' });
             review.addEventListener('click', () => beginSession('weak'));
@@ -266,7 +276,7 @@
         paper.addEventListener('click', renderPaper);
         actions.appendChild(paper);
         card.appendChild(actions);
-        card.appendChild(h('p', 'handout-fineprint', '「只練錯過的」和「紙筆默寫」不計點數。考試是手寫，練完記得拿紙寫一遍。'));
+        card.appendChild(h('p', 'handout-fineprint', '「開始練習」和「考試模式」完成都有點數；「只練錯過的」和「紙筆默寫」不計點數。考試是手寫，練完記得拿紙寫一遍。'));
         root.appendChild(card);
         begin.focus({ preventScroll: true });
         window.scrollTo(0, 0);
@@ -274,7 +284,8 @@
 
     // ---------- 一輪練習 ----------
     // kind：full（全部默寫，計點）、weak／retry（只默寫指定的句子，不計點）
-    function beginSession(kind, retryItems) {
+    // mode：tap（即時回饋，預設）、exam（整句打完才批改）
+    function beginSession(kind, retryItems, mode) {
         let items;
         if (kind === 'retry') items = retryItems.slice();
         else if (kind === 'weak') items = weakItems();
@@ -282,6 +293,9 @@
         if (items.length === 0) { renderIntro(); return; }
         session = {
             kind,
+            mode: mode === 'exam' ? 'exam' : 'tap',
+            combo: 0,
+            maxCombo: 0,
             items,
             queue: items.slice(),
             total: items.length,
@@ -302,7 +316,7 @@
         if (window.speechSynthesis) window.speechSynthesis.cancel();
         const item = session.queue.shift();
         session.current = { item, phase: 'answer', firstTry: !session.missedById[item.id] };
-        renderWrite();
+        if (session.mode === 'exam') renderWrite(); else renderTap();
     }
 
     // ---------- 開始前先看一遍：照考卷題號分組，標出易錯片語與扣分點 ----------
@@ -399,7 +413,270 @@
         window.scrollTo(0, 0);
     }
 
-    // ---------- 默寫 ----------
+    // ---------- 默寫（即時回饋）：每打一個字母馬上判對錯，打錯擋住 ----------
+    // 音效用程式合成，不需要音檔（做法同 typing.js）
+    let audioCtx = null;
+    function tone(freq, duration, { type = 'square', volume = 0.06, slideTo = 0, delay = 0 } = {}) {
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const t0 = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t0);
+            if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + duration);
+            gain.gain.setValueAtTime(volume, t0);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + duration + 0.02);
+        } catch (error) { /* 沒有音效不影響練習 */ }
+    }
+    const sfx = {
+        hit: combo => tone(420 + Math.min(combo, 40) * 14, 0.07, { type: 'square', volume: 0.05 }),
+        miss: () => tone(140, 0.16, { type: 'sawtooth', volume: 0.07, slideTo: 90 }),
+        word: () => { tone(660, 0.09, { type: 'triangle', volume: 0.09 }); tone(990, 0.14, { type: 'triangle', volume: 0.09, delay: 0.08 }); },
+        tier: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.1, { type: 'square', volume: 0.06, delay: i * 0.06 })); },
+        reveal: () => tone(330, 0.2, { type: 'triangle', volume: 0.07, slideTo: 260 }),
+        win: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.18, { type: 'triangle', volume: 0.09, delay: i * 0.11 })); },
+    };
+
+    function restartClass(el, cls) {
+        el.classList.remove(cls);
+        void el.offsetWidth;        // 強制重排，動畫才會重播
+        el.classList.add(cls);
+    }
+
+    // 這一句所有算對的寫法（含 It's／It is 互換）
+    function candidatesOf(item) {
+        const out = [];
+        grading().expandAll(item.answers).forEach(answer => {
+            [answer, answer.replace(/\bIt's\b/g, 'It is'), answer.replace(/\bIt is\b/g, "It's")].forEach(text => {
+                if (!out.includes(text)) out.push(text);
+            });
+        });
+        return out;
+    }
+
+    function renderTap() {
+        const state = session.current;
+        const { item } = state;
+        const candidates = candidatesOf(item);
+        let typed = '';
+        let misses = 0;             // 這一句打錯的次數
+        let reveals = 0;            // 被補上的字母數
+        let missesHere = 0;         // 目前這個位置連錯幾次
+        let hitThe = false;         // 有沒有錯在 the
+        let done = false;
+        let composing = false;
+        let lockedUntil = 0;        // 打錯後短暫不收鍵，免得手停不下來、後面連按的字全被算成失誤
+        const wordMisses = {};      // { 單字: 錯的次數 }
+
+        root.innerHTML = '';
+        const quit = h('button', 'quit-button', '離開', { type: 'button' });
+        quit.addEventListener('click', confirmQuit);
+        root.appendChild(header(quit));
+        root.appendChild(progressBar());
+
+        const card = h('div', 'handout-card translate-tap');
+        const top = h('div', 'translate-tap-top');
+        const tags = h('div', '');
+        if (!state.firstTry) tags.appendChild(h('p', 'handout-again', '再練一次'));
+        tags.appendChild(h('p', 'translate-label', item.label || ''));
+        top.appendChild(tags);
+        const comboEl = h('div', 'translate-combo', null, { 'aria-live': 'off' });
+        top.appendChild(comboEl);
+        card.appendChild(top);
+        card.appendChild(h('p', 'handout-zh', item.zh));
+
+        const track = h('div', 'translate-tap-track');
+        const textEl = h('span', 'translate-tap-text');
+        const caret = h('span', 'translate-tap-caret', null, { 'aria-hidden': 'true' });
+        const placeholder = h('span', 'translate-tap-placeholder', '點這裡，開始打英文句子');
+        const input = h('input', 'translate-tap-input', null, {
+            type: 'text', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'none', spellcheck: 'false',
+            'aria-label': '在這裡打英文句子，每個字母會立刻判斷對錯',
+        });
+        track.appendChild(textEl);
+        track.appendChild(caret);
+        track.appendChild(placeholder);
+        track.appendChild(input);
+        card.appendChild(track);
+
+        const hint = h('p', 'translate-tap-hint', '', { role: 'status', 'aria-live': 'polite' });
+        card.appendChild(hint);
+        const feedback = h('div', 'handout-feedback');
+        card.appendChild(feedback);
+        const actions = h('div', 'handout-actions');
+        const help = h('button', 'start-button secondary handout-small', '💡 卡住了，補一個字母', { type: 'button' });
+        actions.appendChild(help);
+        card.appendChild(actions);
+        root.appendChild(card);
+
+        const live = () => candidates.filter(text => text.startsWith(typed));
+        const primary = () => live()[0];
+        const expectedChar = () => primary()[typed.length];
+
+        // 目前位置所在的單字（去掉標點）與它的起點
+        function wordHere() {
+            const text = primary();
+            const pos = typed.length;
+            let start = pos;
+            while (start > 0 && text[start - 1] !== ' ') start--;
+            let end = pos;
+            while (end < text.length && text[end] !== ' ') end++;
+            return { start, word: text.slice(start, end).replace(/[.?!,]/g, '') };
+        }
+
+        function updateCombo(bump) {
+            comboEl.textContent = '';
+            if (session.combo >= 3) {
+                comboEl.appendChild(h('span', 'translate-combo-count', String(session.combo)));
+                comboEl.appendChild(h('span', 'translate-combo-label', '🔥 連擊'));
+                if (bump) restartClass(comboEl, 'is-bump');
+            }
+        }
+
+        function setHint(text, kind) {
+            hint.textContent = text || '';
+            hint.className = `translate-tap-hint${kind ? ` is-${kind}` : ''}`;
+        }
+
+        function accept(ch, revealed) {
+            typed += ch;
+            textEl.appendChild(h('span', `translate-tap-ch is-pop${revealed ? ' is-reveal' : ''}`, ch));
+            placeholder.hidden = true;
+            missesHere = 0;
+            if (revealed) {
+                session.combo = 0;
+                sfx.reveal();
+            } else {
+                session.combo++;
+                session.maxCombo = Math.max(session.maxCombo, session.combo);
+                setHint('');
+                if (COMBO_MARKS.includes(session.combo)) sfx.tier();
+                else if (ch === ' ') sfx.word();
+                else sfx.hit(session.combo);
+            }
+            updateCombo(!revealed);
+            if (candidates.includes(typed)) complete();
+        }
+
+        function reveal(message) {
+            reveals++;
+            const word = wordHere().word || '標點';
+            wordMisses[word] = (wordMisses[word] || 0) + (message ? 0 : 1);
+            const ch = expectedChar();
+            accept(ch, true);
+            if (!done) setHint(message || `💡 幫你補上「${ch === ' ' ? '空白' : ch}」，記住它！`, 'help');
+        }
+
+        function miss(ch) {
+            const expected = expectedChar();
+            const here = wordHere();
+            const atWordStart = typed.length === here.start;
+            misses++;
+            missesHere++;
+            lockedUntil = performance.now() + MISS_LOCK_MS;
+            session.combo = 0;
+            updateCombo(false);
+            sfx.miss();
+            restartClass(track, 'is-miss');
+            const label = expected === ' ' ? '空白' : (here.word || '標點');
+            wordMisses[label] = (wordMisses[label] || 0) + 1;
+
+            let message = `✗ 不是「${ch === ' ' ? '空白' : ch}」`;
+            let kind = 'miss';
+            if (atWordStart && here.word.toLowerCase() === 'the') {
+                hitThe = true;
+                message = `📌 這裡要加 the！${item.the || ''}`;
+                kind = 'the';
+            } else if (atWordStart && ch.toLowerCase() === 't' && expected.toLowerCase() !== 't' && item.the) {
+                hitThe = true;
+                message = `📌 想打 the 嗎？${item.the}`;
+                kind = 'the';
+            } else if (ch !== expected && ch.toLowerCase() === expected.toLowerCase()) {
+                message = expected === expected.toUpperCase() ? `✗ 這個字母要大寫（按住 Shift 再打 ${ch.toLowerCase()}）` : '✗ 這個字母要小寫';
+            } else if (expected === ' ') {
+                message = '✗ 這個字已經打完了，先按空白鍵';
+            } else if (ch === ' ') {
+                message = '✗ 這個字還沒打完';
+            } else if (/[.?!,']/.test(expected)) {
+                message = '✗ 這裡要打標點符號';
+            }
+            setHint(message, kind);
+            if (missesHere >= REVEAL_AFTER) reveal(`💡 連錯 ${REVEAL_AFTER} 次，幫你補上「${expected === ' ' ? '空白' : expected}」，記住它！`);
+        }
+
+        function handle(ch) {
+            if (done || ch === '\n' || ch === '\r' || performance.now() < lockedUntil) return;
+            if (live().some(text => text[typed.length] === ch)) { accept(ch, false); return; }
+            // 多按的空白不算錯（句首、或剛打過空白）
+            if (ch === ' ' && (typed === '' || typed.endsWith(' '))) return;
+            miss(ch);
+        }
+
+        function complete() {
+            done = true;
+            const perfect = misses === 0 && reveals === 0;
+            const again = misses >= REQUEUE_MISSES || reveals > 0;
+            if (state.firstTry) recordFirstTry(item.id, perfect);
+            if (!perfect) {
+                const reasons = Object.keys(wordMisses).filter(word => wordMisses[word] > 0).map(word => `${word}（錯 ${wordMisses[word]} 次）`);
+                markMissed(item, reasons);
+                if (hitThe) session.missedById[item.id].the = true;
+            }
+            if (again) session.queue.push(item);
+            else session.cleared++;
+            root.querySelector('.handout-progress').replaceWith(progressBar());
+
+            input.disabled = true;
+            track.classList.add('is-done');
+            if (perfect) track.classList.add('is-perfect');
+            setHint('');
+            help.remove();
+            feedback.className = `handout-feedback ${again ? 'is-wrong' : 'is-right'}`;
+            feedback.appendChild(h('p', 'handout-verdict', perfect ? '🎯 Perfect！零失誤'
+                : again ? `打完了！不過失誤 ${misses} 次${reveals > 0 ? `、補了 ${reveals} 個字母` : ''}，等一下再練一次這句。`
+                    : `✅ 完成！失誤 ${misses} 次`));
+            // 顯示他自己打出來的寫法（例如 It's），不換成另一種算對的寫法
+            const line = h('p', 'handout-full translate-model');
+            appendMarkingThe(line, typed);
+            line.appendChild(speakButton(typed));
+            feedback.appendChild(line);
+            if (hitThe) appendTheNote(feedback, item, true);
+            if (item.note) feedback.appendChild(h('p', 'handout-note', `📖 ${item.note}`));
+            if (!hitThe) appendTheNote(feedback, item, false);
+            if (perfect) sfx.win(); else sfx.word();
+            setTimeout(() => { if (session && session.current === state) speak(typed); }, perfect ? 650 : 250);
+
+            const next = h('button', 'start-button', session.queue.length === 0 ? '看結果' : '下一句', { type: 'button' });
+            next.addEventListener('click', nextQuestion);
+            actions.appendChild(next);
+            next.focus({ preventScroll: true });
+        }
+
+        input.addEventListener('compositionstart', () => { composing = true; setHint('請切換成英文輸入法再打', 'miss'); });
+        input.addEventListener('compositionend', () => { composing = false; input.value = ''; });
+        input.addEventListener('input', event => {
+            if (composing || event.isComposing) return;
+            const value = input.value.normalize('NFKC').replace(/[‘’ʼ`´＇]/g, "'");
+            input.value = '';
+            for (const ch of value) handle(ch);
+        });
+        input.addEventListener('paste', event => event.preventDefault());
+        input.addEventListener('focus', () => track.classList.add('is-focus'));
+        input.addEventListener('blur', () => track.classList.remove('is-focus'));
+        track.addEventListener('click', () => { if (!done) input.focus({ preventScroll: true }); });
+        help.addEventListener('click', () => { if (!done) { reveal(''); if (!done) input.focus({ preventScroll: true }); } });
+
+        updateCombo(false);
+        input.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+    }
+
+    // ---------- 默寫（考試模式）：整句打完才批改 ----------
     function markMissed(item, reasons) {
         let entry = session.missedById[item.id];
         if (!entry) {
@@ -632,8 +909,10 @@
         root.appendChild(header(backButton()));
         const card = h('div', 'handout-card handout-result');
         card.appendChild(h('p', 'handout-result-icon', missed.length === 0 ? '🎉' : '💪'));
-        card.appendChild(h('h3', 'handout-result-title', missed.length === 0 ? '全部一次寫對！' : '全部寫對了，完成！'));
-        card.appendChild(h('p', 'handout-result-score', `一次寫對 ${firstTry} / ${total} 句（${percent}%）`));
+        const tap = session.mode !== 'exam';
+        card.appendChild(h('h3', 'handout-result-title', missed.length === 0 ? (tap ? '全部零失誤！' : '全部一次寫對！') : '全部寫完了，完成！'));
+        card.appendChild(h('p', 'handout-result-score', `${tap ? '零失誤' : '一次寫對'} ${firstTry} / ${total} 句（${percent}%）`));
+        if (tap && session.maxCombo >= 3) card.appendChild(h('p', 'handout-result-score', `🔥 最高連擊 ${session.maxCombo}`));
         if (reward) {
             card.appendChild(h('p', 'handout-result-points', reward.points > 0
                 ? `🪙 獲得 ${reward.points} 點${reward.firstClear > 0 ? `（含第一次完成 +${reward.firstClear}）` : ''}`
@@ -649,7 +928,8 @@
         actions.appendChild(paper);
         if (missed.length > 0) {
             const retry = h('button', 'start-button secondary', `只練這次錯的 ${missed.length} 句`, { type: 'button' });
-            retry.addEventListener('click', () => beginSession('retry', missed.map(entry => entry.item)));
+            const mode = session.mode;
+            retry.addEventListener('click', () => beginSession('retry', missed.map(entry => entry.item), mode));
             actions.appendChild(retry);
         }
         const again = h('button', 'start-button secondary', '再練一次', { type: 'button' });
@@ -658,7 +938,7 @@
         card.appendChild(actions);
         root.appendChild(card);
 
-        if (missed.length > 0) root.appendChild(missedList(missed, '考前小抄：這次沒有一次寫對的句子'));
+        if (missed.length > 0) root.appendChild(missedList(missed, tap ? '考前小抄：這次有失誤的句子' : '考前小抄：這次沒有一次寫對的句子'));
         paper.focus({ preventScroll: true });
         window.scrollTo(0, 0);
     }

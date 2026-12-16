@@ -271,3 +271,213 @@
 .translate-the-rule-list li + li {
     margin-top: 0.25rem;
 }
+
+/* ---------- 默寫（即時回饋） ---------- */
+.translate-tap-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    min-height: 2.6rem;
+}
+
+.translate-combo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    flex-shrink: 0;
+    color: var(--notice-color);
+    font-weight: 700;
+    transform-origin: right center;
+}
+
+.translate-combo-count {
+    font-size: 2rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.translate-combo-label {
+    font-size: 0.9rem;
+}
+
+.translate-combo.is-bump {
+    animation: translate-bump 0.18s ease-out;
+}
+
+.translate-tap-track {
+    position: relative;
+    min-height: 4.6rem;
+    margin: 0 0 0.6rem;
+    padding: 0.9rem 1rem;
+    font-size: 1.6rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text-color);
+    background: var(--bg-color);
+    border: 2px solid var(--header-color);
+    border-radius: 0.7rem;
+    cursor: text;
+}
+
+.translate-tap-track.is-focus {
+    border-color: #63b3ed;
+    box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.3);
+}
+
+.translate-tap-track.is-miss {
+    animation: translate-shake 0.28s ease-in-out;
+    border-color: var(--incorrect-color);
+    box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.35);
+}
+
+.translate-tap-track.is-done {
+    cursor: default;
+    border-color: var(--correct-color);
+    box-shadow: none;
+}
+
+.translate-tap-track.is-perfect {
+    animation: translate-glow 0.9s ease-out;
+}
+
+.translate-tap-ch {
+    display: inline-block;
+    color: var(--correct-color);
+    white-space: pre;
+}
+
+.translate-tap-ch.is-reveal {
+    color: var(--notice-color);
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25em;
+}
+
+.translate-tap-ch.is-pop {
+    animation: translate-pop 0.16s ease-out;
+}
+
+.translate-tap-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.25em;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    background: #63b3ed;
+    opacity: 0;
+}
+
+.translate-tap-track.is-focus .translate-tap-caret {
+    animation: translate-blink 1s steps(1) infinite;
+}
+
+.translate-tap-track.is-done .translate-tap-caret {
+    display: none;
+}
+
+.translate-tap-placeholder {
+    margin-left: 0.3rem;
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.translate-tap-track.is-focus .translate-tap-placeholder,
+.translate-tap-placeholder[hidden] {
+    display: none;
+}
+
+/* 真正接收鍵盤輸入的欄位：蓋在整個框上但看不見（手機點框才叫得出鍵盤） */
+.translate-tap-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    font-size: 16px;
+    color: transparent;
+    caret-color: transparent;
+    background: transparent;
+    border: none;
+    outline: none;
+    opacity: 0;
+    cursor: text;
+}
+
+.translate-tap-hint {
+    min-height: 1.5rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.translate-tap-hint.is-miss {
+    color: var(--incorrect-text);
+    font-weight: 600;
+}
+
+.translate-tap-hint.is-help {
+    color: var(--notice-color);
+    font-weight: 600;
+}
+
+.translate-tap-hint.is-the {
+    padding: 0.5rem 0.8rem;
+    font-weight: 600;
+    color: #bee3f8;
+    background: rgba(99, 179, 237, 0.15);
+    border-left: 4px solid #63b3ed;
+    border-radius: 0.5rem;
+}
+
+.translate-tap .handout-feedback:empty {
+    display: none;
+}
+
+@keyframes translate-pop {
+    from { transform: scale(1.7) translateY(-0.15em); filter: brightness(1.8); }
+    to { transform: scale(1) translateY(0); filter: none; }
+}
+
+@keyframes translate-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(3px); }
+}
+
+@keyframes translate-bump {
+    from { transform: scale(1.35); }
+    to { transform: scale(1); }
+}
+
+@keyframes translate-blink {
+    0%, 55% { opacity: 1; }
+    56%, 100% { opacity: 0; }
+}
+
+@keyframes translate-glow {
+    0% { box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.7); }
+    100% { box-shadow: 0 0 0 18px rgba(72, 187, 120, 0); }
+}
+
+@media (max-width: 768px) {
+    .translate-tap-track {
+        font-size: 1.3rem;
+        padding: 0.7rem 0.8rem;
+    }
+
+    .translate-combo-count {
+        font-size: 1.6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .translate-tap-ch.is-pop,
+    .translate-tap-track.is-miss,
+    .translate-tap-track.is-perfect,
+    .translate-combo.is-bump {
+        animation: none;
+    }
+}
