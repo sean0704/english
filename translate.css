@@ -278,31 +278,6 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 1rem;
-    min-height: 2.6rem;
-}
-
-.translate-combo {
-    display: flex;
-    align-items: baseline;
-    gap: 0.35rem;
-    flex-shrink: 0;
-    color: var(--notice-color);
-    font-weight: 700;
-    transform-origin: right center;
-}
-
-.translate-combo-count {
-    font-size: 2rem;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-}
-
-.translate-combo-label {
-    font-size: 0.9rem;
-}
-
-.translate-combo.is-bump {
-    animation: translate-bump 0.18s ease-out;
 }
 
 .translate-tap-track {
@@ -447,11 +422,6 @@
     80% { transform: translateX(3px); }
 }
 
-@keyframes translate-bump {
-    from { transform: scale(1.35); }
-    to { transform: scale(1); }
-}
-
 @keyframes translate-blink {
     0%, 55% { opacity: 1; }
     56%, 100% { opacity: 0; }
@@ -467,17 +437,12 @@
         font-size: 1.3rem;
         padding: 0.7rem 0.8rem;
     }
-
-    .translate-combo-count {
-        font-size: 1.6rem;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .translate-tap-ch.is-pop,
     .translate-tap-track.is-miss,
-    .translate-tap-track.is-perfect,
-    .translate-combo.is-bump {
+    .translate-tap-track.is-perfect {
         animation: none;
     }
 }

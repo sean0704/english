@@ -1,7 +1,7 @@
 // 翻譯特訓 — 把固定幾句中翻英練到一字不差。對外只有 window.TranslateMode = { start, stop, isBusy }
 // 題庫是獨立的 JSON（見 g8_1_unit5_translate.json）；批改沿用 trainer-grading.js 的 gradeSentence。
 // 流程：先看一遍句子與答案 → 默寫 → 結算與紙筆默寫。
-// 默寫有兩種：即時回饋（每打一個字母馬上判對錯，打錯會擋住，有音效與連擊）和考試模式（整句打完才批改）。
+// 默寫有兩種：即時回饋（每打一個字母馬上判對錯，打錯會擋住，有音效）和考試模式（整句打完才批改）。
 (function () {
     'use strict';
 
@@ -10,7 +10,6 @@
     const MISS_LOCK_MS = 300;       // 即時回饋：打錯後這段時間內連著按的「錯鍵」不重複算失誤（打對的鍵照收）
     const REVEAL_AFTER = 3;         // 即時回饋：同一個位置連錯這麼多次就補上正確字母
     const REQUEUE_MISSES = 3;       // 即時回饋：一句失誤這麼多次以上，最後再練一次
-    const COMBO_MARKS = [10, 25, 50, 100, 150, 200];   // 連擊到這些數字有特別音效
 
     let bridge = null;
     let root = null;
@@ -254,7 +253,7 @@
         facts.appendChild(h('li', '', `共 ${data.items.length} 句，都是小考會考的句子，大約 10 分鐘練完。`));
         facts.appendChild(h('li', '', '先把全部句子和答案看一遍、聽一遍，再開始默寫。'));
         facts.appendChild(h('li', '', '默寫：看中文，自己打出整句。每打一個字母馬上知道對不對，打錯會被擋住，要打對才能繼續。'));
-        facts.appendChild(h('li', '', `大小寫、空白、句點、問號都要打。連續打對會累積連擊 🔥；同一個位置連錯 ${REVEAL_AFTER} 次會幫你補上。`));
+        facts.appendChild(h('li', '', `大小寫、空白、句點、問號都要打。同一個位置連錯 ${REVEAL_AFTER} 次會幫你補上。`));
         facts.appendChild(h('li', '', `一句失誤 ${REQUEUE_MISSES} 次以上，最後會再練一次。`));
         facts.appendChild(h('li', '', `「考試模式」沒有即時提示，整句打完才批改（考試錯一個字扣 ${POINTS_PER_WORD} 分），考前用來檢驗自己。`));
         facts.appendChild(h('li', '', typeof best === 'number' ? `目前最佳紀錄：${best}% 的句子一次寫對` : '還沒有練習紀錄。'));
@@ -294,8 +293,7 @@
         session = {
             kind,
             mode: mode === 'exam' ? 'exam' : 'tap',
-            combo: 0,
-            maxCombo: 0,
+            streak: 0,          // 連續打對幾個字母：只用來讓音效越打越高，畫面上不顯示
             items,
             queue: items.slice(),
             total: items.length,
@@ -443,10 +441,9 @@
     }
 
     const sfx = {
-        hit: combo => tone(420 + Math.min(combo, 40) * 14, 0.07, { type: 'square', volume: 0.05 }),
+        hit: streak => tone(420 + Math.min(streak, 40) * 14, 0.07, { type: 'square', volume: 0.05 }),
         miss: () => tone(140, 0.16, { type: 'sawtooth', volume: 0.07, slideTo: 90 }),
         word: () => { tone(660, 0.09, { type: 'triangle', volume: 0.09 }); tone(990, 0.14, { type: 'triangle', volume: 0.09, delay: 0.08 }); },
-        tier: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.1, { type: 'square', volume: 0.06, delay: i * 0.06 })); },
         reveal: () => tone(330, 0.2, { type: 'triangle', volume: 0.07, slideTo: 260 }),
         win: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.18, { type: 'triangle', volume: 0.09, delay: i * 0.11 })); },
     };
@@ -494,8 +491,6 @@
         if (!state.firstTry) tags.appendChild(h('p', 'handout-again', '再練一次'));
         tags.appendChild(h('p', 'translate-label', item.label || ''));
         top.appendChild(tags);
-        const comboEl = h('div', 'translate-combo', null, { 'aria-live': 'off' });
-        top.appendChild(comboEl);
         card.appendChild(top);
         card.appendChild(h('p', 'handout-zh', item.zh));
 
@@ -538,15 +533,6 @@
             return { start, word: text.slice(start, end).replace(/[.?!,]/g, '') };
         }
 
-        function updateCombo(bump) {
-            comboEl.textContent = '';
-            if (session.combo >= 3) {
-                comboEl.appendChild(h('span', 'translate-combo-count', String(session.combo)));
-                comboEl.appendChild(h('span', 'translate-combo-label', '🔥 連擊'));
-                if (bump) restartClass(comboEl, 'is-bump');
-            }
-        }
-
         function setHint(text, kind) {
             hint.textContent = text || '';
             hint.className = `translate-tap-hint${kind ? ` is-${kind}` : ''}`;
@@ -556,19 +542,17 @@
             typed += ch;
             textEl.appendChild(h('span', `translate-tap-ch is-pop${revealed ? ' is-reveal' : ''}`, ch));
             placeholder.hidden = true;
+            track.classList.remove('is-miss');      // 打對了就把打錯時的紅框收掉
             missesHere = 0;
             if (revealed) {
-                session.combo = 0;
+                session.streak = 0;
                 sfx.reveal();
             } else {
-                session.combo++;
-                session.maxCombo = Math.max(session.maxCombo, session.combo);
+                session.streak++;
                 setHint('');
-                if (COMBO_MARKS.includes(session.combo)) sfx.tier();
-                else if (ch === ' ') sfx.word();
-                else sfx.hit(session.combo);
+                if (ch === ' ') sfx.word();
+                else sfx.hit(session.streak);
             }
-            updateCombo(!revealed);
             if (candidates.includes(typed)) complete();
         }
 
@@ -588,8 +572,7 @@
             misses++;
             missesHere++;
             lockedUntil = performance.now() + MISS_LOCK_MS;
-            session.combo = 0;
-            updateCombo(false);
+            session.streak = 0;
             sfx.miss();
             restartClass(track, 'is-miss');
             const label = expected === ' ' ? '空白' : (here.word || '標點');
@@ -683,7 +666,6 @@
         track.addEventListener('click', () => { if (!done) input.focus({ preventScroll: true }); });
         help.addEventListener('click', () => { if (!done) { reveal(''); if (!done) input.focus({ preventScroll: true }); } });
 
-        updateCombo(false);
         input.focus({ preventScroll: true });
         window.scrollTo(0, 0);
     }
@@ -924,7 +906,6 @@
         const tap = session.mode !== 'exam';
         card.appendChild(h('h3', 'handout-result-title', missed.length === 0 ? (tap ? '全部零失誤！' : '全部一次寫對！') : '全部寫完了，完成！'));
         card.appendChild(h('p', 'handout-result-score', `${tap ? '零失誤' : '一次寫對'} ${firstTry} / ${total} 句（${percent}%）`));
-        if (tap && session.maxCombo >= 3) card.appendChild(h('p', 'handout-result-score', `🔥 最高連擊 ${session.maxCombo}`));
         if (reward) {
             card.appendChild(h('p', 'handout-result-points', reward.points > 0
                 ? `🪙 獲得 ${reward.points} 點${reward.firstClear > 0 ? `（含第一次完成 +${reward.firstClear}）` : ''}`
