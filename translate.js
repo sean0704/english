@@ -1,6 +1,6 @@
 // 翻譯特訓 — 把固定幾句中翻英練到一字不差。對外只有 window.TranslateMode = { start, stop, isBusy }
 // 題庫是獨立的 JSON（見 g8_1_unit5_translate.json）；批改沿用 trainer-grading.js 的 gradeSentence。
-// 流程：第 1 關 重組（點字塊）→ 第 2 關 默寫（整句打字）→ 結算與紙筆默寫。
+// 流程：先看一遍句子與答案 → 默寫（整句打字，錯的最後再考）→ 結算與紙筆默寫。
 (function () {
     'use strict';
 
@@ -23,15 +23,6 @@
         if (text !== undefined && text !== null) el.textContent = text;
         if (attrs) Object.keys(attrs).forEach(key => el.setAttribute(key, attrs[key]));
         return el;
-    }
-
-    function shuffle(list) {
-        const copy = list.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
     }
 
     // ---------- 練習紀錄：{ items: { 題號: { s: 默寫次數, w: 待加強次數 } }, best: { 單元代號: 一次寫對率 } } ----------
@@ -149,8 +140,7 @@
         fill.style.width = `${Math.round((session.cleared / session.total) * 100)}%`;
         track.appendChild(fill);
         progress.appendChild(track);
-        const stageName = session.stage === 1 ? '第 1 關 重組' : '第 2 關 默寫';
-        progress.appendChild(h('span', 'handout-progress-text', `${stageName}　${session.cleared} / ${session.total}`));
+        progress.appendChild(h('span', 'handout-progress-text', `已寫對 ${session.cleared} / ${session.total}`));
         return progress;
     }
 
@@ -201,15 +191,15 @@
         const card = h('div', 'handout-card');
         const facts = h('ul', 'handout-facts');
         facts.appendChild(h('li', '', `共 ${data.items.length} 句，都是明天小考的句子，大約 10 分鐘練完。`));
-        facts.appendChild(h('li', '', '第 1 關 重組：看中文，點字塊排出英文句子（暖身，記住句子的樣子）。'));
-        facts.appendChild(h('li', '', '第 2 關 默寫：看中文，自己打出整句。大小寫、句點、問號都要對，跟考試一樣。'));
+        facts.appendChild(h('li', '', '先把全部句子和答案看一遍、聽一遍，再開始默寫。'));
+        facts.appendChild(h('li', '', '默寫：看中文，自己打出整句。大小寫、句點、問號都要對，跟考試一樣。'));
         facts.appendChild(h('li', '', `考試錯一個字扣 ${POINTS_PER_WORD} 分，所以寫錯的句子會在最後再考一次，全部寫對才算完成。`));
         facts.appendChild(h('li', '', typeof best === 'number' ? `目前最佳紀錄：一次寫對 ${best}%` : '還沒有練習紀錄。'));
         card.appendChild(facts);
 
         const actions = h('div', 'handout-actions');
         const begin = h('button', 'start-button', '開始練習', { type: 'button' });
-        begin.addEventListener('click', () => beginSession('full'));
+        begin.addEventListener('click', renderPreview);
         actions.appendChild(begin);
         if (weak.length > 0) {
             const review = h('button', 'start-button secondary', `只練錯過的 ${weak.length} 句`, { type: 'button' });
@@ -227,7 +217,7 @@
     }
 
     // ---------- 一輪練習 ----------
-    // kind：full（兩關都練，計點）、weak／retry（只默寫指定的句子，不計點）
+    // kind：full（全部默寫，計點）、weak／retry（只默寫指定的句子，不計點）
     function beginSession(kind, retryItems) {
         let items;
         if (kind === 'retry') items = retryItems.slice();
@@ -237,11 +227,10 @@
         session = {
             kind,
             items,
-            stage: kind === 'full' ? 1 : 2,
             queue: items.slice(),
             total: items.length,
             cleared: 0,
-            missed: [],          // 第 2 關沒有一次寫對的句子：{ item, reasons: [] }
+            missed: [],          // 沒有一次寫對的句子：{ item, reasons: [] }
             missedById: {},
             finished: false,
             current: null,
@@ -251,128 +240,41 @@
 
     function nextQuestion() {
         if (session.queue.length === 0) {
-            if (session.stage === 1) {
-                session.stage = 2;
-                session.queue = session.items.slice();
-                session.cleared = 0;
-                renderStageBreak();
-                return;
-            }
             finish();
             return;
         }
         const item = session.queue.shift();
         session.current = { item, phase: 'answer', firstTry: !session.missedById[item.id] };
-        if (session.stage === 1) renderReorder(); else renderWrite();
+        renderWrite();
     }
 
-    function renderStageBreak() {
+    // ---------- 開始前先看一遍：中文、答案、重點都列出來 ----------
+    function renderPreview() {
+        session = null;
         root.innerHTML = '';
-        const quit = h('button', 'quit-button', '離開', { type: 'button' });
-        quit.addEventListener('click', confirmQuit);
-        root.appendChild(header(quit));
-        const card = h('div', 'handout-card handout-result');
-        card.appendChild(h('p', 'handout-result-icon', '✍️'));
-        card.appendChild(h('h3', 'handout-result-title', '第 1 關完成！接下來是默寫'));
-        card.appendChild(h('p', 'handout-result-score', '這次沒有字塊了，看中文自己打出整句。'));
-        card.appendChild(h('p', 'handout-fineprint', '記得：句首大寫、路名大寫、句尾的句點或問號。'));
-        const actions = h('div', 'handout-actions');
-        const go = h('button', 'start-button', '開始第 2 關', { type: 'button' });
-        go.addEventListener('click', nextQuestion);
+        const back = h('button', 'quit-button', '回上一頁', { type: 'button' });
+        back.addEventListener('click', renderIntro);
+        root.appendChild(header(back));
+
+        const card = h('div', 'handout-card');
+        card.appendChild(h('p', 'handout-fineprint translate-paper-tip', '先把每一句看一遍，按 🔊 可以聽。注意大寫、句點和問號，準備好就開始默寫。'));
+        data.items.forEach(item => {
+            const row = h('div', 'handout-missed');
+            row.appendChild(h('p', 'handout-zh', `${item.label ? `${item.label}　` : ''}${item.zh}`));
+            row.appendChild(answerLine(item));
+            if (item.note) row.appendChild(h('p', 'handout-note', `📖 ${item.note}`));
+            card.appendChild(row);
+        });
+        const actions = h('div', 'handout-actions translate-paper-actions');
+        const go = h('button', 'start-button', '我看完了，開始默寫', { type: 'button' });
+        go.addEventListener('click', () => beginSession('full'));
         actions.appendChild(go);
         card.appendChild(actions);
         root.appendChild(card);
-        go.focus({ preventScroll: true });
         window.scrollTo(0, 0);
     }
 
-    // ---------- 第 1 關：重組 ----------
-    function renderReorder() {
-        const { item } = session.current;
-        const model = modelAnswer(item);
-        const words = model.split(' ');
-        let order = shuffle(words.map((word, index) => index));
-        if (words.length > 1 && order.every((value, index) => value === index)) order.reverse();
-        const picked = [];          // 已排上去的字塊（words 的索引）
-        let done = false;
-
-        root.innerHTML = '';
-        const quit = h('button', 'quit-button', '離開', { type: 'button' });
-        quit.addEventListener('click', confirmQuit);
-        root.appendChild(header(quit));
-        root.appendChild(progressBar());
-
-        const card = h('div', 'handout-card');
-        card.appendChild(h('p', 'translate-label', item.label || ''));
-        card.appendChild(h('p', 'handout-zh', item.zh));
-        const line = h('div', 'translate-line', null, { 'aria-label': '你排的句子' });
-        const pool = h('div', 'translate-pool', null, { 'aria-label': '可以選的字塊' });
-        const feedback = h('div', 'handout-feedback', null, { role: 'status', 'aria-live': 'polite' });
-        const actions = h('div', 'handout-actions');
-        const clear = h('button', 'start-button secondary handout-small', '清除重排', { type: 'button' });
-        actions.appendChild(clear);
-        card.appendChild(line);
-        card.appendChild(pool);
-        card.appendChild(feedback);
-        card.appendChild(actions);
-        root.appendChild(card);
-
-        function draw(wrongSlots) {
-            line.innerHTML = '';
-            pool.innerHTML = '';
-            if (picked.length === 0) line.appendChild(h('span', 'translate-placeholder', '點下面的字塊，照順序排出句子'));
-            picked.forEach((wordIndex, slot) => {
-                const chip = h('button', `translate-chip${wrongSlots && wrongSlots[slot] ? ' is-wrong' : ''}${done ? ' is-right' : ''}`, words[wordIndex], { type: 'button' });
-                chip.disabled = done;
-                chip.addEventListener('click', () => { picked.splice(slot, 1); feedback.className = 'handout-feedback'; feedback.innerHTML = ''; draw(); });
-                line.appendChild(chip);
-            });
-            order.filter(wordIndex => !picked.includes(wordIndex)).forEach(wordIndex => {
-                const chip = h('button', 'translate-chip', words[wordIndex], { type: 'button' });
-                chip.addEventListener('click', () => { picked.push(wordIndex); draw(); if (picked.length === words.length) check(); });
-                pool.appendChild(chip);
-            });
-        }
-
-        function check() {
-            const built = picked.map(wordIndex => words[wordIndex]).join(' ');
-            if (grading().gradeSentence(built, item.answers).verdict === 'ok') {
-                done = true;
-                draw();
-                feedback.className = 'handout-feedback is-right';
-                feedback.innerHTML = '';
-                feedback.appendChild(h('p', 'handout-verdict', '✅ 排對了！'));
-                feedback.appendChild(answerLine(item));
-                if (item.note) feedback.appendChild(h('p', 'handout-note', `📖 ${item.note}`));
-                speak(model);
-                session.cleared++;
-                root.querySelector('.handout-progress').replaceWith(progressBar());
-                actions.innerHTML = '';
-                const next = h('button', 'start-button', session.queue.length === 0 ? '進入第 2 關' : '下一句', { type: 'button' });
-                next.addEventListener('click', nextQuestion);
-                actions.appendChild(next);
-                next.focus({ preventScroll: true });
-                return;
-            }
-            const wrongSlots = picked.map((wordIndex, slot) => words[wordIndex] !== words[slot]);
-            draw(wrongSlots);
-            feedback.className = 'handout-feedback is-wrong';
-            feedback.innerHTML = '';
-            feedback.appendChild(h('p', 'handout-verdict', '順序不對，紅色的字塊位置要換。點一下字塊可以拿下來。'));
-        }
-
-        clear.addEventListener('click', () => {
-            if (done) return;
-            picked.length = 0;
-            feedback.className = 'handout-feedback';
-            feedback.innerHTML = '';
-            draw();
-        });
-        draw();
-        window.scrollTo(0, 0);
-    }
-
-    // ---------- 第 2 關：默寫 ----------
+    // ---------- 默寫 ----------
     function markMissed(item, reasons) {
         let entry = session.missedById[item.id];
         if (!entry) {

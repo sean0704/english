@@ -1940,9 +1940,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const TRANSLATE_REWARDS = { FIRST_CLEAR: 20, DAILY: 10 };
     const TRANSLATE_POINTS_INFO = [
         { heading: '🎁 只給一次' },
-        `每個單元第一次完成兩關 +${TRANSLATE_REWARDS.FIRST_CLEAR}。`,
+        `每個單元第一次完成默寫 +${TRANSLATE_REWARDS.FIRST_CLEAR}。`,
         { heading: '🔁 每天都有' },
-        `每個單元每天完成兩關 +${TRANSLATE_REWARDS.DAILY}，每天只算一次，重練不會再拿。`,
+        `每個單元每天完成默寫 +${TRANSLATE_REWARDS.DAILY}，每天只算一次，重練不會再拿。`,
         '「只練錯過的」和「紙筆默寫」不計點數。',
     ];
 

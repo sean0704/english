@@ -15,57 +15,7 @@
     margin-left: 0.4rem;
 }
 
-/* ---------- 第 1 關：字塊 ---------- */
-.translate-line,
-.translate-pool {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-}
-
-.translate-line {
-    min-height: 3.2rem;
-    padding: 0.6rem;
-    align-items: center;
-    border: 2px dashed var(--border-color);
-    border-radius: 0.7rem;
-}
-
-.translate-placeholder {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-}
-
-.translate-chip {
-    padding: 0.45rem 0.8rem;
-    font: inherit;
-    font-size: 1.15rem;
-    color: var(--text-color);
-    background: var(--bg-color);
-    border: 1px solid var(--header-color);
-    border-radius: 0.55rem;
-    cursor: pointer;
-    touch-action: manipulation;
-}
-
-.translate-chip:hover:not(:disabled) {
-    border-color: #63b3ed;
-}
-
-.translate-chip.is-wrong {
-    border-color: var(--incorrect-color);
-    background: rgba(229, 62, 62, 0.15);
-}
-
-.translate-chip.is-right {
-    border-color: var(--correct-color);
-    color: var(--correct-color);
-    cursor: default;
-    opacity: 1;
-}
-
-/* ---------- 第 2 關：整句輸入 ---------- */
+/* ---------- 整句輸入 ---------- */
 .translate-input {
     box-sizing: border-box;
     width: 100%;
