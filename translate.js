@@ -7,7 +7,7 @@
 
     const STORAGE_KEY = 'englishTranslate_v1';
     const POINTS_PER_WORD = 5;      // 老師的規則：錯一字扣 5 分
-    const MISS_LOCK_MS = 450;       // 即時回饋：打錯後這段時間內按的鍵不算（也不會被打進去）
+    const MISS_LOCK_MS = 300;       // 即時回饋：打錯後這段時間內連著按的「錯鍵」不重複算失誤（打對的鍵照收）
     const REVEAL_AFTER = 3;         // 即時回饋：同一個位置連錯這麼多次就補上正確字母
     const REQUEUE_MISSES = 3;       // 即時回饋：一句失誤這麼多次以上，最後再練一次
     const COMBO_MARKS = [10, 25, 50, 100, 150, 200];   // 連擊到這些數字有特別音效
@@ -316,7 +316,8 @@
         if (window.speechSynthesis) window.speechSynthesis.cancel();
         const item = session.queue.shift();
         session.current = { item, phase: 'answer', firstTry: !session.missedById[item.id] };
-        if (session.mode === 'exam') renderWrite(); else renderTap();
+        if (session.mode === 'exam') renderWrite();
+        else { warmAudio(); renderTap(); }
     }
 
     // ---------- 開始前先看一遍：照考卷題號分組，標出易錯片語與扣分點 ----------
@@ -433,6 +434,14 @@
             osc.stop(t0 + duration + 0.02);
         } catch (error) { /* 沒有音效不影響練習 */ }
     }
+    // 在按鈕點擊時先把音效準備好，第一個字母才不會慢半拍
+    function warmAudio() {
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (error) { /* 沒有音效不影響練習 */ }
+    }
+
     const sfx = {
         hit: combo => tone(420 + Math.min(combo, 40) * 14, 0.07, { type: 'square', volume: 0.05 }),
         miss: () => tone(140, 0.16, { type: 'sawtooth', volume: 0.07, slideTo: 90 }),
@@ -470,7 +479,7 @@
         let hitThe = false;         // 有沒有錯在 the
         let done = false;
         let composing = false;
-        let lockedUntil = 0;        // 打錯後短暫不收鍵，免得手停不下來、後面連按的字全被算成失誤
+        let lockedUntil = 0;        // 打錯後短暫不算錯鍵，免得手停不下來、後面連按的字全被算成失誤
         const wordMisses = {};      // { 單字: 錯的次數 }
 
         root.innerHTML = '';
@@ -610,8 +619,11 @@
         }
 
         function handle(ch) {
-            if (done || ch === '\n' || ch === '\r' || performance.now() < lockedUntil) return;
-            if (live().some(text => text[typed.length] === ch)) { accept(ch, false); return; }
+            if (done || ch === '\n' || ch === '\r') return;
+            // 打對的鍵永遠立刻收（剛打錯馬上改對也不會被吃掉）
+            if (live().some(text => text[typed.length] === ch)) { lockedUntil = 0; accept(ch, false); return; }
+            // 剛打錯後連著按下去的錯鍵不重複算失誤；一直按就一直延後，停手後才重新計算
+            if (performance.now() < lockedUntil) { lockedUntil = performance.now() + MISS_LOCK_MS; return; }
             // 多按的空白不算錯（句首、或剛打過空白）
             if (ch === ' ' && (typed === '' || typed.endsWith(' '))) return;
             miss(ch);
