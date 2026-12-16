@@ -196,6 +196,10 @@
 }
 
 @media (max-width: 768px) {
+    .translate-container .handout-header {
+        flex-wrap: wrap;
+    }
+
     .translate-pv-q {
         grid-template-columns: 2.1rem 1fr;
         gap: 0 0.7rem;

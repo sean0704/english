@@ -63,6 +63,38 @@
         return grading().expandTemplate(item.answers[0])[0];
     }
 
+    // 批改：在共用判分之上再檢查共用判分不管的標點（句子中間的句點、多打的符號、連字號），
+    // 因為考試是錯一個地方就扣分。回傳 { verdict, notes, best, diff }
+    function grade(value, item) {
+        const G = grading();
+        const result = G.gradeSentence(value, item.answers);
+        if (result.verdict === 'wrong') {
+            return { verdict: 'wrong', notes: [], best: result.best, diff: displayDiff(value, result.best) };
+        }
+        const notes = result.notes.slice();
+        const given = G.canonical(value);
+        const expected = G.canonical(result.best);
+        const inner = text => (text.replace(/[.?!]$/, '').match(/[.?!]/g) || []).length;
+        if (inner(given) < inner(expected)) notes.push('句子中間漏了句點（兩句之間要有句點）');
+        if (inner(given) > inner(expected)) notes.push('多打了句點或問號');
+        if (/[;:]/.test(given) && !/[;:]/.test(expected)) notes.push('標點不對（不需要分號或冒號）');
+        if (given.includes('-') && !expected.includes('-')) notes.push('不需要連字號（-），兩個字中間用空白');
+        return { verdict: notes.length === 0 ? 'ok' : 'careless', notes, best: result.best, diff: null };
+    }
+
+    // 給學生看的逐字對照：盡量保留他寫的樣子（It's 不要被展開成 It is）
+    function displayDiff(value, best) {
+        const G = grading();
+        const givenForms = [G.tokens(G.baseNormalize(value)), G.tokens(G.canonical(value))];
+        const answerForms = [G.tokens(G.baseNormalize(best)), G.tokens(G.canonical(best))];
+        let pick = null;
+        givenForms.forEach(given => answerForms.forEach(answer => {
+            const diff = G.tokenDiff(given, answer);
+            if (!pick || diff.distance < pick.distance) pick = diff;
+        }));
+        return pick.ops;
+    }
+
     function validate(json) {
         if (!json || !json.unit || !Array.isArray(json.items) || json.items.length === 0) return false;
         return json.items.every(item => item && item.id && typeof item.zh === 'string'
@@ -190,7 +222,7 @@
 
         const card = h('div', 'handout-card');
         const facts = h('ul', 'handout-facts');
-        facts.appendChild(h('li', '', `共 ${data.items.length} 句，都是明天小考的句子，大約 10 分鐘練完。`));
+        facts.appendChild(h('li', '', `共 ${data.items.length} 句，都是小考會考的句子，大約 10 分鐘練完。`));
         facts.appendChild(h('li', '', '先把全部句子和答案看一遍、聽一遍，再開始默寫。'));
         facts.appendChild(h('li', '', '默寫：看中文，自己打出整句。大小寫、句點、問號都要對，跟考試一樣。'));
         facts.appendChild(h('li', '', `考試錯一個字扣 ${POINTS_PER_WORD} 分，所以寫錯的句子會在最後再考一次，全部寫對才算完成。`));
@@ -210,7 +242,7 @@
         paper.addEventListener('click', renderPaper);
         actions.appendChild(paper);
         card.appendChild(actions);
-        card.appendChild(h('p', 'handout-fineprint', '「只練錯過的」和「紙筆默寫」不計點數。明天是手寫考試，練完記得拿紙寫一遍。'));
+        card.appendChild(h('p', 'handout-fineprint', '「只練錯過的」和「紙筆默寫」不計點數。考試是手寫，練完記得拿紙寫一遍。'));
         root.appendChild(card);
         begin.focus({ preventScroll: true });
         window.scrollTo(0, 0);
@@ -243,6 +275,7 @@
             finish();
             return;
         }
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
         const item = session.queue.shift();
         session.current = { item, phase: 'answer', firstTry: !session.missedById[item.id] };
         renderWrite();
@@ -273,7 +306,9 @@
     function speakAll() {
         const synth = window.speechSynthesis;
         if (!synth) return;
+        const wasSpeaking = synth.speaking || synth.pending;
         synth.cancel();
+        if (wasSpeaking) return;        // 正在唸的時候再按一次＝停止
         const voice = bridge.getPreferredVoice ? bridge.getPreferredVoice() : null;
         data.items.forEach(item => {
             const utterance = new SpeechSynthesisUtterance(modelAnswer(item));
@@ -288,7 +323,7 @@
         session = null;
         root.innerHTML = '';
         const tools = h('div', 'translate-pv-tools');
-        const all = h('button', 'quit-button', '🔊 全部唸一遍', { type: 'button' });
+        const all = h('button', 'quit-button', '🔊 全部唸一遍', { type: 'button', title: '再按一次可以停止' });
         all.addEventListener('click', speakAll);
         const back = h('button', 'quit-button', '回上一頁', { type: 'button' });
         back.addEventListener('click', () => { if (window.speechSynthesis) window.speechSynthesis.cancel(); renderIntro(); });
@@ -459,7 +494,7 @@
             if (state.phase === 'done') { nextQuestion(); return; }
             const value = input.value.trim();
             if (!value) { input.focus({ preventScroll: true }); return; }
-            const result = grading().gradeSentence(value, item.answers);
+            const result = grade(value, item);
 
             if (state.phase === 'copy') {
                 if (result.verdict === 'ok') {
@@ -565,7 +600,7 @@
         } else {
             card.appendChild(h('p', 'handout-result-points', '加強練習不計點數。'));
         }
-        card.appendChild(h('p', 'handout-fineprint', '明天是手寫考試：現在拿一張紙，用「紙筆默寫」把每一句寫一遍，最有效！'));
+        card.appendChild(h('p', 'handout-fineprint', '考試是手寫：現在拿一張紙，用「紙筆默寫」把每一句寫一遍，最有效！'));
 
         const actions = h('div', 'handout-actions');
         const paper = h('button', 'start-button', '📝 紙筆默寫', { type: 'button' });
