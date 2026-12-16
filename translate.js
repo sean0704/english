@@ -248,29 +248,84 @@
         renderWrite();
     }
 
-    // ---------- 開始前先看一遍：中文、答案、重點都列出來 ----------
+    // ---------- 開始前先看一遍：照考卷題號分組，標出易錯片語與扣分點 ----------
+    // 把標準答案裡的易錯片語（item.keys）包成橘色
+    function markedSentence(item) {
+        const text = modelAnswer(item);
+        const line = h('p', 'translate-pv-en');
+        const keys = Array.isArray(item.keys) ? item.keys.filter(Boolean) : [];
+        let rest = text;
+        while (rest) {
+            let hit = null;
+            keys.forEach(key => {
+                const match = new RegExp(`(^|[^A-Za-z])(${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![A-Za-z])`).exec(rest);
+                if (match && (!hit || match.index + match[1].length < hit.index)) hit = { index: match.index + match[1].length, key };
+            });
+            if (!hit) { line.appendChild(document.createTextNode(rest)); break; }
+            if (hit.index > 0) line.appendChild(document.createTextNode(rest.slice(0, hit.index)));
+            line.appendChild(h('span', 'translate-key', hit.key));
+            rest = rest.slice(hit.index + hit.key.length);
+        }
+        line.appendChild(speakButton(text));
+        return line;
+    }
+
+    function speakAll() {
+        const synth = window.speechSynthesis;
+        if (!synth) return;
+        synth.cancel();
+        const voice = bridge.getPreferredVoice ? bridge.getPreferredVoice() : null;
+        data.items.forEach(item => {
+            const utterance = new SpeechSynthesisUtterance(modelAnswer(item));
+            if (voice) utterance.voice = voice;
+            utterance.lang = voice ? voice.lang : 'en-US';
+            utterance.rate = 0.85;
+            synth.speak(utterance);
+        });
+    }
+
     function renderPreview() {
         session = null;
         root.innerHTML = '';
+        const tools = h('div', 'translate-pv-tools');
+        const all = h('button', 'quit-button', '🔊 全部唸一遍', { type: 'button' });
+        all.addEventListener('click', speakAll);
         const back = h('button', 'quit-button', '回上一頁', { type: 'button' });
-        back.addEventListener('click', renderIntro);
-        root.appendChild(header(back));
+        back.addEventListener('click', () => { if (window.speechSynthesis) window.speechSynthesis.cancel(); renderIntro(); });
+        tools.appendChild(all);
+        tools.appendChild(back);
+        root.appendChild(header(tools));
+        root.appendChild(h('p', 'translate-pv-lead', '橘色是最容易錯的片語，紅色小標是扣分點。看完按最下面的按鈕開始默寫。'));
 
-        const card = h('div', 'handout-card');
-        card.appendChild(h('p', 'handout-fineprint translate-paper-tip', '先把每一句看一遍，按 🔊 可以聽。注意大寫、句點和問號，準備好就開始默寫。'));
+        // 同一個題號的句子放在同一張卡
+        const groups = [];
         data.items.forEach(item => {
-            const row = h('div', 'handout-missed');
-            row.appendChild(h('p', 'handout-zh', `${item.label ? `${item.label}　` : ''}${item.zh}`));
-            row.appendChild(answerLine(item));
-            if (item.note) row.appendChild(h('p', 'handout-note', `📖 ${item.note}`));
-            card.appendChild(row);
+            const no = item.no || '';
+            let group = groups.find(entry => entry.no === no);
+            if (!group) { group = { no, items: [] }; groups.push(group); }
+            group.items.push(item);
         });
-        const actions = h('div', 'handout-actions translate-paper-actions');
+        groups.forEach(group => {
+            const card = h('section', 'translate-pv-q');
+            const isNumber = /^\d+$/.test(group.no);
+            card.appendChild(h('div', `translate-pv-no${isNumber ? '' : ' is-extra'}`, group.no, { 'aria-label': isNumber ? `第 ${group.no} 題` : group.no }));
+            const body = h('div', 'translate-pv-body');
+            group.items.forEach(item => {
+                const row = h('div', 'translate-pv-s');
+                row.appendChild(h('p', 'translate-pv-zh', item.zh));
+                row.appendChild(markedSentence(item));
+                if (item.tip) row.appendChild(h('span', 'translate-pv-tip', `⚠️ ${item.tip}`));
+                body.appendChild(row);
+            });
+            card.appendChild(body);
+            root.appendChild(card);
+        });
+
+        const bar = h('div', 'translate-pv-go');
         const go = h('button', 'start-button', '我看完了，開始默寫', { type: 'button' });
-        go.addEventListener('click', () => beginSession('full'));
-        actions.appendChild(go);
-        card.appendChild(actions);
-        root.appendChild(card);
+        go.addEventListener('click', () => { if (window.speechSynthesis) window.speechSynthesis.cancel(); beginSession('full'); });
+        bar.appendChild(go);
+        root.appendChild(bar);
         window.scrollTo(0, 0);
     }
 

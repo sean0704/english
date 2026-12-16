@@ -97,3 +97,122 @@
 .translate-model[hidden] {
     display: none;
 }
+
+/* ---------- 先看一遍：考卷式分組 ---------- */
+.translate-pv-tools {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+}
+
+.translate-pv-lead {
+    margin: 0 0 0.8rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.translate-pv-q {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0 1rem;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+    background: var(--container-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.9rem;
+}
+
+.translate-pv-no {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a202c;
+    background: var(--header-color);
+    border-radius: 50%;
+}
+
+.translate-pv-no.is-extra {
+    font-size: 0.8rem;
+    background: var(--notice-color);
+}
+
+.translate-pv-body {
+    min-width: 0;
+}
+
+.translate-pv-s + .translate-pv-s {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.translate-pv-zh {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--header-color);
+}
+
+.translate-pv-en {
+    margin: 0.15rem 0 0;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.translate-key {
+    font-weight: 700;
+    color: var(--notice-color);
+}
+
+.translate-pv-tip {
+    display: inline-block;
+    margin-top: 0.3rem;
+    padding: 0.05rem 0.55rem;
+    font-size: 0.8rem;
+    color: var(--incorrect-text);
+    border: 1px solid rgba(252, 129, 129, 0.45);
+    border-radius: 999px;
+}
+
+/* 開始按鈕固定在畫面底部，不必捲到最下面 */
+.translate-pv-go {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    padding: 1.4rem 0 0.9rem;
+    background: linear-gradient(transparent, var(--bg-color) 40%);
+}
+
+.handout-container .translate-pv-go .start-button {
+    flex: 0 0 auto;
+    padding: 0.8rem 2.4rem;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .translate-pv-q {
+        grid-template-columns: 2.1rem 1fr;
+        gap: 0 0.7rem;
+        padding: 0.9rem;
+    }
+
+    .translate-pv-no {
+        width: 2.1rem;
+        height: 2.1rem;
+        font-size: 1rem;
+    }
+
+    .translate-pv-no.is-extra {
+        font-size: 0.68rem;
+    }
+
+    .translate-pv-en {
+        font-size: 1.15rem;
+    }
+}
