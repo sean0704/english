@@ -8,6 +8,7 @@
     const STORAGE_KEY = 'englishTranslate_v1';
     const POINTS_PER_WORD = 5;      // 老師的規則：錯一字扣 5 分
     const MISS_LOCK_MS = 300;       // 即時回饋：打錯後這段時間內連著按的「錯鍵」不重複算失誤（打對的鍵照收）
+    const NEXT_GUARD_MS = 400;      // 即時回饋：剛打完一句的這段時間內按「下一句」不算（避免手滑跳過結果）
     const REVEAL_AFTER = 3;         // 即時回饋：同一個位置連錯這麼多次就補上正確字母
     const REQUEUE_MISSES = 3;       // 即時回饋：一句失誤這麼多次以上，最後再練一次
 
@@ -590,7 +591,9 @@
 
             let message = `✗ 不是「${ch === ' ' ? '空白' : ch}」`;
             let kind = 'miss';
-            if (atWordStart && here.word.toLowerCase() === 'the') {
+            if (ch !== expected && ch.toLowerCase() === expected.toLowerCase()) {
+                message = expected === expected.toUpperCase() ? `✗ 這個字母要大寫（按住 Shift 再打 ${ch.toLowerCase()}）` : '✗ 這個字母要小寫';
+            } else if (atWordStart && here.word.toLowerCase() === 'the') {
                 hitThe = true;
                 message = `📌 這裡要加 the！${item.the || ''}`;
                 kind = 'the';
@@ -598,8 +601,6 @@
                 hitThe = true;
                 message = `📌 想打 the 嗎？${item.the}`;
                 kind = 'the';
-            } else if (ch !== expected && ch.toLowerCase() === expected.toLowerCase()) {
-                message = expected === expected.toUpperCase() ? `✗ 這個字母要大寫（按住 Shift 再打 ${ch.toLowerCase()}）` : '✗ 這個字母要小寫';
             } else if (expected === ' ') {
                 message = '✗ 這個字已經打完了，先按空白鍵';
             } else if (ch === ' ') {
@@ -642,9 +643,10 @@
             setHint('');
             help.remove();
             feedback.className = `handout-feedback ${again ? 'is-wrong' : 'is-right'}`;
+            const slips = [misses > 0 ? `失誤 ${misses} 次` : '', reveals > 0 ? `補了 ${reveals} 個字母` : ''].filter(Boolean).join('、');
             feedback.appendChild(h('p', 'handout-verdict', perfect ? '🎯 Perfect！零失誤'
-                : again ? `打完了！不過失誤 ${misses} 次${reveals > 0 ? `、補了 ${reveals} 個字母` : ''}，等一下再練一次這句。`
-                    : `✅ 完成！失誤 ${misses} 次`));
+                : again ? `打完了！不過${slips}，等一下再練一次這句。`
+                    : `✅ 完成！${slips}`));
             // 顯示他自己打出來的寫法（例如 It's），不換成另一種算對的寫法
             const line = h('p', 'handout-full translate-model');
             appendMarkingThe(line, typed);
@@ -657,18 +659,30 @@
             setTimeout(() => { if (session && session.current === state) speak(typed); }, perfect ? 650 : 250);
 
             const next = h('button', 'start-button', session.queue.length === 0 ? '看結果' : '下一句', { type: 'button' });
-            next.addEventListener('click', nextQuestion);
+            const finishedAt = performance.now();
+            next.addEventListener('click', () => { if (performance.now() - finishedAt >= NEXT_GUARD_MS) nextQuestion(); });
             actions.appendChild(next);
             next.focus({ preventScroll: true });
         }
 
-        input.addEventListener('compositionstart', () => { composing = true; setHint('請切換成英文輸入法再打', 'miss'); });
-        input.addEventListener('compositionend', () => { composing = false; input.value = ''; });
+        // 有些鍵盤（Android）打英文也會先「組字」，這時欄位內容會一直累加，所以只處理新增的字元；
+        // 組字結束或沒有在組字時才清空欄位。
+        let seen = '';
+        const clean = value => value.normalize('NFKC').replace(/[‘’ʼ`´＇]/g, "'");
+        input.addEventListener('compositionstart', () => { composing = true; });
+        input.addEventListener('compositionend', () => { composing = false; input.value = ''; seen = ''; });
         input.addEventListener('input', event => {
-            if (composing || event.isComposing) return;
-            const value = input.value.normalize('NFKC').replace(/[‘’ʼ`´＇]/g, "'");
-            input.value = '';
-            for (const ch of value) handle(ch);
+            const value = clean(input.value);
+            let added = '';
+            if (value.startsWith(seen)) added = value.slice(seen.length);
+            else if (value.length > seen.length) added = value.slice(-1);      // 鍵盤改寫了前面的內容：只看最後一個字
+            seen = value;
+            if (!composing && !event.isComposing) { input.value = ''; seen = ''; }
+            for (const ch of added) {
+                // 注音等非英文字元：不算失誤，提醒切換輸入法
+                if (/[^\x20-\x7e]/.test(ch)) { if (!done) setHint('請切換成英文輸入法再打', 'miss'); continue; }
+                handle(ch);
+            }
         });
         input.addEventListener('paste', event => event.preventDefault());
         input.addEventListener('focus', () => track.classList.add('is-focus'));
