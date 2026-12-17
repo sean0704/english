@@ -1,4 +1,4 @@
-// 翻譯特訓 — 把固定幾句中翻英練到一字不差。對外只有 window.TranslateMode = { start, stop, isBusy }
+// 講義翻譯 — 把固定幾句中翻英練到一字不差。對外只有 window.TranslateMode = { start, stop, isBusy }
 // 題庫是獨立的 JSON（見 g8_1_unit5_translate.json）；批改沿用 trainer-grading.js 的 gradeSentence。
 // 流程：先看一遍句子與答案 → 默寫 → 結算與紙筆默寫。
 // 默寫有兩種：即時回饋（每打一個字母馬上判對錯，打錯會擋住，有音效）和考試模式（整句打完才批改）。

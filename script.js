@@ -151,8 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: '八上 Unit 6 講義 ①（單字 1–23）', short: 'U6 講義 ①', path: 'handout:u6:1', file: 'g8_1_unit6_handout.json', group: '1', type: 'handout' },
         { name: '八上 Unit 6 講義 ②（單字 24–45）', short: 'U6 講義 ②', path: 'handout:u6:2', file: 'g8_1_unit6_handout.json', group: '2', type: 'handout' },
         { name: '八上 Unit 6 講義 全部混合', short: 'U6 全部混合', path: 'handout:u6:all', file: 'g8_1_unit6_handout.json', group: 'all', type: 'handout' },
-        { name: '八上 Unit 5 指路中翻英（講義 p.68）', short: 'U5 指路翻譯', path: 'translate:u5:p68', file: 'g8_1_unit5_translate.json', type: 'translate' },
-        { name: '八上 Unit 6 未來式翻譯（講義 p.85）', short: 'U6 未來式翻譯', path: 'translate:u6:p85', file: 'g8_1_unit6_translate.json', type: 'translate' },
+        { name: '八上 Unit 5 講義（p.68）', short: 'U5 講義 p.68', path: 'translate:u5:p68', file: 'g8_1_unit5_translate.json', type: 'translate' },
+        { name: '八上 Unit 6 講義（p.85）', short: 'U6 講義 p.85', path: 'translate:u6:p85', file: 'g8_1_unit6_translate.json', type: 'translate' },
         // 英打練習的關卡（題目在 typing.js，path 只是關卡代號）
         { name: '第 1 關　基本鍵位（ASDF JKL;）', path: 'typing:home', type: 'typing' },
         { name: '第 2 關　上排鍵（QWERTY）', path: 'typing:top', type: 'typing' },
@@ -1877,7 +1877,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 首頁「如何獲得點數？」區塊：依目前選擇的模式列出對應的得點方式
-    const MODE_LABELS = { spelling: '單字拼寫', trainer: '段考特訓', typing: '英打練習', handout: '講義填空', translate: '翻譯特訓' };
+    const MODE_LABELS = { spelling: '單字拼寫', trainer: '段考特訓', typing: '英打練習', handout: '講義填空', translate: '講義翻譯' };
 
     function getUnitPointsInfoTexts() {
         const roundText = Object.entries(ROUND_REWARDS)
@@ -1937,7 +1937,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `每個單元每天完成 +${HANDOUT_REWARDS.DAILY}（講義 ①、②、全部混合各算一次），每天只算一次，重練不會再拿。`,
     ];
 
-    // 翻譯特訓的點數（規則在 translate.js 的 grantRewards）
+    // 講義翻譯的點數（規則在 translate.js 的 grantRewards）
     const TRANSLATE_REWARDS = { FIRST_CLEAR: 20, DAILY: 10 };
     const TRANSLATE_POINTS_INFO = [
         { heading: '🎁 只給一次' },
@@ -1958,7 +1958,7 @@ document.addEventListener('DOMContentLoaded', () => {
             '段考特訓：模擬段考及格、訂正錯題、練完文法點，都有點數。',
             '英打練習：打字打怪闖關，過關和打得準都有點數。',
             '講義填空：練老師講義的例句，完成一組就有點數。',
-            '翻譯特訓：把小考的中翻英句子練到一字不差，完成就有點數。',
+            '講義翻譯：把小考的中翻英句子練到一字不差，完成就有點數。',
             '👆 點一下上面的練習模式，看看怎麼拿點數！',
         ];
     }
@@ -2390,10 +2390,10 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // 翻譯特訓：題目與畫面都在 translate.js
+        // 講義翻譯：題目與畫面都在 translate.js
         if (mode === 'translate') {
             if (!window.TranslateMode || !translateContainer) {
-                showDialog({ title: '載入失敗', message: '翻譯特訓的程式沒有載入成功，請重新整理頁面再試一次。' });
+                showDialog({ title: '載入失敗', message: '講義翻譯的程式沒有載入成功，請重新整理頁面再試一次。' });
                 return;
             }
             saveSelection();
@@ -2635,7 +2635,7 @@ document.addEventListener('DOMContentLoaded', () => {
         exit: () => showStartScreen(),
     };
 
-    // --- 翻譯特訓的接點：translate.js 透過這組函式使用共用工具與點數 ---
+    // --- 講義翻譯的接點：translate.js 透過這組函式使用共用工具與點數 ---
     const translateBridge = {
         showDialog, getLocalDateString, readStorage, writeStorage,
         fetchJson: url => fetchJsonWithTimeout(url, { cache: 'no-cache' }, LOAD_TIMEOUT_MS),
@@ -2650,7 +2650,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         grantPoints(points, label) {
             if (!(points > 0)) return;
-            grantPoints(points, `翻譯特訓：${label}`, { title: '翻譯特訓', label });
+            grantPoints(points, `講義翻譯：${label}`, { title: '講義翻譯', label });
             saveProgress();
             updateTotalPointsDisplay();
         },
