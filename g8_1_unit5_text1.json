@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "unit": {
+    "title": "八上 Unit 5 課文 (5-1)",
+    "subtitle": "對話 1 的 9 句重點句（課本 p.229）",
+    "rules": [
+      {"title": "怎麼去？交通方式的說法", "items": [
+        "take＋the＋交通工具：take the train、take the Tube（中間要有 the）。",
+        "by＋交通工具：go by metro（by 和 metro 中間不加 the、也不加 a）。",
+        "get off at＋站名＝在…下車。half an hour ago（半小時前）是過去的事，所以 get 要變成過去式 got。",
+        "問怎麼去：How do we go to／get to＋地點？用 How 開頭，句尾是問號。",
+        "across from＝在…對面；at the corner of A and B＝在 A 和 B 的轉角。"
+      ]}
+    ]
+  },
+  "items": [
+    {"id": "u5c1-1", "no": "1", "label": "第 1 句（Yuki）", "zh": "爸，我們要怎麼去我們的飯店？",
+     "answers": ["How do we go to our hotel, Dad?"],
+     "keys": ["How do we go to"],
+     "tip": "Dad 前面要逗號，D 大寫；句尾是問號",
+     "note": "How do we go to＋地點？＝我們要怎麼去…？叫人的稱呼（Dad）放句尾時，前面要加逗號，而且 D 要大寫。"},
+    {"id": "u5c1-2", "no": "2", "label": "第 2 句（Dad）", "zh": "我們可以坐火車或是 the Tube。",
+     "answers": ["We can take the train or the Tube."],
+     "keys": ["take the train"],
+     "tip": "Tube 的 T 要大寫",
+     "note": "take＋the＋交通工具＝搭乘…。can 後面接原形動詞 take。the Tube 是倫敦地鐵的名字，T 要大寫。"},
+    {"id": "u5c1-3", "no": "3", "label": "第 3 句（Mom）", "zh": "我們坐捷運去吧，因為我們的飯店離 Green Park Station 很近。",
+     "answers": ["Let's go by metro because our hotel is near Green Park Station."],
+     "keys": ["by metro", "near"],
+     "tip": "Let's 有撇號；because 前面不加逗號",
+     "note": "Let's＋原形動詞＝我們…吧。by＋交通工具（by metro）。near＋地點＝離…很近，near 後面不用加 to。站名三個字都大寫。"},
+    {"id": "u5c1-4", "no": "4", "label": "第 4 句（Yuki）", "zh": "媽，我們半小時前就在 Green Park Station 下車了。現在我們又回到 Piccadilly Road 了。",
+     "answers": ["Mom, we got off at Green Park Station half an hour ago. Now, we are back on Piccadilly Road again."],
+     "keys": ["got off at", "half an hour ago", "back on"],
+     "tip": "got 是過去式；an hour 用 an；Mom、Now 後面都有逗號",
+     "note": "get off at＋站名＝在…下車，ago 是過去的事，所以用 got。hour 的 h 不發音，所以是 an hour。be back on＋路名＝回到…路上。Piccadilly 的拼法：Pic-ca-dil-ly（兩個 c、兩個 l）。"},
+    {"id": "u5c1-5", "no": "5", "label": "第 5 句（Yuki）", "zh": "不好意思。請問我們要如何到 the May Fair Hotel？",
+     "answers": ["Excuse me. How do we get to the May Fair Hotel?"],
+     "keys": ["Excuse me.", "get to"],
+     "tip": "Excuse me. 後面是句點；May Fair Hotel 三個字都大寫",
+     "note": "Excuse me. 是獨立一句，後面要句點。How do we get to＋地點？＝我們要怎麼到…？Excuse 的拼法：Ex-cuse。"},
+    {"id": "u5c1-6", "no": "6", "label": "第 6 句（Man）", "zh": "直走，然後在 Berkeley Street 左轉。",
+     "answers": ["Go straight and turn left on Berkeley Street."],
+     "keys": ["Go straight", "turn left on"],
+     "tip": "straight 拼法：str-aigh-t；路名用 on",
+     "note": "Go straight＝直走；turn left on＋路名＝在…路左轉（路名用 on）。Berkeley 的拼法：Ber-ke-ley。"},
+    {"id": "u5c1-7", "no": "7", "label": "第 7 句（Man）", "zh": "沿著那條街走兩個街區。",
+     "answers": ["Go along the street for two blocks."],
+     "keys": ["Go along", "for two blocks"],
+     "tip": "blocks 要加 s",
+     "note": "go along＋路＝沿著…走；for＋距離（for two blocks）＝走兩個街區。two 後面的 block 要加 s。"},
+    {"id": "u5c1-8", "no": "8", "label": "第 8 句（Man）", "zh": "接著在 Stratton Street 和 Berkeley Street 的轉角再左轉。",
+     "answers": ["Then turn left at the corner of Stratton Street and Berkeley Street."],
+     "keys": ["at the corner of"],
+     "tip": "轉角用 at；路名每個字都大寫",
+     "note": "turn left at the corner of A and B＝在 A 和 B 的轉角左轉。在「轉角」轉彎用 at，在「路名」轉彎才用 on。Stratton 的拼法：Strat-ton（中間是兩個 t）。"},
+    {"id": "u5c1-9", "no": "9", "label": "第 9 句（Man）", "zh": "飯店就在一家超市對面。",
+     "answers": ["The hotel is across from a supermarket."],
+     "keys": ["across from"],
+     "tip": "across from 是兩個字；supermarket 是一個字",
+     "note": "across from＝在…對面（across 只有一個 c、兩個 s）。supermarket 要連在一起寫。"}
+  ]
+}

@@ -152,6 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: '八上 Unit 6 講義 ②（單字 24–45）', short: 'U6 講義 ②', path: 'handout:u6:2', file: 'g8_1_unit6_handout.json', group: '2', type: 'handout' },
         { name: '八上 Unit 6 講義 全部混合', short: 'U6 全部混合', path: 'handout:u6:all', file: 'g8_1_unit6_handout.json', group: 'all', type: 'handout' },
         { name: '八上 Unit 5 講義（p.68）', short: 'U5 講義 p.68', path: 'translate:u5:p68', file: 'g8_1_unit5_translate.json', type: 'translate' },
+        { name: '八上 Unit 5 課文 (5-1)', short: 'U5 課文 5-1', path: 'translate:u5:text1', file: 'g8_1_unit5_text1.json', type: 'translate' },
         { name: '八上 Unit 6 講義（p.85）', short: 'U6 講義 p.85', path: 'translate:u6:p85', file: 'g8_1_unit6_translate.json', type: 'translate' },
         // 英打練習的關卡（題目在 typing.js，path 只是關卡代號）
         { name: '第 1 關　基本鍵位（ASDF JKL;）', path: 'typing:home', type: 'typing' },
