@@ -9,7 +9,7 @@
     const MISS_LOCK_MS = 300;       // 即時回饋：打錯後這段時間內連著按的「錯鍵」不重複算失誤（打對的鍵照收）
     const NEXT_GUARD_MS = 400;      // 即時回饋：剛打完一句的這段時間內按「下一句」不算（避免手滑跳過結果）
     const REVEAL_AFTER = 3;         // 即時回饋：同一個位置連錯這麼多次就補上正確字母
-    const REQUEUE_MISSES = 3;       // 即時回饋：一句計入的失誤這麼多次以上算錯題，馬上再練一次（大小寫、空白、標點的失誤不計入）
+    const CHANCES = 5;              // 即時回饋：一句有這麼多次機會，失誤和補字母各用掉 1 次；用完就算錯題，馬上再練一次（大小寫、空白、標點的失誤不計入）
 
     let bridge = null;
     let root = null;
@@ -204,7 +204,7 @@
         facts.appendChild(h('li', '', '默寫：看中文，自己打出整句。每打一個字母馬上知道對不對，打錯會被擋住，要打對才能繼續。'));
         facts.appendChild(h('li', '', `大小寫、空白、句點、問號都要打。同一個位置連錯 ${REVEAL_AFTER} 次會幫你補上。`));
         facts.appendChild(h('li', '', '大小寫、空白、標點打錯會被擋住，但不算失誤。'));
-        facts.appendChild(h('li', '', `一句失誤 ${REQUEUE_MISSES} 次以上或補過字母，算錯題，要馬上再練一次，練到過關。`));
+        facts.appendChild(h('li', '', `每一句有 ${CHANCES} 次機會，打錯字母或補一個字母都會用掉 1 次；用完就算錯題，要馬上再練一次，練到過關。`));
         facts.appendChild(h('li', '', typeof best === 'number' ? `目前最佳紀錄：${best}% 的句子一次寫對` : '還沒有練習紀錄。'));
         card.appendChild(facts);
 
@@ -464,14 +464,13 @@
             el.appendChild(h('span', 'translate-status-label', label));
             return el;
         };
-        const missChip = chip('is-miss', '失誤');
-        const missDots = dots(REQUEUE_MISSES);
+        const missChip = chip('is-miss', '已用機會');
+        const missDots = dots(CHANCES);
         missDots.forEach(dot => missChip.appendChild(dot));
-        const missCount = h('span', 'translate-status-num', `0 / ${REQUEUE_MISSES}`);
+        const missCount = h('span', 'translate-status-num', `0 / ${CHANCES}`);
         missChip.appendChild(missCount);
-        const revealChip = chip('is-reveal', '💡 補字母');
-        const revealCount = h('span', 'translate-status-num', '0');
-        revealChip.appendChild(revealCount);
+        const missDetail = h('span', 'translate-status-detail', '（失誤 0、補字母 0）');
+        missChip.appendChild(missDetail);
         const freeChip = chip('is-free', '大小寫・空白・標點');
         const freeCount = h('span', 'translate-status-num', '0（不算失誤）');
         freeChip.appendChild(freeCount);
@@ -480,30 +479,30 @@
         hereDots.forEach(dot => hereChip.appendChild(dot));
         hereChip.appendChild(h('span', 'translate-status-num', `滿 ${REVEAL_AFTER} 次自動補`));
         const verdict = h('div', 'translate-status-verdict');
-        [missChip, revealChip, freeChip, hereChip, verdict].forEach(el => status.appendChild(el));
+        [missChip, freeChip, hereChip, verdict].forEach(el => status.appendChild(el));
         card.appendChild(status);
-        card.appendChild(h('p', 'translate-status-rule', `失誤滿 ${REQUEUE_MISSES} 次或補過字母 → 這句馬上再練一次。大小寫、空白、標點打錯會被擋住，但不算失誤。`));
+        card.appendChild(h('p', 'translate-status-rule', `每句 ${CHANCES} 次機會：打錯字母、補一個字母各用掉 1 次，用完 → 這句馬上再練一次。大小寫、空白、標點打錯會被擋住，但不用掉機會。`));
 
-        const shown = { counted: 0, reveals: 0, free: 0 };
+        const shown = { used: 0, free: 0 };
+        const usedChances = () => counted + countedReveals;
         function updateStatus() {
             const free = misses - counted;
-            const again = counted >= REQUEUE_MISSES || countedReveals > 0;
-            missDots.forEach((dot, index) => dot.classList.toggle('is-on', index < counted));
-            missCount.textContent = `${counted} / ${REQUEUE_MISSES}`;
-            missChip.classList.toggle('is-bad', counted >= REQUEUE_MISSES);
-            revealCount.textContent = String(countedReveals);
-            revealChip.classList.toggle('is-bad', countedReveals > 0);
+            const used = usedChances();
+            const again = used >= CHANCES;
+            missDots.forEach((dot, index) => dot.classList.toggle('is-on', index < used));
+            missCount.textContent = `${used} / ${CHANCES}`;
+            missDetail.textContent = `（失誤 ${counted}、補字母 ${countedReveals}）`;
+            missChip.classList.toggle('is-bad', again);
             freeCount.textContent = `${free}（不算失誤）`;
             hereDots.forEach((dot, index) => dot.classList.toggle('is-on', index < missesHere));
             hereChip.classList.toggle('is-active', missesHere > 0);
-            const near = !again && counted === REQUEUE_MISSES - 1;
-            verdict.textContent = again ? '🔁 這句要再練一次' : near ? '⚠️ 再失誤 1 次就要再練' : '✅ 目前過關';
+            const near = used === CHANCES - 1;
+            verdict.textContent = again ? '🔁 這句要再練一次' : near ? '⚠️ 只剩 1 次機會' : '✅ 目前過關';
             verdict.className = `translate-status-verdict ${again ? 'is-again' : near ? 'is-near' : 'is-pass'}`;
             // 數字有變的那一格跳一下，眼睛才會注意到
-            if (counted !== shown.counted) restartClass(missChip, 'is-bump');
-            if (countedReveals !== shown.reveals) restartClass(revealChip, 'is-bump');
+            if (used !== shown.used) restartClass(missChip, 'is-bump');
             if (free !== shown.free) restartClass(freeChip, 'is-bump');
-            shown.counted = counted; shown.reveals = countedReveals; shown.free = free;
+            shown.used = used; shown.free = free;
         }
         updateStatus();
 
@@ -626,8 +625,8 @@
         function complete() {
             done = true;
             const perfect = misses === 0 && reveals === 0;
-            // 錯題＝要重練：計入的失誤達門檻，或補過字母
-            const again = counted >= REQUEUE_MISSES || countedReveals > 0;
+            // 錯題＝要重練：失誤加補字母，把這一句的機會用完
+            const again = usedChances() >= CHANCES;
             if (again) {
                 const reasons = Object.keys(wordMisses).filter(word => wordMisses[word] > 0).map(word => `${word}（錯 ${wordMisses[word]} 次）`);
                 markMissed(item, reasons);
@@ -643,10 +642,10 @@
             setHint('');
             help.remove();
             feedback.className = `handout-feedback ${again ? 'is-wrong' : 'is-right'}`;
-            const slips = [counted > 0 ? `失誤 ${counted} 次` : '', reveals > 0 ? `補了 ${reveals} 個字母` : ''].filter(Boolean).join('、');
+            const slips = [counted > 0 ? `失誤 ${counted} 次` : '', countedReveals > 0 ? `補了 ${countedReveals} 個字母` : ''].filter(Boolean).join('、');
             const freeMisses = misses - counted;
             feedback.appendChild(h('p', 'handout-verdict', perfect ? '🎯 Perfect！零失誤'
-                : again ? `打完了！不過${slips}，馬上再練一次這句。`
+                : again ? `打完了！不過 ${CHANCES} 次機會用完了（${slips}），馬上再練一次這句。`
                     : `✅ 過關！${slips}`));
             if (freeMisses > 0) feedback.appendChild(h('p', 'handout-note', `大小寫／空白標點打錯 ${freeMisses} 次不計，但考試會扣分，要留意。`));
             // 顯示他自己打出來的寫法（例如 It's），不換成另一種算對的寫法
@@ -687,6 +686,8 @@
             }
         });
         input.addEventListener('paste', event => event.preventDefault());
+        // 按鍵按久一點，鍵盤會自動連發同一個字母；連發的不收，否則第一下打對、後面連發的會被判成打錯
+        input.addEventListener('keydown', event => { if (event.repeat) event.preventDefault(); });
         input.addEventListener('focus', () => track.classList.add('is-focus'));
         input.addEventListener('blur', () => track.classList.remove('is-focus'));
         track.addEventListener('click', () => { if (!done) input.focus({ preventScroll: true }); });

@@ -331,6 +331,11 @@
     font-variant-numeric: tabular-nums;
 }
 
+.translate-status-detail {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
 .translate-status-dot {
     width: 0.85rem;
     height: 0.85rem;
