@@ -133,10 +133,11 @@
         return progress;
     }
 
-    function speak(text) {
+    // queue＝排在正在唸的後面，不打斷它（打錯時唸單字、打完唸整句用）；否則先停掉正在唸的再唸
+    function speak(text, queue) {
         const synth = window.speechSynthesis;
         if (!synth || !text) return;
-        synth.cancel();
+        if (!queue) synth.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         const voice = bridge.getPreferredVoice ? bridge.getPreferredVoice() : null;
         if (voice) utterance.voice = voice;
@@ -426,6 +427,7 @@
         let composing = false;
         let lockedUntil = 0;        // 打錯後短暫不算錯鍵，免得手停不下來、後面連按的字全被算成失誤
         const wordMisses = {};      // { 單字: 錯的次數 }
+        const spokenWords = new Set();  // 打錯時已經唸過的單字（記單字的起點位置；同一個字只自動唸一次）
 
         root.innerHTML = '';
         const quit = h('button', 'quit-button', '離開', { type: 'button' });
@@ -481,7 +483,7 @@
         const verdict = h('div', 'translate-status-verdict');
         [missChip, freeChip, hereChip, verdict].forEach(el => status.appendChild(el));
         card.appendChild(status);
-        card.appendChild(h('p', 'translate-status-rule', `每句 ${CHANCES} 次機會：打錯字母、補一個字母各用掉 1 次，用完 → 這句馬上再練一次。大小寫、空白、標點打錯會被擋住，但不用掉機會。`));
+        card.appendChild(h('p', 'translate-status-rule', `每句 ${CHANCES} 次機會：打錯字母、補一個字母各用掉 1 次，用完 → 這句馬上再練一次。大小寫、空白、標點打錯會被擋住，但不用掉機會。打錯字母時會唸一次那個單字。`));
 
         const shown = { used: 0, free: 0 };
         const usedChances = () => counted + countedReveals;
@@ -585,6 +587,12 @@
                 countedHere++;
                 const label = here.word || '標點';
                 wordMisses[label] = (wordMisses[label] || 0) + 1;
+                // 打錯字母：唸出這個單字（每個字只唸一次）。稍等一下再唸，才不會和錯誤音疊在一起
+                if (here.word && !spokenWords.has(here.start)) {
+                    spokenWords.add(here.start);
+                    const word = here.word;
+                    setTimeout(() => { if (session && session.current === state && !done) speak(word, true); }, 200);
+                }
             }
 
             let message = `✗ 不是「${ch === ' ' ? '空白' : ch}」`;
@@ -657,7 +665,7 @@
             if (item.note) feedback.appendChild(h('p', 'handout-note', `📖 ${item.note}`));
             if (!hitThe) appendTheNote(feedback, item, false);
             if (perfect) sfx.win(); else sfx.word();
-            setTimeout(() => { if (session && session.current === state) speak(typed); }, perfect ? 650 : 250);
+            setTimeout(() => { if (session && session.current === state) speak(typed, true); }, perfect ? 650 : 250);
 
             const next = h('button', 'start-button', again ? '再練一次' : session.queue.length === 0 ? '看結果' : '下一句', { type: 'button' });
             const finishedAt = performance.now();
