@@ -1945,7 +1945,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `每個單元第一次完成默寫 +${TRANSLATE_REWARDS.FIRST_CLEAR}。`,
         { heading: '🔁 每天都有' },
         `每個單元每天完成默寫 +${TRANSLATE_REWARDS.DAILY}，每天只算一次，重練不會再拿。`,
-        '用「開始練習」或「考試模式」完成都算；「只練錯過的」和「紙筆默寫」不計點數。',
+        '用「開始練習」完成才算；結算後的「只練這次錯的」不計點數。',
     ];
 
     function getPointsInfoTexts(mode) {
